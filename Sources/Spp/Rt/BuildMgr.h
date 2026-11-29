@@ -97,6 +97,9 @@ class BuildMgr : public TiObject, public DynamicBinding, public DynamicInterfaci
     Bool optimize
   );
 
+  public: METHOD_BINDING_CACHE(checkElements, Bool, (Array<Core::Ast::Node*> const&));
+  public: static Bool _checkElements(TiObject *self, Array<Core::Ast::Node*> const &elements);
+
   public: METHOD_BINDING_CACHE(raiseBuildNotice, void, (
     Char const* /* code */, Int /* severity */, Core::Ast::Node* /* astNode */
   ));

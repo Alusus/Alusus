@@ -1,0 +1,18 @@
+filter: statement at line 15 -> rejected
+filter: statement at line 16 -> accepted
+filter: module Helper -> accepted
+Helper.allowed ran, counter: 7
+filter: statement at line 17 -> rejected
+The filter doesn't affect the other files.
+[0;31mERROR SPPA1007: Unknown symbol.[0m
+  root_execution_filter_errors-ignore.alusus (4,5)
+listener: SPPA1007 (severity 1): Unknown symbol.
+  at root_execution_filter_errors-ignore.alusus (4,5)
+imported: root_execution_filter_test.alusus
+imported: root_execution_filter_helper-ignore.alusus
+imported: root_execution_filter_errors-ignore.alusus
+function definition location:
+  at root_execution_filter_test.alusus (94,5)
+before preprocessing, first statement is a preprocess statement: 1
+after preprocessing, first statement is a preprocess statement: 0
+Generated statement ran.

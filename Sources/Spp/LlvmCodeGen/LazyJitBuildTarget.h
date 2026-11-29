@@ -38,6 +38,8 @@ class LazyJitBuildTarget : public BuildTarget
 
   private: CodeGen::GlobalItemRepo *globalItemRepo = 0;
 
+  private: Bool compileThreadEnabled = true;
+
 
   //============================================================================
   // Constructors & Destructor
@@ -57,6 +59,20 @@ class LazyJitBuildTarget : public BuildTarget
 
   //============================================================================
   // Member Functions
+
+  /// Whether lazy compilation happens on a dedicated compile thread. The dedicated thread serializes compilation,
+  /// which makes it safe for multiple threads of the program to trigger lazy compilation (e.g. when using global
+  /// variables). Without it, compilation happens on the thread that triggered it, which is needed by processes that
+  /// fork, since the compile thread doesn't survive in the forked process. Takes effect on the next `setupBuild`.
+  public: void setCompileThreadEnabled(Bool e)
+  {
+    this->compileThreadEnabled = e;
+  }
+
+  public: Bool isCompileThreadEnabled() const
+  {
+    return this->compileThreadEnabled;
+  }
 
   public: virtual void setupBuild();
 

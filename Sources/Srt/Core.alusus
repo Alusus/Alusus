@@ -40,4 +40,44 @@ module Core {
 
     @expname[addLocalization]
     func addLocalization (locale: ptr[array[Word[8]]], key: ptr[array[Word[8]]], value: ptr[array[Word[8]]]);
+
+    // The functions below use the types defined in Core/Ast and Core/Notices, so they need the "compiler" import.
+
+    @expname[RootManager_setRootExecutionFilter]
+    func _setRootExecutionFilter (rootManager: ptr, filter: ptr[func (ref[Ast.Node]): Word[1]]);
+
+    // Sets a filter that decides which root elements get executed. Without a filter, every new root statement is
+    // executed after initializing the modules defined before it. With a filter, each of those elements (the
+    // definitions of the modules to initialize, and the new statements) is passed to the filter first, and only the
+    // ones it accepts get executed. A rejected statement is never executed, while a rejected module can still be
+    // initialized with a later statement if the filter accepts it then. Nothing is executed if the filter rejects all
+    // of the new statements. Preprocessing isn't affected by the filter. Passing 0 removes the filter.
+    func setRootExecutionFilter (filter: ptr[func (ref[Ast.Node]): Word[1]]) {
+        _setRootExecutionFilter(rootManager, filter);
+    }
+
+    @expname[RootManager_addNoticeListener]
+    func _addNoticeListener (rootManager: ptr, listener: ptr[func (ref[Notices.Notice])]);
+
+    // Adds a listener that receives every notice (error, warning, etc.) emitted by the compiler. The notice is only
+    // valid during the call.
+    func addNoticeListener (listener: ptr[func (ref[Notices.Notice])]) {
+        _addNoticeListener(rootManager, listener);
+    }
+
+    @expname[RootManager_removeNoticeListener]
+    func _removeNoticeListener (rootManager: ptr, listener: ptr[func (ref[Notices.Notice])]);
+
+    func removeNoticeListener (listener: ptr[func (ref[Notices.Notice])]) {
+        _removeNoticeListener(rootManager, listener);
+    }
+
+    @expname[RootManager_getImportedFiles]
+    func _getImportedFiles (rootManager: ptr): Srl.Array[Srl.String];
+
+    // Returns the full paths of the source files imported so far, in the order their processing started, so a file
+    // comes before the files it imports.
+    func getImportedFiles (): Srl.Array[Srl.String] {
+        return _getImportedFiles(rootManager);
+    }
 }

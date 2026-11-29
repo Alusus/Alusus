@@ -22,6 +22,7 @@ void BuildMgr::initBindingCaches()
   Basic::initBindingCaches(this, {
     &this->dumpLlvmIrForElement,
     &this->buildObjectFileForElement,
+    &this->checkElements,
     &this->raiseBuildNotice
   });
 }
@@ -31,6 +32,7 @@ void BuildMgr::initBindings()
 {
   this->dumpLlvmIrForElement = &BuildMgr::_dumpLlvmIrForElement;
   this->buildObjectFileForElement = &BuildMgr::_buildObjectFileForElement;
+  this->checkElements = &BuildMgr::_checkElements;
   this->raiseBuildNotice = &BuildMgr::_raiseBuildNotice;
 }
 
@@ -40,6 +42,7 @@ void BuildMgr::initializeRuntimePointers(CodeGen::GlobalItemRepo *globalItemRepo
   globalItemRepo->addItem(S("!Spp.buildMgr"), sizeof(void*), &buildMgr);
   globalItemRepo->addItem(S("Spp_BuildMgr_dumpLlvmIrForElement"), (void*)&BuildMgr::_dumpLlvmIrForElement);
   globalItemRepo->addItem(S("Spp_BuildMgr_buildObjectFileForElement"), (void*)&BuildMgr::_buildObjectFileForElement);
+  globalItemRepo->addItem(S("Spp_BuildMgr_checkElements"), (void*)&BuildMgr::_checkElements);
   globalItemRepo->addItem(S("Spp_BuildMgr_raiseBuildNotice"), (void*)&BuildMgr::_raiseBuildNotice);
 }
 
@@ -62,6 +65,13 @@ Bool BuildMgr::_buildObjectFileForElement(
   return buildMgr->buildManager->buildObjectFileForElement(
     element, objectFilename, targetTriple, optimize
   );
+}
+
+
+Bool BuildMgr::_checkElements(TiObject *self, Array<Core::Ast::Node*> const &elements)
+{
+  PREPARE_SELF(buildMgr, BuildMgr);
+  return buildMgr->buildManager->checkElements(elements);
 }
 
 

@@ -37,6 +37,7 @@ void AstMgr::initBindingCaches()
     &this->buildAst_shared,
     &this->getCurrentPreprocessOwner,
     &this->preprocessTypeBody,
+    &this->preprocessFunctionBody,
     &this->getCurrentPreprocessInsertionPosition,
     &this->getVariableDomain,
     &this->traceType,
@@ -71,6 +72,7 @@ void AstMgr::initBindings()
   this->buildAst_shared = &AstMgr::_buildAst_shared;
   this->getCurrentPreprocessOwner = &AstMgr::_getCurrentPreprocessOwner;
   this->preprocessTypeBody = &AstMgr::_preprocessTypeBody;
+  this->preprocessFunctionBody = &AstMgr::_preprocessFunctionBody;
   this->getCurrentPreprocessInsertionPosition = &AstMgr::_getCurrentPreprocessInsertionPosition;
   this->getVariableDomain = &AstMgr::_getVariableDomain;
   this->traceType = &AstMgr::_traceType;
@@ -107,6 +109,7 @@ void AstMgr::initializeRuntimePointers(CodeGen::GlobalItemRepo *globalItemRepo, 
   globalItemRepo->addItem(S("Spp_AstMgr_buildAst_shared"), (void*)&AstMgr::_buildAst_shared);
   globalItemRepo->addItem(S("Spp_AstMgr_getCurrentPreprocessOwner"), (void*)&AstMgr::_getCurrentPreprocessOwner);
   globalItemRepo->addItem(S("Spp_AstMgr_preprocessTypeBody"), (void*)&AstMgr::_preprocessTypeBody);
+  globalItemRepo->addItem(S("Spp_AstMgr_preprocessFunctionBody"), (void*)&AstMgr::_preprocessFunctionBody);
   globalItemRepo->addItem(
     S("Spp_AstMgr_getCurrentPreprocessInsertionPosition"), (void*)&AstMgr::_getCurrentPreprocessInsertionPosition
   );
@@ -259,6 +262,8 @@ Bool AstMgr::_getStringsFromStringParams(TiObject *self, Core::Ast::Node *params
 String AstMgr::_getSourceFullPathForElement(TiObject *self, Core::Ast::Node *element)
 {
   auto sourceLocation = Core::Ast::findSourceLocation(element).get();
+  // Generated nodes may have no source location at all.
+  if (sourceLocation == 0) return String();
   if (sourceLocation->isDerivedFrom<Core::Ast::SourceLocationRecord>()) {
     return static_cast<Core::Ast::SourceLocationRecord*>(sourceLocation)->filename;
   } else {
@@ -361,7 +366,18 @@ Core::Ast::Node* AstMgr::_getCurrentPreprocessOwner(TiObject *self)
 Bool AstMgr::_preprocessTypeBody(TiObject *self, Spp::Ast::UserType *type)
 {
   PREPARE_SELF(astMgr, AstMgr);
-  return astMgr->astProcessor->processTypeBody(type);
+  auto result = astMgr->astProcessor->processTypeBody(type);
+  astMgr->rootManager->flushNotices();
+  return result;
+}
+
+
+Bool AstMgr::_preprocessFunctionBody(TiObject *self, Spp::Ast::Function *func)
+{
+  PREPARE_SELF(astMgr, AstMgr);
+  auto result = astMgr->astProcessor->processFunctionBody(func);
+  astMgr->rootManager->flushNotices();
+  return result;
 }
 
 

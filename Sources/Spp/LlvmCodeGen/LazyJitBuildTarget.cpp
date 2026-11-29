@@ -22,7 +22,7 @@ void LazyJitBuildTarget::setupBuild()
   this->llvmJitEngine.reset();
 
   LazyJitEngineBuilder engineBuilder;
-  engineBuilder.setNumCompileThreads(1);
+  engineBuilder.setNumCompileThreads(this->compileThreadEnabled ? 1 : 0);
   engineBuilder.enableDebuggerSupport = this->isDebugInfoEnabled();
   // Optimizing the IR removes variables and merges statements, which defeats the purpose of debug info.
   engineBuilder.skipIrOptimization = this->isDebugInfoEnabled();

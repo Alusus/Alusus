@@ -130,6 +130,70 @@ DL_EXPORTED void CoreAstNode_removeMetadata(Core::Ast::Node *self, Char const *n
 
 
 //==============================================================================
+// Source Location Functions
+
+/// Mirrors `Core.Ast.SourceLocationInfo` on Alusus side.
+struct SourceLocationInfo
+{
+  Srl::String filename;
+  Int line;
+  Int column;
+};
+
+static void collectSourceLocationInfos(Core::Ast::SourceLocation const *sl, Srl::Array<SourceLocationInfo> &result)
+{
+  if (sl == 0) return;
+  auto record = ti_cast<Core::Ast::SourceLocationRecord const>(sl);
+  if (record != 0) {
+    result.add({ record->filename, record->line, record->column });
+    return;
+  }
+  auto stack = ti_cast<Core::Ast::SourceLocationStack const>(sl);
+  if (stack != 0) {
+    for (Int i = 0; i < stack->getCount(); ++i) collectSourceLocationInfos(stack->get(i).get(), result);
+  }
+}
+
+/// Returns the node's own source location records, without falling back to the locations of its owners or children.
+/// A node generated from a macro or a template has more than one record, ordered from the outermost (e.g. the macro
+/// call) to the innermost (e.g. the node's position in the macro body).
+DL_EXPORTED Srl::Array<SourceLocationInfo> CoreAstNode_getSourceLocations(Core::Ast::Node *self)
+{
+  Srl::Array<SourceLocationInfo> result;
+  collectSourceLocationInfos(self->getSourceLocation().get(), result);
+  return result;
+}
+
+
+//==============================================================================
+// Core::Notices::Notice Functions
+
+DL_EXPORTED Str const& CoreNoticesNotice_getCode(Core::Notices::Notice *self)
+{
+  return self->getCode();
+}
+
+DL_EXPORTED Int CoreNoticesNotice_getSeverity(Core::Notices::Notice *self)
+{
+  return self->getSeverity();
+}
+
+DL_EXPORTED Str const& CoreNoticesNotice_getDescription(Core::Notices::Notice *self)
+{
+  return self->getDescription();
+}
+
+/// Returns the notice's source location records, ordered from the outermost to the innermost, like
+/// `CoreAstNode_getSourceLocations`.
+DL_EXPORTED Srl::Array<SourceLocationInfo> CoreNoticesNotice_getSourceLocations(Core::Notices::Notice *self)
+{
+  Srl::Array<SourceLocationInfo> result;
+  collectSourceLocationInfos(self->getSourceLocation().get(), result);
+  return result;
+}
+
+
+//==============================================================================
 // Containing Functions
 //
 // The containing interfaces are templates, so we need a set of functions for each content type. The name of each

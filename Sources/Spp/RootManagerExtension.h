@@ -25,9 +25,32 @@ class RootManagerExtension : public ObjTiInterface
 
 
   //============================================================================
+  // Types
+
+  /// Decides whether a root element gets executed. See `setRootExecutionFilter`.
+  public: typedef Bool (*RootExecutionFilter)(Core::Ast::Node *element);
+
+  /// Receives the notices (errors, warnings, etc.) emitted by the root manager. See `addNoticeListener`.
+  public: typedef void (*NoticeListener)(Core::Notices::Notice *notice);
+
+
+  //============================================================================
   // Member Variables
 
   private: TiObject *owner;
+
+  private: RootExecutionFilter rootExecutionFilter = 0;
+
+  private: std::vector<NoticeListener> noticeListeners;
+
+  private: Slot<void, SharedPtr<Core::Notices::Notice> const&> noticeSlot = {
+    [=](SharedPtr<Core::Notices::Notice> const &notice)->void
+    {
+      // Iterate over a copy in case a listener adds or removes listeners.
+      auto listeners = this->noticeListeners;
+      for (auto listener : listeners) listener(notice.get());
+    }
+  };
 
 
   //============================================================================
@@ -115,6 +138,34 @@ class RootManagerExtension : public ObjTiInterface
    */
   public: METHOD_BINDING_CACHE(insertClassPadding, void, (ArchInt /* definedSize */, Char const* /* classUniqueName */));
   public: static void _insertClassPadding(TiObject *self, ArchInt definedSize, Char const *classUniqueName);
+
+  /**
+   * @brief Set a filter that decides which root elements get executed.
+   *
+   * Without a filter, every new root statement is executed after initializing the modules defined before it. With a
+   * filter, each of those elements (the definitions of the modules to initialize, and the new statements) is passed
+   * to the filter first, and only the ones it accepts get executed. A rejected statement is never executed, while a
+   * rejected module can still be initialized with a later statement if the filter accepts it then. Nothing is
+   * executed if the filter rejects all of the new statements. Preprocessing isn't affected by the filter.
+   *
+   * This is used by tools, like the language server, that need to load a project and run its preprocessing without
+   * running the project itself. Passing null removes the filter.
+   */
+  public: static void _setRootExecutionFilter(TiObject *self, RootExecutionFilter filter);
+
+  public: RootExecutionFilter getRootExecutionFilter() const
+  {
+    return this->rootExecutionFilter;
+  }
+
+  /// Adds a listener that receives every notice the root manager emits, after the listeners already added. The notice
+  /// is only valid during the call.
+  public: static void _addNoticeListener(TiObject *self, NoticeListener listener);
+
+  public: static void _removeNoticeListener(TiObject *self, NoticeListener listener);
+
+  /// Returns the full paths of the source files imported so far, in the order their processing started.
+  public: static Array<Str> _getImportedFiles(TiObject *self);
 
   /// @}
 

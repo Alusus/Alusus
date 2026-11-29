@@ -1,0 +1,124 @@
+import "Srl/Console";
+import "Srl/String";
+import "Srl/Array";
+import "compiler";
+use Srl;
+use Core.Basic;
+use Core.Ast;
+
+// Tests the compiler APIs used by tools that load a project without running it: the root execution filter, the
+// notice listeners, the list of imported files, the source locations of nodes, and preprocessing function bodies
+// without building them.
+
+func baseName (path: ref[String]): String {
+    return path.slice(path.findLast('/') + 1, path.getLength());
+}
+
+func printLocations (locations: ref[Array[SourceLocationInfo]]) {
+    def i: Int;
+    for i = 0, i < locations.getLength(), ++i {
+        Console.print(
+            "  at %s (%i,%i)\n", baseName(locations(i).filename).buf, locations(i).line, locations(i).column
+        );
+    }
+}
+
+// Returns whether the given node, or any node under it, is an identifier with the given name.
+func containsIdentifier (node: ref[Node], name: CharsPtr): Bool {
+    if node~ptr == 0 return false;
+    if isDerivedFrom[node, Identifier] return castRef[node, Identifier].value.value == name;
+    def container: ref[Containing[Node]](getInterface[node, Containing[Node]]);
+    if container~ptr == 0 return false;
+    def i: Int;
+    for i = 0, i < container.getElementCount()~cast[Int], ++i {
+        if containsIdentifier(container.getElement(i), name) return true;
+    }
+    return false;
+}
+
+// --- Root execution filter -------------------------------------------------------------------------------------------
+// Only the elements of the helper file are filtered. Its calls to `blocked` are rejected, while its module
+// initialization and its call to `allowed` are accepted. Modules are passed to the filter with every new statement,
+// so the module is only printed the first time.
+
+def modulePrinted: Bool(false);
+
+func filterHelperElements (element: ref[Node]): Bool {
+    var path: String = Spp.astMgr.getSourceFullPathForElement(element);
+    if path.find("root_execution_filter_helper") == -1 return true;
+    var accepted: Bool = !containsIdentifier(element, "blocked");
+    if isDerivedFrom[element, Definition] {
+        if modulePrinted return accepted;
+        modulePrinted = true;
+        Console.print("filter: module %s", castRef[element, Definition].name.value.buf);
+    } else {
+        var locations: Array[SourceLocationInfo] = element.getSourceLocations();
+        Console.print("filter: statement at line %i", locations(0).line);
+    }
+    if accepted Console.print(" -> accepted\n") else Console.print(" -> rejected\n");
+    return accepted;
+}
+
+Core.setRootExecutionFilter(filterHelperElements~ptr);
+import "root_execution_filter_helper-ignore";
+Console.print("The filter doesn't affect the other files.\n");
+
+// --- Notice listeners ------------------------------------------------------------------------------------------------
+
+func onNotice (notice: ref[Core.Notices.Notice]) {
+    Console.print(
+        "listener: %s (severity %i): %s\n", notice.getCode().buf, notice.getSeverity(), notice.getDescription().buf
+    );
+    var locations: Array[SourceLocationInfo] = notice.getSourceLocations();
+    printLocations(locations);
+}
+
+Core.addNoticeListener(onNotice~ptr);
+import "root_execution_filter_errors-ignore";
+Core.removeNoticeListener(onNotice~ptr);
+
+// --- Imported files --------------------------------------------------------------------------------------------------
+
+func printImportedFiles {
+    var files: Array[String] = Core.getImportedFiles();
+    def i: Int;
+    for i = 0, i < files.getLength(), ++i {
+        if files(i).find("root_execution_filter") != -1 Console.print("imported: %s\n", baseName(files(i)).buf);
+    }
+}
+printImportedFiles();
+
+// --- Preprocessing function bodies -----------------------------------------------------------------------------------
+
+module Subject {
+    func withPreprocess {
+        preprocess {
+            Spp.astMgr.insertAst(ast Console.print("Generated statement ran.\n"));
+        }
+    }
+}
+
+func checkFunctionPreprocessing {
+    var fns: Array[ref[Node]] = Spp.astMgr.findElements(
+        (ast elementType == "function"),
+        Subject~ast,
+        Spp.SeekerFlags.SKIP_OWNERS | Spp.SeekerFlags.SKIP_USES | Spp.SeekerFlags.SKIP_CHILDREN
+    );
+    def fn: ref[Spp.Ast.Function](castRef[fns(0), Spp.Ast.Function]);
+    Console.print("function definition location:\n");
+    var locations: Array[SourceLocationInfo] = fn.owner.getSourceLocations();
+    printLocations(locations);
+
+    def body: ref[Containing[Node]](getInterface[fn.body, Containing[Node]]);
+    Console.print(
+        "before preprocessing, first statement is a preprocess statement: %i\n",
+        isDerivedFrom[body.getElement(0), Spp.Ast.PreprocessStatement]~cast[Int]
+    );
+    Spp.astMgr.preprocessFunctionBody(fn);
+    Console.print(
+        "after preprocessing, first statement is a preprocess statement: %i\n",
+        isDerivedFrom[body.getElement(0), Spp.Ast.PreprocessStatement]~cast[Int]
+    );
+}
+checkFunctionPreprocessing();
+Subject.withPreprocess();

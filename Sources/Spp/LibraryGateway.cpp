@@ -384,6 +384,18 @@ void LibraryGateway::initializeGlobalItemRepo(Core::Main::RootManager *manager)
   this->globalItemRepo->addItem(
     S("RootManager_insertClassPadding"), (void*)&RootManagerExtension::_insertClassPadding
   );
+  this->globalItemRepo->addItem(
+    S("RootManager_setRootExecutionFilter"), (void*)&RootManagerExtension::_setRootExecutionFilter
+  );
+  this->globalItemRepo->addItem(
+    S("RootManager_addNoticeListener"), (void*)&RootManagerExtension::_addNoticeListener
+  );
+  this->globalItemRepo->addItem(
+    S("RootManager_removeNoticeListener"), (void*)&RootManagerExtension::_removeNoticeListener
+  );
+  this->globalItemRepo->addItem(
+    S("RootManager_getImportedFiles"), (void*)&RootManagerExtension::_getImportedFiles
+  );
   Rt::GrammarMgr::initializeRuntimePointers(this->globalItemRepo.get(), this->rtGrammarMgr.get());
   Rt::AstMgr::initializeRuntimePointers(this->globalItemRepo.get(), this->rtAstMgr.get());
   Rt::BuildMgr::initializeRuntimePointers(this->globalItemRepo.get(), this->rtBuildMgr.get());

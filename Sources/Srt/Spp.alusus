@@ -270,8 +270,14 @@
         @expname[Spp_AstMgr_getCurrentPreprocessOwner]
         handler this.getCurrentPreprocessOwner(): ref[Node];
 
+        // Type and function bodies are normally preprocessed only when they get built. These functions preprocess
+        // them right away, which tools that inspect the AST without building it need. They do nothing for a body
+        // that's already preprocessed.
         @expname[Spp_AstMgr_preprocessTypeBody]
         handler this.preprocessTypeBody(type: ref[Spp.Ast.UserType]) => Word[1];
+
+        @expname[Spp_AstMgr_preprocessFunctionBody]
+        handler this.preprocessFunctionBody(fn: ref[Spp.Ast.Function]) => Word[1];
 
         @expname[Spp_AstMgr_getCurrentPreprocessInsertionPosition]
         handler this.getCurrentPreprocessInsertionPosition(): Int;
@@ -397,6 +403,11 @@
         ) => Word[1] {
             return this.buildObjectFileForElement(element, filename, targetTriple, 0);
         }
+
+        // Builds the given modules and functions to report their errors, without outputting or running anything.
+        // All the elements are built in one session, so shared dependencies are built only once.
+        @expname[Spp_BuildMgr_checkElements]
+        handler this.checkElements (elements: ref[Srl.Array[ref[Node]]]) => Word[1];
 
         @expname[Spp_BuildMgr_raiseBuildNotice]
         handler this.raiseBuildNotice (

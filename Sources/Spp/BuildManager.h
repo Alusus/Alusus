@@ -108,6 +108,8 @@ class BuildManager : public TiObject, public DynamicBinding, public DynamicInter
 
   private: Bool getDebugInfoOption() const;
 
+  private: Bool getJitCompileThreadOption() const;
+
   private: SharedPtr<BuildSession> createOfflineBuildSession(Char const *targetTriple);
 
   public: Core::Main::RootManager* getRootManager() const
@@ -162,6 +164,15 @@ class BuildManager : public TiObject, public DynamicBinding, public DynamicInter
     TiObject *self, Core::Ast::Node *element, Char const *objectFilename, Char const *targetTriple,
     Bool optimize
   );
+
+  /**
+   * @brief Build the given modules and functions to report their errors, without outputting or running anything.
+   *
+   * All elements are built in a single offline session, so shared dependencies are built only once. Used by tools,
+   * like the language server, that need the build errors of code they don't run.
+   */
+  public: METHOD_BINDING_CACHE(checkElements, Bool, (Array<Core::Ast::Node*> const&));
+  public: static Bool _checkElements(TiObject *self, Array<Core::Ast::Node*> const &elements);
 
   public: METHOD_BINDING_CACHE(resetBuild, void, (BuildSession*));
   private: static void _resetBuild(TiObject *self, BuildSession *buildSession);

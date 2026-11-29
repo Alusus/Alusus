@@ -34,6 +34,8 @@ void RootManagerExtension::extend(
   extension->rtGrammarMgr = grammarM;
   extension->rtAstMgr = astM;
   extension->rtBuildMgr = buildM;
+
+  rootManager->noticeSignal.connect(extension->noticeSlot);
 }
 
 
@@ -45,6 +47,9 @@ void RootManagerExtension::unextend(Core::Main::RootManager *rootManager)
   extension->rtGrammarMgr.remove();
   extension->rtAstMgr.remove();
   extension->rtBuildMgr.remove();
+  extension->rootExecutionFilter = 0;
+  extension->noticeListeners.clear();
+  rootManager->noticeSignal.disconnect(extension->noticeSlot);
   // Removing the extension destroys its binding caches, which in turn remove the overrides they have set.
   rootManager->removeDynamicInterface<RootManagerExtension>();
 }
@@ -60,6 +65,41 @@ void RootManagerExtension::_importFile(TiObject *self, Char const *filename)
   if (!rootManager->tryImportFile(filename, error)) {
     throw EXCEPTION(FileException, filename, C('r'), error);
   }
+}
+
+
+void RootManagerExtension::_setRootExecutionFilter(TiObject *self, RootExecutionFilter filter)
+{
+  PREPARE_SELF(rootManager, Core::Main::RootManager);
+  ti_cast<RootManagerExtension>(rootManager)->rootExecutionFilter = filter;
+}
+
+
+void RootManagerExtension::_addNoticeListener(TiObject *self, NoticeListener listener)
+{
+  PREPARE_SELF(rootManager, Core::Main::RootManager);
+  VALIDATE_NOT_NULL(listener);
+  ti_cast<RootManagerExtension>(rootManager)->noticeListeners.push_back(listener);
+}
+
+
+void RootManagerExtension::_removeNoticeListener(TiObject *self, NoticeListener listener)
+{
+  PREPARE_SELF(rootManager, Core::Main::RootManager);
+  auto &listeners = ti_cast<RootManagerExtension>(rootManager)->noticeListeners;
+  for (auto i = listeners.begin(); i != listeners.end(); ++i) {
+    if (*i == listener) {
+      listeners.erase(i);
+      return;
+    }
+  }
+}
+
+
+Array<Str> RootManagerExtension::_getImportedFiles(TiObject *self)
+{
+  PREPARE_SELF(rootManager, Core::Main::RootManager);
+  return rootManager->getProcessedFiles();
 }
 
 

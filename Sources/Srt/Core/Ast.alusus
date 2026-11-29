@@ -14,6 +14,30 @@
     module Ast {
         use Basic;
 
+        // A single source location record. Mirrors the `SourceLocationInfo` struct in Core/interop.cpp.
+        class SourceLocationInfo {
+            def filename: Srl.String;
+            def line: Int;
+            def column: Int;
+
+            handler this~init() {
+                this.line = 0;
+                this.column = 0;
+            }
+
+            handler this~init(other: ref[SourceLocationInfo]) {
+                this.filename = other.filename;
+                this.line = other.line;
+                this.column = other.column;
+            }
+
+            handler this = ref[SourceLocationInfo] {
+                this.filename = value.filename;
+                this.line = value.line;
+                this.column = value.column;
+            }
+        }
+
         class Node {
             @injection def tiObject: TiObject;
             def binding: TiInterface;
@@ -37,9 +61,14 @@
             @expname[CoreAstNode_removeMetadata]
             handler this.removeMetadata(name: ptr[array[Char]]);
 
+            // Returns the node's own source location records, without falling back to its owners or children. A
+            // node generated from a macro or a template has more than one record, ordered from the outermost (e.g.
+            // the macro call) to the innermost (e.g. the node's position in the macro body).
+            @expname[CoreAstNode_getSourceLocations]
+            handler this.getSourceLocations(): Srl.Array[SourceLocationInfo];
+
             // Accessors of the members shared by all nodes. These are defined here, rather than generated, since Node
-            // can't use the generator, and the generated accessors of the other classes skip them. `sourceLocation`
-            // has no Alusus counterpart yet.
+            // can't use the generator, and the generated accessors of the other classes skip them.
             handler this.modifiers: ref[Core.Ast.List] {
                 return castRef[BindingOf[this].getMember(2), Core.Ast.List];
             }

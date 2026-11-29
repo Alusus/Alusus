@@ -1,0 +1,17 @@
+// Imported by root_execution_filter_test.alusus, which filters the execution of this file's root elements.
+
+module Helper {
+    def counter: Int(7);
+
+    func allowed () {
+        Console.print("Helper.allowed ran, counter: %i\n", counter);
+    }
+
+    func blocked () {
+        Console.print("Helper.blocked ran\n");
+    }
+}
+
+Helper.blocked();
+Helper.allowed();
+Helper.blocked();
