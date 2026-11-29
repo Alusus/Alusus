@@ -71,6 +71,19 @@ void RootScopeHandlerExtension::_addNewElement(
       return;
     }
 
+    auto filter = rootManagerExt->getRootExecutionFilter();
+
+    // Pick the new statements to run. Statements are marked as executed whether the filter accepts them or not, so a
+    // rejected statement never runs.
+    std::vector<Core::Ast::Node*> statements;
+    for (Int i = start; i < root->getCount(); ++i) {
+      auto childData = root->getElement(i);
+      if (CodeGen::isExecuted(childData)) continue;
+      CodeGen::setExecuted(childData, true);
+      if (filter == 0 || filter(childData)) statements.push_back(childData);
+    }
+    if (filter != 0 && statements.empty()) return;
+
     auto executing = ti_cast<Executing>(rootManagerExt->buildManager.get());
 
     SharedPtr<BuildSession> buildSession = executing->prepareBuild(BuildManager::BuildType::JIT, 0);
@@ -83,18 +96,15 @@ void RootScopeHandlerExtension::_addNewElement(
       auto def = ti_cast<Core::Ast::Definition>(root->get(i));
       if (def != 0) {
         auto module = def->getSubject().ti_cast_get<Spp::Ast::Module>();
-        if (module != 0) {
+        if (module != 0 && (filter == 0 || filter(def.get()))) {
           if (!executing->addElementToExecutionEntry(def.get(), buildSession.get())) execute = false;
         }
       }
     }
 
     // Now run all new statements.
-    for (Int i = start; i < root->getCount(); ++i) {
-      auto childData = root->getElement(i);
-      if (CodeGen::isExecuted(childData)) continue;
-      CodeGen::setExecuted(childData, true);
-      if (!executing->addElementToExecutionEntry(childData, buildSession.get())) execute = false;
+    for (auto statement : statements) {
+      if (!executing->addElementToExecutionEntry(statement, buildSession.get())) execute = false;
     }
 
     if (!executing->finalizeExecutionEntry(buildSession.get())) execute = false;

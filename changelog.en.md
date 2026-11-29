@@ -130,6 +130,9 @@
   successfully. Previously, a build error in one part of the program prevented all subsequent preprocess statements
   from running, which broke code that depends on them, like the generated accessors of AST types. Functions, global
   variables, and types that fail to build are never executed, nor is any code that depends on them.
+* Added the `jitCompileThread` command line option. Passing `--opt jitCompileThread=0` makes the JIT that builds
+  preprocess code compile on the thread that needs the code instead of a dedicated thread, which programs that call
+  `fork` after preprocessing has started need, since the compile thread doesn't exist in the child process.
 
 ### Compiler Fixes
 
@@ -166,6 +169,9 @@
 * Added the AST enums `Core.Ast.BracketType`, `Spp.Ast.ReferenceMode`, `Spp.Ast.PointerMode`,
   `Spp.Ast.TemplateVarType`, and `Spp.Ast.VarInitMode`, which are `TiInt` based types with their values available as
   static members.
+* Added `Core.Ast.Node.getSourceLocations` to return the source locations of an AST node, as objects of the new
+  `Core.Ast.SourceLocationInfo` class.
+* Added `Spp.astMgr.preprocessFunctionBody` to preprocess a function's body.
 * Added full Arabic localization of the AST classes, including their names and members.
 * Added the `compiler` module, which imports everything related to interacting with the compiler
   in a single import.
@@ -179,6 +185,15 @@
     `within VTable handler this.base.f() set_ptr`.
   - `Oop.inheritVTable` inherits one of the vtables of a base separately, for multi-level and multiple inheritance.
   - Functions of vtables get the object of the class owning the vtable as `this`.
+* Added functions for tools that load a program to analyze it without running it, like language servers:
+  - `Core.setRootExecutionFilter` sets a filter that decides which root statements and module initializations get
+    executed. Preprocessing isn't affected by the filter.
+  - `Core.addNoticeListener` and `Core.removeNoticeListener` add and remove functions that receive every notice the
+    compiler emits, as objects of the new `Core.Notices.Notice` class, which gives the notice's code, severity,
+    description, and source locations.
+  - `Core.getImportedFiles` returns the full paths of the source files imported so far.
+  - `Spp.buildMgr.checkElements` builds the given modules and functions to report their errors, without outputting
+    or executing anything.
 
 ### Standard Libraries Fixes
 
@@ -190,6 +205,8 @@
   factories, so they no longer depend on JIT code to be destroyed.
 * Fixed `newSrdObj`, `castSrdRef`, `allocObj`, `freeObj`, and `freeObjPtr` failing in code that doesn't have
   `use Srl`, since they referred to definitions of `Srl` without qualifying them.
+* Fixed a crash in `Spp.astMgr.getSourceFullPathForElement` and `getSourceDirectoryForElement` when the given element
+  has no source location, like elements created during preprocessing. They now return an empty string.
 
 
 ## Version 0.16.0 (2026-10-09)

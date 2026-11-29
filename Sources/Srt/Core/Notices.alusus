@@ -1,0 +1,34 @@
+/**
+ * @file Core/Notices.alusus
+ * Interoperability definitions for the Core's notice classes.
+ *
+ * @copyright Copyright (C) 2026 Sarmad Khalid Abdullah
+ *
+ * @license This file is released under Alusus Public License, Version 1.0.
+ * For details on usage and copying conditions read the full license in the
+ * accompanying license file or at <https://alusus.org/license.html>.
+ */
+//==============================================================================
+
+@merge module Core {
+    module Notices {
+        // A build notice (error, warning, etc.). Notices are only ever accessed through references.
+        class Notice {
+            @injection def tiObject: Basic.TiObject;
+
+            @expname[CoreNoticesNotice_getCode]
+            handler this.getCode(): ref[Srl.String];
+
+            // 0 is a blocker, 1 is an error, 2 and 3 are warnings, and 4 is an attention notice.
+            @expname[CoreNoticesNotice_getSeverity]
+            handler this.getSeverity(): Int;
+
+            @expname[CoreNoticesNotice_getDescription]
+            handler this.getDescription(): ref[Srl.String];
+
+            // Ordered from the outermost to the innermost record, like `Ast.Node.getSourceLocations`.
+            @expname[CoreNoticesNotice_getSourceLocations]
+            handler this.getSourceLocations(): Srl.Array[Ast.SourceLocationInfo];
+        }
+    }
+}

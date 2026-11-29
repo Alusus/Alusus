@@ -38,6 +38,7 @@ void BuildManager::initBindingCaches()
     &this->prepareToExecuteFunction,
     &this->dumpLlvmIrForElement,
     &this->buildObjectFileForElement,
+    &this->checkElements,
     &this->resetBuild,
     &this->resetBuildData,
     &this->computeResultType
@@ -68,6 +69,7 @@ void BuildManager::initBindings()
   this->prepareToExecuteFunction = &BuildManager::_prepareToExecuteFunction;
   this->dumpLlvmIrForElement = &BuildManager::_dumpLlvmIrForElement;
   this->buildObjectFileForElement = &BuildManager::_buildObjectFileForElement;
+  this->checkElements = &BuildManager::_checkElements;
   this->resetBuild = &BuildManager::_resetBuild;
   this->resetBuildData = &BuildManager::_resetBuildData;
   this->computeResultType = &BuildManager::_computeResultType;
@@ -110,6 +112,26 @@ Bool BuildManager::getDebugInfoOption() const
 }
 
 
+/// Returns whether the lazy JIT, which builds preprocess code and global constructors, compiles on a dedicated thread.
+/// It's on by default and can be turned off with the `jitCompileThread=0` command line option, which processes that
+/// fork need since the thread doesn't survive in the child process.
+Bool BuildManager::getJitCompileThreadOption() const
+{
+  auto options = this->rootManager->getProcessOptions();
+  Bool result = true;
+  for (Int i = 0; i < this->rootManager->getProcessOptionCount(); ++i) {
+    if (strcmp(options[i], S("jitCompileThread=0")) == 0 || strcmp(options[i], S("مسلك_ترجمة_فورية=0")) == 0) {
+      result = false;
+      break;
+    } else if (strcmp(options[i], S("jitCompileThread=1")) == 0 || strcmp(options[i], S("مسلك_ترجمة_فورية=1")) == 0) {
+      result = true;
+      break;
+    }
+  }
+  return result;
+}
+
+
 void BuildManager::initNonOfflineBuildSessions()
 {
   // Prepare build targets and target generators.
@@ -124,6 +146,7 @@ void BuildManager::initNonOfflineBuildSessions()
 
   auto preprocessBuildTarget = newSrdObj<LlvmCodeGen::LazyJitBuildTarget>(this->globalItemRepo);
   preprocessBuildTarget->setDebugInfo(this->getDebugInfoOption());
+  preprocessBuildTarget->setCompileThreadEnabled(this->getJitCompileThreadOption());
   auto preprocessTargetGenerator = newSrdObj<LlvmCodeGen::TargetGenerator>(
     jitTargetGenerator.get(), preprocessBuildTarget.get(), true
   );
@@ -451,6 +474,24 @@ Bool BuildManager::_buildObjectFileForElement(
     );
   }
 
+  buildMgr->resetBuild(buildSession.get());
+
+  return result;
+}
+
+
+Bool BuildManager::_checkElements(TiObject *self, Array<Core::Ast::Node*> const &elements)
+{
+  PREPARE_SELF(buildMgr, BuildManager);
+
+  SharedPtr<BuildSession> buildSession = buildMgr->prepareBuild(BuildManager::BuildType::OFFLINE, 0);
+  Bool result = true;
+  for (Int i = 0; i < elements.getLength(); ++i) {
+    auto element = elements(i);
+    if (element == 0) continue;
+    if (!element->isDerivedFrom<Ast::Module>() && !element->isDerivedFrom<Ast::Function>()) continue;
+    if (!buildMgr->addElementToBuild(element, buildSession.get())) result = false;
+  }
   buildMgr->resetBuild(buildSession.get());
 
   return result;

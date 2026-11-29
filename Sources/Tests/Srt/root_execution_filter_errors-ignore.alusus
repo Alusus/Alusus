@@ -1,0 +1,6 @@
+// Imported by root_execution_filter_test.alusus to emit a notice that the test's notice listener receives.
+
+func useUndefined {
+    undefinedThing = 1;
+}
+useUndefined();

@@ -12,4 +12,8 @@
 @دمج عرف Core: وحدة {
     عرف اشمل_ملفا: لقب importFile؛
     عرف أضف_ترجمة: لقب addLocalization;
+    عرف حدد_مرشح_تنفيذ_الجذر: لقب setRootExecutionFilter؛
+    عرف أضف_مستقبل_تنبيهات: لقب addNoticeListener؛
+    عرف أزل_مستقبل_تنبيهات: لقب removeNoticeListener؛
+    عرف هات_الملفات_المشمولة: لقب getImportedFiles؛
 }

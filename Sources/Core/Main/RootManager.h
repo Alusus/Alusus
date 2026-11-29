@@ -154,6 +154,13 @@ class RootManager : public TiObject, public DynamicBinding, public DynamicInterf
 
   public: virtual Bool tryImportFile(Char const *filename, Str &errorDetails);
 
+  /// Returns the full paths of the source files processed so far, including the ones currently being processed. Files
+  /// are ordered by when their processing started, so a file comes before the files it imports.
+  public: Array<Str> getProcessedFiles() const
+  {
+    return this->processedFiles.getKeys();
+  }
+
   public: virtual void pushSearchPath(Char const *path);
 
   public: virtual void popSearchPath(Char const *path);

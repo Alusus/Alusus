@@ -67,6 +67,7 @@
         عرف هات_صنف_السند_ل: لقب getReferenceTypeFor؛
         عرف حاول_جلب_صنف_المحتوى_العميق: لقب tryGetDeepReferenceContentType؛
         عرف مهد_متن_صنف: لقب preprocessTypeBody؛
+        عرف مهد_متن_دالة: لقب preprocessFunctionBody؛
         عرف احشر_عمليات_النسخ: لقب insertCopyHandlers؛
         عرف احشر_مكونا: لقب insertMixin؛
     }
@@ -77,5 +78,6 @@
         عرف أدرج_تو_لعنصر: لقب dumpLlvmIrForElement؛
         عرف أنشء_ملفا_رقميا_لعنصر: لقب buildObjectFileForElement؛
         عرف ارفع_إشعار_بناء: لقب raiseBuildNotice؛
+        عرف افحص_عناصرا: لقب checkElements؛
     }
 }

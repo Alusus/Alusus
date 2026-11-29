@@ -19,5 +19,6 @@ import "AstInteropHelpers";
 import "Core";
 import "Core/Basic";
 import "Core/Ast";
+import "Core/Notices";
 import "Spp";
 import "Spp/Ast";

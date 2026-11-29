@@ -198,6 +198,9 @@ class AstMgr : public TiObject, public DynamicBinding, public DynamicInterfacing
   public: METHOD_BINDING_CACHE(preprocessTypeBody, Bool, (Spp::Ast::UserType*));
   private: static Bool _preprocessTypeBody(TiObject *self, Spp::Ast::UserType *type);
 
+  public: METHOD_BINDING_CACHE(preprocessFunctionBody, Bool, (Spp::Ast::Function*));
+  private: static Bool _preprocessFunctionBody(TiObject *self, Spp::Ast::Function *func);
+
   public: METHOD_BINDING_CACHE(getCurrentPreprocessInsertionPosition, Int);
   private: static Int _getCurrentPreprocessInsertionPosition(TiObject *self);
 
