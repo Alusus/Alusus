@@ -129,7 +129,7 @@ import "Zip.alusus";
     while 1 {
       var entry: ptr[Fs.DirEnt] = Fs.readDir(dir);
       if entry == 0 break;
-      var entryName: String = entry~cnt.dName~ptr;
+      var entryName: String = entry~cnt.dName~ptr~cast[CharsPtr];
       if entryName.find(prefix) != 0 continue;
       var verStr: String = entryName.slice(prefix.getLength(), entryName.getLength() - prefix.getLength());
       def maj: Int;
