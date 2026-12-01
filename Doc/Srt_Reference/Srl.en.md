@@ -1058,6 +1058,23 @@ This class contains casting operation that automatically casts to original infor
   handler this~cast[ref[DataType]] return this.value;
 ```
 
+#### Casting to Nullable[String]
+
+`String` and `null` are automatically cast to `Nullable[String]`. Casting a `String` gives a non-null value
+holding that string, while casting `null` gives a null value. Since `CharsPtr` and string literals are
+automatically cast to `String`, they can also be used directly where a `Nullable[String]` is expected.
+
+```
+func printName(name: Nullable[String]) {
+  if name.isNull Console.print("No name\n")
+  else Console.print("Name: %s\n", name.buf);
+}
+
+printName("Ali");
+printName(String("Ali"));
+printName(null);
+```
+
 ## Memory Module
 
 Memory module contains the following functions:

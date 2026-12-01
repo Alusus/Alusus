@@ -1,0 +1,75 @@
+import "Srl/Console.alusus";
+use Srl;
+
+// Casting from Source to Target goes through two custom casters: Source -> Middle -> Target.
+class Target {
+    def v: Int;
+}
+
+// Middle has a custom constructor, so its caster's return value is a reference.
+class Middle {
+    def v: Int;
+    handler this~init() {
+        this.v = 0;
+    }
+    handler this~init(ref[Middle]) {
+        this.v = value.v;
+    }
+    handler this~cast[Target] {
+        var t: Target;
+        t.v = this.v * 10;
+        return t;
+    }
+}
+
+class Source {
+    def v: Int;
+    handler this~cast[Middle] {
+        var m: Middle;
+        m.v = this.v + 1;
+        return m;
+    }
+}
+
+// String literals are value sources, so they go through the same path as a value of Source.
+class Name {
+    def chars: CharsPtr;
+    handler this~cast[Target] {
+        var t: Target;
+        t.v = this.chars~cnt(0);
+        return t;
+    }
+}
+
+within CharsLptr handler this~cast[Name] {
+    var n: Name;
+    n.chars = this;
+    return n;
+}
+
+func printTarget(t: Target) {
+    Console.print("Target: %d\n", t.v);
+}
+
+func makeSource(v: Int): Source {
+    var s: Source;
+    s.v = v;
+    return s;
+}
+
+func test {
+    // Reference source.
+    var s: Source;
+    s.v = 1;
+    printTarget(s);
+
+    // Value sources.
+    printTarget(makeSource(2));
+    printTarget("A");
+
+    var t: Target;
+    t = makeSource(3);
+    Console.print("Assigned: %d\n", t.v);
+}
+
+test();
