@@ -152,6 +152,10 @@
 * Fixed errors in AST nodes that have no source location, like nodes created during preprocessing with
   `newSrdObj`, being reported without a location. They are now reported at the location of the closest element
   enclosing them.
+* Fixed implicit casting through a chain of custom casters failing when the source is a value rather than a
+  variable, like a string literal or a function's return value. For example, with casters from `A` to `B` and from
+  `B` to `C`, passing the result of a function that returns `A` to a parameter of type `C` failed with an args
+  mismatch error, while passing a variable of type `A` worked.
 
 ### Standard Libraries Updates
 
@@ -159,6 +163,9 @@
   assignments accept literals directly. Literals are cast using the skip-copying constructor, so no memory is
   allocated and nothing is copied, while `CharsPtr` is cast using the regular constructor, which allocates and
   copies the string.
+* `String` and `null` are now automatically cast to `Nullable[String]`, so `Nullable[String]` parameters accept
+  `String` values, `CharsPtr`, string literals, and `null` directly. The `NullableString` alias, which was used to add a `CharsPtr`
+  constructor and assignment operator to `Nullable[String]`, was removed.
 * Added the `CharsLptr` alias for `lptr[array[Word[8]]]`.
 * `Spp.buildMgr.dumpLlvmIrForElement` now accepts an optional second argument to include debug info in the output.
 * Added property accessors to the AST classes in `Core.Ast` and `Spp.Ast`. Each member of an AST class, whether

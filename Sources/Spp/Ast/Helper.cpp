@@ -714,14 +714,14 @@ TypeMatchStatus Helper::_matchTargetType(
     if (!srcType->isDerivedFrom<ReferenceType>()) {
       auto srcReferenceType = helper->getReferenceTypeFor(srcType, Ast::ReferenceMode::TEMP_EXPLICIT);
       auto customMatchType = helper->lookupCustomCaster(srcReferenceType, targetType, caster);
-      if (customMatchType >= TypeMatchStatus::IMPLICIT_CAST) {
+      if (customMatchType >= TypeMatchStatus::CUSTOM_CASTER) {
         return TypeMatchStatus(customMatchType, TypeMatchStatus::CUSTOM_CASTER, -1);
       }
     }
     Int deref = 0;
     while (srcType->isDerivedFrom<ReferenceType>() && static_cast<ReferenceType*>(srcType)->isAutoDeref()) {
       auto customMatchType = helper->lookupCustomCaster(srcType, targetType, caster);
-      if (customMatchType>=TypeMatchStatus::CUSTOM_CASTER) {
+      if (customMatchType >= TypeMatchStatus::CUSTOM_CASTER) {
         return TypeMatchStatus(customMatchType, TypeMatchStatus::CUSTOM_CASTER, deref);
       }
       ++deref;

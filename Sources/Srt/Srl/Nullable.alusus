@@ -42,15 +42,5 @@ import "Srl/String";
     }
 }
 
-@merge module Srl {
-    def NullableString: alias Nullable[String];
-    @merge class NullableString {
-        handler this~init(CharsPtr) {
-            this = value;
-        }
-        handler this = CharsPtr {
-            this.isNull = false;
-            this.value = value;
-        }
-    }
-}
+within Srl.String handler this~cast[Nullable[String]] return Nullable[String](this);
+within Null handler this~cast[Srl.Nullable[Srl.String]] return Srl.Nullable[Srl.String]();
