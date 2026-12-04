@@ -2857,11 +2857,11 @@ class DetailedTime {
 #### هات_الختم_الزمني (getTimestamp)
 
 ```
-@تصدير[time] دالة هات_الختم_الزمني (نتيجة: مؤشر[طـبيعي[64]]): مؤشر[طـبيعي[64]]؛
+@تصدير[time] دالة هات_الختم_الزمني (نتيجة: مؤشر[صـحيح_متكيف]): صـحيح_متكيف؛
 ```
 
 ```
-@expname[time] func getTimestamp (result: ptr[Word[64]]): ptr[Word[64]];
+@expname[time] func getTimestamp (result: ptr[ArchInt]): ArchInt;
 ```
 
 مطابقة لدالة time من POSIX.
