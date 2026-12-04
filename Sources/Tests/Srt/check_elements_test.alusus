@@ -1,0 +1,126 @@
+import "Srl/Console";
+import "Srl/String";
+import "Srl/Array";
+import "compiler";
+use Srl;
+use Core.Basic;
+use Core.Ast;
+
+// Tests checking root statements, modules and functions that were excluded from execution with
+// Spp.buildMgr.checkElements: errors are reported to notice listeners with their locations, nothing gets executed,
+// and the elements still build and run normally afterwards.
+
+// --- Collecting the helper's root elements without executing them ----------------------------------------------------
+// Module definitions are passed to the filter again with every later root statement, so each element is only collected
+// once. After the checks, the filter accepts the Fine module to show that its initialization still runs normally.
+
+def helperElements: Array[ref[Node]];
+def acceptFine: Bool(false);
+
+func filterHelperElements (element: ref[Node]): Bool {
+    var path: String = Spp.astMgr.getSourceFullPathForElement(element);
+    if path.find("check_elements_helper") == -1 return true;
+    def i: Int;
+    for i = 0, i < helperElements.getLength(), ++i {
+        if helperElements(i)~ptr == element~ptr {
+            return acceptFine && isDerivedFrom[element, Definition] && castRef[element, Definition].name.value == "Fine";
+        }
+    }
+    helperElements.add(element);
+    return false;
+}
+
+Core.setRootExecutionFilter(filterHelperElements~ptr);
+import "check_elements_helper-ignore";
+Console.print("Collected %i helper elements.\n", helperElements.getLength());
+
+// --- Checking ----------------------------------------------------------------------------------------------------------
+
+func onNotice (notice: ref[Core.Notices.Notice]) {
+    var locations: Array[SourceLocationInfo] = notice.getSourceLocations();
+    Console.print("  listener: %s", notice.getCode().buf);
+    if locations.getLength() > 0 Console.print(" at (%i,%i)", locations(0).line, locations(0).column);
+    Console.print("\n");
+}
+
+// Returns the helper element collected by the filter at the given line.
+func elementAt (line: Int): ref[Node] {
+    def i: Int;
+    for i = 0, i < helperElements.getLength(), ++i {
+        var locations: Array[SourceLocationInfo] = helperElements(i).getSourceLocations();
+        if locations.getLength() > 0 && locations(0).line == line return helperElements(i);
+    }
+    Console.print("No element at line %i.\n", line);
+    return helperElements(0);
+}
+
+func check (title: CharsPtr, elements: ref[Array[ref[Node]]]) {
+    Console.print("%s:\n", title);
+    var result: Bool = Spp.buildMgr.checkElements(elements);
+    Console.print("  result: %i\n", result~cast[Int]);
+}
+
+// Root definitions of functions and global variables aren't statements, so the filter doesn't receive them; we'll get
+// their definitions directly instead.
+func checkAll {
+    def elements: Array[ref[Node]];
+
+    elements.add(elementAt(13));
+    check("invalid root statement", elements);
+
+    elements.clear();
+    elements.add(elementAt(14));
+    elements.add(takesInt~ast.owner);
+    check("valid root statement and function definition", elements);
+
+    elements.clear();
+    elements.add(returnsInt~ast);
+    check("valid function", elements);
+
+    elements.clear();
+    elements.add(elementAt(16));
+    check("module definition with an invalid module level statement", elements);
+
+    elements.clear();
+    elements.add(Broken~ast);
+    check("module with an invalid module level statement", elements);
+
+    elements.clear();
+    elements.add(elementAt(21));
+    check("valid module", elements);
+
+    elements.clear();
+    elements.add(goodGlobal~ast.owner);
+    check("valid global variable definition", elements);
+
+    elements.clear();
+    elements.add(badGlobal~ast.owner);
+    check("invalid global variable definition", elements);
+
+    elements.clear();
+    elements.add(takesInt~ast.owner);
+    elements.add(returnsInt~ast.owner);
+    elements.add(elementAt(13));
+    elements.add(elementAt(14));
+    elements.add(elementAt(16));
+    elements.add(elementAt(21));
+    elements.add(goodGlobal~ast.owner);
+    elements.add(badGlobal~ast.owner);
+    check("all elements together", elements);
+
+    elements.clear();
+    elements.add(elementAt(13));
+    check("invalid root statement again", elements);
+}
+
+Core.addNoticeListener(onNotice~ptr);
+checkAll();
+Core.removeNoticeListener(onNotice~ptr);
+Console.print("Nothing ran during the checks.\n");
+
+// --- Building and running normally afterwards ------------------------------------------------------------------------
+
+acceptFine = true;
+takesInt(5);
+Fine.run();
+Console.print("goodGlobal: %i\n", goodGlobal);

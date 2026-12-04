@@ -1,0 +1,52 @@
+Collected 4 helper elements.
+invalid root statement:
+[0;31mERROR SPPA1008: Provided arguments do not match signature.[0m
+  check_elements_helper-ignore.alusus (13,1)
+  listener: SPPA1008 at (13,1)
+  result: 0
+valid root statement and function definition:
+  result: 1
+valid function:
+  result: 1
+module definition with an invalid module level statement:
+[0;31mERROR SPPA1008: Provided arguments do not match signature.[0m
+  check_elements_helper-ignore.alusus (18,5)
+  listener: SPPA1008 at (18,5)
+  result: 0
+module with an invalid module level statement:
+[0;31mERROR SPPA1008: Provided arguments do not match signature.[0m
+  check_elements_helper-ignore.alusus (18,5)
+  listener: SPPA1008 at (18,5)
+  result: 0
+valid module:
+  result: 1
+valid global variable definition:
+  result: 1
+invalid global variable definition:
+[0;31mERROR SPPA1008: Provided arguments do not match signature.[0m
+  check_elements_helper-ignore.alusus (30,20)
+  listener: SPPA1008 at (30,20)
+  result: 0
+all elements together:
+[0;31mERROR SPPA1008: Provided arguments do not match signature.[0m
+  check_elements_helper-ignore.alusus (13,1)
+  listener: SPPA1008 at (13,1)
+[0;31mERROR SPPA1008: Provided arguments do not match signature.[0m
+  check_elements_helper-ignore.alusus (18,5)
+  listener: SPPA1008 at (18,5)
+[0;31mERROR SPPA1008: Provided arguments do not match signature.[0m
+  check_elements_helper-ignore.alusus (30,20)
+  listener: SPPA1008 at (30,20)
+  result: 0
+invalid root statement again:
+[0;31mERROR SPPA1008: Provided arguments do not match signature.[0m
+  check_elements_helper-ignore.alusus (13,1)
+  listener: SPPA1008 at (13,1)
+  result: 0
+Nothing ran during the checks.
+takesInt(4) ran.
+takesInt(5) ran.
+returnsInt ran.
+takesInt(3) ran.
+returnsInt ran.
+goodGlobal: 3

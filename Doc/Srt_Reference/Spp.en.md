@@ -64,16 +64,27 @@ This function returns 1 in case of success, 0 otherwise.
   handler this.checkElements (elements: ref[Array[ref[Core.Ast.Node]]]): Bool;
 ```
 
-Builds the given modules and functions to report the errors in them, without outputting or executing anything. Elements
-that aren't modules or functions are skipped. The errors are reported like any other build notice, so they are printed
-and passed to the listeners added through `Core.addNoticeListener`.
+Builds the given elements to report the errors in them, without outputting or executing anything. Each element is
+checked according to its kind:
+
+* A function: its body is built.
+* A module: its definitions are built, along with its initialization statements, which are the statements at module
+  level.
+* Any other element is built as a statement, the same way root statements are built when they run. This includes
+  variable definitions with initial values.
+
+A definition of a module or a function, like `myFunc~ast.owner` or a module definition received by a filter set with
+`Core.setRootExecutionFilter`, is checked as that module or function.
+
+The errors are reported like any other build notice, so they are printed and passed to the listeners added through
+`Core.addNoticeListener`, with the same codes and source locations as a normal build.
 
 This is meant for tools that load a program without running it, like a language server. Some errors, like an unknown
-symbol inside a function's body, are only detected when the code gets built, which never happens if the program isn't
-executed.
+symbol inside a function's body or a call that doesn't match a function's signature, are only detected when the code
+gets built, which never happens if the program isn't executed.
 
 All the elements are built in a single session, so their shared dependencies are only built once. The build is discarded
-afterwards, so the elements can still be built normally later.
+afterwards, so the elements can still be built and run normally later.
 
 The function returns 1 if all the elements were built successfully, 0 otherwise.
 
@@ -84,6 +95,26 @@ The function returns 1 if all the elements were built successfully, 0 otherwise.
       Spp.SeekerFlags.SKIP_OWNERS | Spp.SeekerFlags.SKIP_USES | Spp.SeekerFlags.SKIP_CHILDREN
   );
   Spp.buildMgr.checkElements(fns);
+```
+
+The following example collects the root statements and module definitions of a project without executing them, then
+checks them. A module definition is passed to the filter again with each later root statement, so it may be collected
+more than once, which is harmless. Root definitions of functions and global variables aren't passed to the filter, so
+they need to be collected separately, using `findElements` for example.
+
+```
+  def skipped: Array[ref[Core.Ast.Node]];
+
+  func skipProjectElements (element: ref[Core.Ast.Node]): Bool {
+      var path: String = Spp.astMgr.getSourceFullPathForElement(element);
+      if path.find("my_project") == -1 return true;
+      skipped.add(element);
+      return false;
+  }
+
+  Core.setRootExecutionFilter(skipProjectElements~ptr);
+  import "my_project/main";
+  Spp.buildMgr.checkElements(skipped);
 ```
 
 #### raiseBuildNotice

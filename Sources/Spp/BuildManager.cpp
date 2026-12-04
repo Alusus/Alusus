@@ -484,15 +484,43 @@ Bool BuildManager::_checkElements(TiObject *self, Array<Core::Ast::Node*> const 
 {
   PREPARE_SELF(buildMgr, BuildManager);
 
+  // Everything is built in a single offline session so shared dependencies are built once. Functions are built as
+  // they are, modules get their definitions built along with their initialization statements, and any other element
+  // is built as a statement. Module initializations and statements go into a single execution entry, which is only
+  // created if needed, and which never gets executed.
   SharedPtr<BuildSession> buildSession = buildMgr->prepareBuild(BuildManager::BuildType::OFFLINE, 0);
   Bool result = true;
+  Bool entryPrepared = false;
   for (Int i = 0; i < elements.getLength(); ++i) {
     auto element = elements(i);
     if (element == 0) continue;
-    if (!element->isDerivedFrom<Ast::Module>() && !element->isDerivedFrom<Ast::Function>()) continue;
-    if (!buildMgr->addElementToBuild(element, buildSession.get())) result = false;
+    // Root elements, like the ones a root execution filter receives, wrap modules and functions in definitions.
+    if (element->isDerivedFrom<Core::Ast::Definition>()) {
+      auto subject = static_cast<Core::Ast::Definition*>(element)->getSubject().get();
+      if (subject != 0 && (subject->isDerivedFrom<Ast::Module>() || subject->isDerivedFrom<Ast::Function>())) {
+        element = subject;
+      }
+    }
+    if (element->isDerivedFrom<Ast::Function>()) {
+      if (!buildMgr->addElementToBuild(element, buildSession.get())) result = false;
+      continue;
+    }
+    if (!entryPrepared) {
+      buildMgr->prepareExecutionEntry(buildSession.get());
+      entryPrepared = true;
+    }
+    if (element->isDerivedFrom<Ast::Module>()) {
+      if (!buildMgr->addElementToBuild(element, buildSession.get())) result = false;
+    }
+    if (!buildMgr->addElementToExecutionEntry(element, buildSession.get())) result = false;
   }
+  if (entryPrepared && !buildMgr->finalizeExecutionEntry(buildSession.get())) result = false;
   buildMgr->resetBuild(buildSession.get());
+  // Elements outside the root scope, like statements built through the AST and not added to it, aren't reached by
+  // resetBuild, so we'll clear their build data explicitly.
+  for (Int i = 0; i < elements.getLength(); ++i) {
+    buildMgr->resetBuildData(elements(i), buildSession->getExtraDataAccessor().get());
+  }
 
   return result;
 }
@@ -508,6 +536,7 @@ void BuildManager::_resetBuild(TiObject *self, BuildSession *buildSession)
   buildSession->setExecutionEntryName(0);
   buildSession->setExecutionEntryTgFunc(TioSharedPtr::null);
   buildSession->setExecutionEntryTgContext(TioSharedPtr::null);
+  buildSession->setExecutionEntryFailed(false);
 }
 
 
