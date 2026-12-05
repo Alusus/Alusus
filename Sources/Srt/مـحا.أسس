@@ -12,7 +12,7 @@
 اشمل "مـتم/متم"؛
 اشمل "Apm.alusus"؛
 
-عرف مـحا: لقب Apm؛
+ترجمة ar مـحا: Apm؛
 @دمج وحدة Apm{
-    عرف اشمل_حزمة: لقب importPackage
+    ترجمة ar اشمل_حزمة: importPackage
 }

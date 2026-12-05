@@ -1,0 +1,39 @@
+import "Srl/Console";
+import "Srl/String";
+import "Srl/Array";
+import "compiler";
+use Srl;
+use Core.Ast;
+
+// Tests retrieving the localized names of a definition through the Srt API.
+
+class Point {
+    def x: Int;
+}
+localization ar نـقطة: Point;
+localization fr Pointe: Point;
+localization ar نقطة: Point;
+localization ar نـقطة: Point;
+
+class Plain {
+    def x: Int;
+}
+
+func printNames (title: CharsPtr, names: Array[NameLocalization]) {
+    Console.print("%s (%d):\n", title, names.getLength());
+    def i: Int;
+    for i = 0, i < names.getLength(), ++i {
+        Console.print("  %s: %s\n", names(i).lang.buf, names(i).name.buf);
+    }
+}
+
+func test {
+    def def1: ref[Definition](castRef[Point~ast.owner, Definition]);
+    printNames("all", def1.getNameLocalizations());
+    printNames("ar", def1.getNameLocalizations("ar"));
+    printNames("en", def1.getNameLocalizations("en"));
+
+    def def2: ref[Definition](castRef[Plain~ast.owner, Definition]);
+    printNames("plain", def2.getNameLocalizations());
+}
+test();

@@ -333,16 +333,16 @@ void LibraryGateway::createGlobalDefs(Core::Main::RootManager *manager)
   src += platform;
   src += S(R"SRC(";
     };
-    عرّف الـعملية: لقب Process؛
+    ترجمة ar الـعملية: Process؛
     @دمج عرف Process: وحدة
     {
-      عرف عدد_المعطيات: لقب argCount؛
-      عرف المعطيات: لقب args؛
-      عرف عدد_الخيارات: لقب optionCount؛
-      عرف الخيارات: لقب options؛
-      عرف اللغة: لقب language؛
-      عرف مسار_القلب_التنفيذي: لقب coreBinPath؛
-      عرف النظام: لقب platform؛
+      ترجمة ar عدد_المعطيات: argCount؛
+      ترجمة ar المعطيات: args؛
+      ترجمة ar عدد_الخيارات: optionCount؛
+      ترجمة ar الخيارات: options؛
+      ترجمة ar اللغة: language؛
+      ترجمة ar مسار_القلب_التنفيذي: coreBinPath؛
+      ترجمة ar النظام: platform؛
     }؛
   )SRC");
   manager->processString(src.getBuf(), S("spp"));

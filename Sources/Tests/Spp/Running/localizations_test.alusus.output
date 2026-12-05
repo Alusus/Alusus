@@ -1,0 +1,10 @@
+describe Int: 5
+describe CharsPtr: text
+describe Int, Int: 1, 2
+describe Int: 7
+point: 3, 4, sum: 7
+box: 10
+box: templated
+count: 3
+colors: 0, 1
+double: 42

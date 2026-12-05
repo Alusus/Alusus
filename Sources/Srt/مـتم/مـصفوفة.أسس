@@ -13,27 +13,22 @@
 اشمل "Srl/Array"؛
 
 @دمج وحدة Srl {
-    عرّف مـصفوفة: لقب Array؛
+    ترجمة ar مـصفوفة: Array؛
     @دمج صنف Array {
-        عرف احجز: لقب reserve؛
-        عرف هات_الطول: لقب getLength؛
-        عرف حدد_الطول: لقب setLength؛
-        عرف هات_حجم_الصوان: لقب getBufSize؛
-        عرف عين: لقب assign؛
-        عرف عيّن: لقب assign؛
-        عرف أضف: لقب add؛
-        عرف اضف: لقب add؛
-        عرف حدد: لقب set؛
-        عرف احشر: لقب insert؛
-        عرف أزل: لقب remove؛
-        عرف ازل: لقب remove؛
-        عرف اجتزئ: لقب slice؛
-        عرف فرّغ: لقب clear؛
-        عرف فرغ: لقب clear؛
-        عرف هات: لقب get؛
+        ترجمة ar احجز: reserve؛
+        ترجمة ar هات_الطول: getLength؛
+        ترجمة ar حدد_الطول: setLength؛
+        ترجمة ar هات_حجم_الصوان: getBufSize؛
+        ترجمة ar عين: assign؛
+        ترجمة ar أضف: add؛
+        ترجمة ar حدد: set؛
+        ترجمة ar احشر: insert؛
+        ترجمة ar أزل: remove؛
+        ترجمة ar اجتزئ: slice؛
+        ترجمة ar فرغ: clear؛
     }؛
 
     @دمج صنف ArrayData {
-        عرف صوان: لقب buf؛
+        ترجمة ar صوان: buf؛
     }
 }؛

@@ -10,56 +10,56 @@
 //==============================================================================
 
 @دمج وحدة الـقلب {
-    عرف أسـاسيات: لقب Basic؛
+    ترجمة ar أسـاسيات: Basic؛
     @دمج وحدة أسـاسيات {
-        عرف هات_من_الخزينة_العامة: لقب getFromGlobalStorage؛
+        ترجمة ar هات_من_الخزينة_العامة: getFromGlobalStorage؛
 
-        عرف مـصنع_كائن_بهوية: لقب TiObjectFactory؛
+        ترجمة ar مـصنع_كائن_بهوية: TiObjectFactory؛
         @دمج صنف مـصنع_كائن_بهوية {
-            عرف أنشئ_محتكرا: لقب createPlain؛
-            عرف أنشئ_مشتركا: لقب createShared؛
-            عرف هيئ: لقب initialize؛
-            عرف أتلف: لقب terminate؛
+            ترجمة ar أنشئ_محتكرا: createPlain؛
+            ترجمة ar أنشئ_مشتركا: createShared؛
+            ترجمة ar هيئ: initialize؛
+            ترجمة ar أتلف: terminate؛
         }
 
-        عرف هـوية_صنف: لقب TypeInfo؛
+        ترجمة ar هـوية_صنف: TypeInfo؛
         @دمج صنف هـوية_صنف {
-            عرف اسم_الصنف: لقب typeName؛
-            عرف مسار_الصنف: لقب typeNamespace؛
-            عرف اسم_الحزمة: لقب packageName؛
-            عرف الرابط: لقب url؛
-            عرف الاسم_الفريد: لقب uniqueName؛
-            عرف هوية_صنف_السلف: لقب baseTypeInfo؛
-            عرف حجم_الكائن: لقب objectSize؛
-            عرف مصنع_الكائنات: لقب objectFactory؛
+            ترجمة ar اسم_الصنف: typeName؛
+            ترجمة ar مسار_الصنف: typeNamespace؛
+            ترجمة ar اسم_الحزمة: packageName؛
+            ترجمة ar الرابط: url؛
+            ترجمة ar الاسم_الفريد: uniqueName؛
+            ترجمة ar هوية_صنف_السلف: baseTypeInfo؛
+            ترجمة ar حجم_الكائن: objectSize؛
+            ترجمة ar مصنع_الكائنات: objectFactory؛
         }
 
-        عرف كـائن_بهوية: لقب TiObject؛
+        ترجمة ar كـائن_بهوية: TiObject؛
         @دمج صنف كـائن_بهوية {
-            عرف هات_هويتي: لقب getMyTypeInfo؛
-            عرف أمشتق_من: لقب isDerivedFrom؛
-            عرف هات_وسيطا: لقب getInterface؛
+            ترجمة ar هات_هويتي: getMyTypeInfo؛
+            ترجمة ar أمشتق_من: isDerivedFrom؛
+            ترجمة ar هات_وسيطا: getInterface؛
         }
 
-        عرف وسـيط_بهوية: لقب TiInterface؛
+        ترجمة ar وسـيط_بهوية: TiInterface؛
         @دمج صنف وسـيط_بهوية {
-            عرف هات_هويتي: لقب getMyInterfaceInfo؛
-            عرف هات_الكائن: لقب getTiObject؛
+            ترجمة ar هات_هويتي: getMyInterfaceInfo؛
+            ترجمة ar هات_الكائن: getTiObject؛
         }
 
-        عرف هات_وسيطا: لقب getInterface؛
-        عرف أمشتق_من: لقب isDerivedFrom؛
-        عرف مثل_سندا_بأمان: لقب dynCastRef؛
-        عرف مثل_سندنا_بأمان: لقب dynCastSrdRef؛
-        عرف عرف_سندا_بتمثيل_آمن: لقب defDynCastedRef؛
-        عرف أنشئ_كائنا_مشتركا: لقب newSrdObj؛
+        ترجمة ar هات_وسيطا: getInterface؛
+        ترجمة ar أمشتق_من: isDerivedFrom؛
+        ترجمة ar مثل_سندا_بأمان: dynCastRef؛
+        ترجمة ar مثل_سندنا_بأمان: dynCastSrdRef؛
+        ترجمة ar عرف_سندا_بتمثيل_آمن: defDynCastedRef؛
+        ترجمة ar أنشئ_كائنا_مشتركا: newSrdObj؛
 
         ماكرو عرب_صنفا_أساسيا [الاسم_الانجليزي، الاسم_العربي] {
-            عرف الاسم_العربي: لقب الاسم_الانجليزي؛
+            ترجمة ar الاسم_العربي: الاسم_الانجليزي؛
             @دمج صنف الاسم_العربي {
-                عرف القيمة: لقب value؛
-                عرف هات_هوية_الصنف: لقب getTypeInfo؛
-                عرف أنشئ: لقب create؛
+                ترجمة ar القيمة: value؛
+                ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+                ترجمة ar أنشئ: create؛
             }
         }
 
@@ -70,54 +70,54 @@
         عرب_صنفا_أساسيا[TiPtr، مـؤشر_بهوية]؛
         عرب_صنفا_أساسيا[TiStr، نـص_بهوية]؛
 
-        عرف ربـط: لقب Binding؛
+        ترجمة ar ربـط: Binding؛
         @دمج صنف ربـط {
-            عرف حدد_عضوا: لقب setMember؛
-            عرف هات_عدد_الأعضاء: لقب getMemberCount؛
-            عرف هات_عضوا: لقب getMember؛
-            عرف هات_الصنف_المطلوب_للعضو: لقب getMemberNeededType؛
-            عرف هات_اسم_العضو: لقب getMemberKey؛
-            عرف جد_تسلسل_العضو: لقب findMemberIndex؛
+            ترجمة ar حدد_عضوا: setMember؛
+            ترجمة ar هات_عدد_الأعضاء: getMemberCount؛
+            ترجمة ar هات_عضوا: getMember؛
+            ترجمة ar هات_الصنف_المطلوب_للعضو: getMemberNeededType؛
+            ترجمة ar هات_اسم_العضو: getMemberKey؛
+            ترجمة ar جد_تسلسل_العضو: findMemberIndex؛
         }
 
-        عرف احـتواء: لقب Containing؛
+        ترجمة ar احـتواء: Containing؛
         @دمج صنف احـتواء {
-            عرف حدد_عنصرا: لقب setElement؛
-            عرف هات_عدد_العناصر: لقب getElementCount؛
-            عرف هات_عنصرا: لقب getElement؛
-            عرف هات_الصنف_المطلوب_لعنصر: لقب getElementNeededType؛
-            عرف جد_تسلسل_عنصر: لقب findElementIndex؛
+            ترجمة ar حدد_عنصرا: setElement؛
+            ترجمة ar هات_عدد_العناصر: getElementCount؛
+            ترجمة ar هات_عنصرا: getElement؛
+            ترجمة ar هات_الصنف_المطلوب_لعنصر: getElementNeededType؛
+            ترجمة ar جد_تسلسل_عنصر: findElementIndex؛
         }
 
-        عرف احـتواء_مرن: لقب DynamicContaining؛
+        ترجمة ar احـتواء_مرن: DynamicContaining؛
         @دمج صنف احـتواء_مرن {
-            عرف أضف_عنصرا: لقب addElement؛
-            عرف احشر_عنصرا: لقب insertElement؛
-            عرف أزل_عنصرا: لقب removeElement؛
-            عرف هات_الصنف_المطلوب_للعناصر: لقب getElementsNeededType؛
+            ترجمة ar أضف_عنصرا: addElement؛
+            ترجمة ar احشر_عنصرا: insertElement؛
+            ترجمة ar أزل_عنصرا: removeElement؛
+            ترجمة ar هات_الصنف_المطلوب_للعناصر: getElementsNeededType؛
         }
 
-        عرف احـتواء_معجمي: لقب MapContaining؛
+        ترجمة ar احـتواء_معجمي: MapContaining؛
         @دمج صنف احـتواء_معجمي {
-            عرف حدد_عنصرا: لقب setElement؛
-            عرف هات_عنصرا: لقب getElement؛
-            عرف هات_الصنف_المطلوب_لعنصر: لقب getElementNeededType؛
-            عرف هات_اسم_عنصر: لقب getElementKey؛
-            عرف جد_تسلسل_عنصر: لقب findElementIndex؛
+            ترجمة ar حدد_عنصرا: setElement؛
+            ترجمة ar هات_عنصرا: getElement؛
+            ترجمة ar هات_الصنف_المطلوب_لعنصر: getElementNeededType؛
+            ترجمة ar هات_اسم_عنصر: getElementKey؛
+            ترجمة ar جد_تسلسل_عنصر: findElementIndex؛
         }
 
-        عرف احـتواء_معجمي_مرن: لقب DynamicMapContaining؛
+        ترجمة ar احـتواء_معجمي_مرن: DynamicMapContaining؛
         @دمج صنف احـتواء_معجمي_مرن {
-            عرف أضف_عنصرا: لقب addElement؛
-            عرف احشر_عنصرا: لقب insertElement؛
-            عرف أزل_عنصرا: لقب removeElement؛
-            عرف هات_الصنف_المطلوب_للعناصر: لقب getElementsNeededType؛
+            ترجمة ar أضف_عنصرا: addElement؛
+            ترجمة ar احشر_عنصرا: insertElement؛
+            ترجمة ar أزل_عنصرا: removeElement؛
+            ترجمة ar هات_الصنف_المطلوب_للعناصر: getElementsNeededType؛
         }
 
-        عرف رابـط: لقب BindingOf؛
-        عرف حـاوية: لقب ContainerOf؛
-        عرف حـاوية_مرنة: لقب DynContainerOf؛
-        عرف حـاوية_معجمية: لقب MapContainerOf؛
-        عرف حـاوية_معجمية_مرنة: لقب DynMapContainerOf؛
+        ترجمة ar رابـط: BindingOf؛
+        ترجمة ar حـاوية: ContainerOf؛
+        ترجمة ar حـاوية_مرنة: DynContainerOf؛
+        ترجمة ar حـاوية_معجمية: MapContainerOf؛
+        ترجمة ar حـاوية_معجمية_مرنة: DynMapContainerOf؛
     }
 }

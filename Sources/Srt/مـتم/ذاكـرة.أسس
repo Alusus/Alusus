@@ -14,26 +14,26 @@
 
 @دمج عرّف Srl: وحدة
 {
-    عرّف ذاكـرة: لقب Memory؛
+    ترجمة ar ذاكـرة: Memory؛
     @دمج عرف Memory: وحدة
     {
-        عرف احجز_نظامية: لقب sysAlloc؛
-        عرف أعد_الحجز_نظامية: لقب sysRealloc؛
-        عرف احجز_مرصوفا_نظامية: لقب sysAllocAligned؛
-        عرف حرر_نظامية: لقب sysFree؛
+        ترجمة ar احجز_نظامية: sysAlloc؛
+        ترجمة ar أعد_الحجز_نظامية: sysRealloc؛
+        ترجمة ar احجز_مرصوفا_نظامية: sysAllocAligned؛
+        ترجمة ar حرر_نظامية: sysFree؛
 
-        عرّف احجز: لقب alloc؛
-        عرّف أعد_الحجز: لقب realloc؛
-        عرّف احجز_مرصوفا: لقب allocAligned؛
-        عرّف حرر: لقب free؛
+        ترجمة ar احجز: alloc؛
+        ترجمة ar أعد_الحجز: realloc؛
+        ترجمة ar احجز_مرصوفا: allocAligned؛
+        ترجمة ar حرر: free؛
 
-        عرف خصص_الحجز: لقب overrideAllocator؛
-        عرف أعد_ضبط_الحجز: لقب resetAllocator؛
+        ترجمة ar خصص_الحجز: overrideAllocator؛
+        ترجمة ar أعد_ضبط_الحجز: resetAllocator؛
 
-        عرّف انسخ: لقب copy؛
-        عرف انقل: لقب move؛
-        عرّف قارن: لقب compare؛
-        عرّف اضبط: لقب set؛
+        ترجمة ar انسخ: copy؛
+        ترجمة ar انقل: move؛
+        ترجمة ar قارن: compare؛
+        ترجمة ar اضبط: set؛
     }؛
 }؛
 

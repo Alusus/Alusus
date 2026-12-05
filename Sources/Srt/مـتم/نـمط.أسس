@@ -13,16 +13,15 @@
 اشمل "Srl/Regex"؛
 
 @دمج وحدة Srl {
-    عرّف نـمط: لقب Regex؛
+    ترجمة ar نـمط: Regex؛
     @دمج عرف Regex: {
-        عرف طابق: لقب match؛
+        ترجمة ar طابق: match؛
 
-        عرف مـطابق: لقب Matcher؛
+        ترجمة ar مـطابق: Matcher؛
         @دمج صنف مـطابق {
-            عرف هيئ: لقب initialize؛
-            عرف حرر: لقب release؛
-            عرف طابق: لقب match؛
+            ترجمة ar هيئ: initialize؛
+            ترجمة ar حرر: release؛
+            ترجمة ar طابق: match؛
         }
     }
 }
-

@@ -13,49 +13,44 @@
 اشمل "Srl/String"؛
 
 @دمج وحدة Srl {
-    عرف قـالب_نص: لقب StringBase؛
+    ترجمة ar قـالب_نص: StringBase؛
     @دمج عرف StringBase:
     {
-        عرف صوان: لقب buf؛
+        ترجمة ar صوان: buf؛
 
-        عرّف هات_الطول: لقب getLength؛
-        عرف احجز: لقب alloc؛
-        عرف غير_الحجز: لقب realloc؛
-        عرّف عين: لقب assign؛
-        عرّف عيّن: لقب assign؛
-        عرف ألحق: لقب append؛
-        عرف الحق: لقب append؛
-        عرّف سلسل: لقب concat؛
-        عرّف جد: لقب find؛
-        عرّف جد_آخر: لقب findLast؛
-        عرّف قارن: لقب compare؛
-        عرف استبدل: لقب replace؛
-        عرف شذب: لقب trim؛
-        عرف شذب_البداية: لقب trimStart؛
-        عرف شذب_النهاية: لقب trimEnd؛
-        عرف كبر: لقب toUpperCase؛
-        عرف صغر: لقب toLowerCase؛
-        عرف اجتزئ: لقب slice؛
-        عرف قطع: لقب split؛
-        عرف ادمج: لقب merge؛
-        عرف فرغ: لقب clear؛
+        ترجمة ar هات_الطول: getLength؛
+        ترجمة ar احجز: alloc؛
+        ترجمة ar غير_الحجز: realloc؛
+        ترجمة ar عين: assign؛
+        ترجمة ar ألحق: append؛
+        ترجمة ar سلسل: concat؛
+        ترجمة ar جد: find؛
+        ترجمة ar جد_آخر: findLast؛
+        ترجمة ar قارن: compare؛
+        ترجمة ar استبدل: replace؛
+        ترجمة ar شذب: trim؛
+        ترجمة ar شذب_البداية: trimStart؛
+        ترجمة ar شذب_النهاية: trimEnd؛
+        ترجمة ar كبر: toUpperCase؛
+        ترجمة ar صغر: toLowerCase؛
+        ترجمة ar اجتزئ: slice؛
+        ترجمة ar قطع: split؛
+        ترجمة ar ادمج: merge؛
+        ترجمة ar فرغ: clear؛
 
-        عرّف انسخ: لقب copy؛
-        عرّف امسح: لقب scan؛
-        عرف أهو_فراغ: لقب isSpace؛
-        عرف اهو_فراغ: لقب isSpace؛
-        عرف أمتطابق: لقب isEqual؛
-        عرف امتطابق: لقب isEqual؛
-        عرف أزل: لقب remove؛
-        عرف ازل: لقب remove؛
+        ترجمة ar انسخ: copy؛
+        ترجمة ar امسح: scan؛
+        ترجمة ar أهو_فراغ: isSpace؛
+        ترجمة ar أمتطابق: isEqual؛
+        ترجمة ar أزل: remove؛
     }؛
 
-    عرف نـص: لقب String؛
+    ترجمة ar نـص: String؛
     @دمج صنف نـص {
-        عرف املأ: لقب format؛
-        عرف اقرأ_صحيحا: لقب parseInt؛
-        عرف اقرأ_عائما: لقب parseFloat؛
-        عرف اقرأ_محرف_هكس: لقب parseHexDigit؛
+        ترجمة ar املأ: format؛
+        ترجمة ar اقرأ_صحيحا: parseInt؛
+        ترجمة ar اقرأ_عائما: parseFloat؛
+        ترجمة ar اقرأ_محرف_هكس: parseHexDigit؛
     }
 }
 

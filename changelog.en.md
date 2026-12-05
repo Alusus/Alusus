@@ -133,6 +133,14 @@
 * Added the `jitCompileThread` command line option. Passing `--opt jitCompileThread=0` makes the JIT that builds
   preprocess code compile on the thread that needs the code instead of a dedicated thread, which programs that call
   `fork` after preprocessing has started need, since the compile thread doesn't exist in the child process.
+* Added the `localization` command, which gives the definitions of a given name an additional name in a given
+  language, as in `localization fr ajouter: add;`. A single localization applies to every definition of that name in the
+  same scope, including overloads defined after it or merged into the scope later. Unlike aliases, localizations add
+  names to the existing definitions instead of creating new ones, so tools can find all the names of a definition.
+  The command is represented by the new `Core.Ast.Localization` class. `localization` is now a keyword.
+* Plain blocks, like the ones used for defining enums (`def MyEnum: { def A: 0; ... }`), can now be merged into
+  with `@merge`, just like modules. `Core.Ast.Scope` now implements the `Mergeable` interface instead of
+  `Spp.Ast.Module`.
 
 ### Compiler Fixes
 
@@ -201,6 +209,19 @@
   - `Core.getImportedFiles` returns the full paths of the source files imported so far.
   - `Spp.buildMgr.checkElements` builds the given modules and functions to report their errors, without outputting
     or executing anything.
+* Added `Core.Ast.Definition.getNameLocalizations` to return the names given to a definition by localizations, as
+  objects of the new `Core.Ast.NameLocalization` class.
+* The Arabic names of the standard libraries are now defined using the `localization` command instead of aliases,
+  except for names that refer to definitions in other scopes or to type expressions, which remain aliases.
+* The Arabic names of enum values, like the ones of `Spp.SeekerFlags` and `Net.CurlOpt`, are now localizations added
+  to the original enum, instead of aliases in a separate Arabic enum. This also fixes the Arabic names of three
+  `CurlOpt` values that pointed to misspelled targets.
+* Removed the duplicate Arabic names that were misspelled without hamza, leaving only the correctly spelled ones, and
+  fixed the spelling of the Arabic names of `Net.CurlOpt.POST`, `Net.CurlOpt.POSTFIELDS`, `Net.CurlOpt.POSTFIELDSIZE`,
+  and `Net.CurlOpt.HTTPPOST`.
+* Removed the duplicate Arabic names of `Array.assign`, `String.assign`, `Array.clear`, and `Map.clear` that were
+  written with shadda, leaving only the variants without it.
+* Renamed `Core.addLocalization` to `Core.addStringLocalization` to avoid confusion with the `localization` command.
 
 ### Standard Libraries Fixes
 

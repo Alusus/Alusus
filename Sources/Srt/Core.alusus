@@ -38,8 +38,8 @@ module Core {
         _insertClassPadding(rootManager, definedSize, classUniqueName);
     }
 
-    @expname[addLocalization]
-    func addLocalization (locale: ptr[array[Word[8]]], key: ptr[array[Word[8]]], value: ptr[array[Word[8]]]);
+    @expname[addStringLocalization]
+    func addStringLocalization (locale: ptr[array[Word[8]]], key: ptr[array[Word[8]]], value: ptr[array[Word[8]]]);
 
     // The functions below use the types defined in Core/Ast and Core/Notices, so they need the "compiler" import.
 

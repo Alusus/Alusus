@@ -1149,6 +1149,9 @@ Bool Generator::_generateStatement(
     retVal = generator->commandGenerator->generateReturnStatement(returnStatement, generation, session);
   } else if (astNode->isDerivedFrom<Core::Ast::Bridge>()) {
     retVal = generator->astHelper->validateUseStatement(static_cast<Core::Ast::Bridge*>(astNode));
+  } else if (astNode->isDerivedFrom<Core::Ast::Localization>()) {
+    // Localizations are applied by their scopes, so there is nothing to generate.
+    retVal = true;
   } else {
     session->getDestructionStack()->pushScope();
 

@@ -107,7 +107,8 @@ void StandardFactory::createGrammar(
     S("use"), S("استخدم"),
     S("dump_ast"), S("أدرج_ش_ب_م"),
     S("alias"), S("لقب"),
-    S("within"), S("ضمن")
+    S("within"), S("ضمن"),
+    S("localization"), S("ترجمة")
   });
 }
 
@@ -1819,7 +1820,8 @@ void StandardFactory::createMainProductionModule(Bool exprOnly)
       PARSE_REF(S("module.Def")),
       PARSE_REF(S("module.Use")),
       PARSE_REF(S("module.DumpAst")),
-      PARSE_REF(S("module.Within"))
+      PARSE_REF(S("module.Within")),
+      PARSE_REF(S("module.Localization"))
     });
 
     // SubjectCommandGroup
@@ -1987,6 +1989,57 @@ void StandardFactory::createMainProductionModule(Bool exprOnly)
         });
         alias->setReference(getSharedPtr(currentList->getElement(1)));
         state->setData(alias);
+      }
+    ));
+
+    //// Localization = "localization" + Expression + Expression
+    this->createCommand(S("root.Main.Localization"), {{
+      Map::create({}, { { S("localization"), 0 }, { S("ترجمة"), 0 } }),
+      {
+        {
+          PARSE_REF(S("module.Subject.Identifier")),
+          TiInt::create(0),
+          TiInt::create(1),
+          TiInt::create(ParsingFlags::PASS_ITEMS_UP)
+        },
+        {
+          PARSE_REF(S("module.Expression")),
+          TiInt::create(1),
+          TiInt::create(1),
+          TiInt::create(ParsingFlags::PASS_ITEMS_UP)
+        }
+      }
+    }}, newSrdObj<CustomParsingHandler>(
+      [](Parser *parser, ParserState *state)
+      {
+        auto node = state->getData().get();
+        auto currentList = ti_cast<Containing<Ast::Node>>(node);
+        auto sl = Core::Ast::findSourceLocation(node);
+        // Expecting: localization <lang> <new_name>: <old_name>
+        Ast::Identifier *lang = 0;
+        Ast::LinkOperator *link = 0;
+        if (currentList != 0 && currentList->getElementCount() == 3) {
+          lang = ti_cast<Ast::Identifier>(currentList->getElement(1));
+          link = ti_cast<Ast::LinkOperator>(currentList->getElement(2));
+        }
+        Ast::Identifier *name = 0;
+        Ast::Identifier *target = 0;
+        if (link != 0 && link->getType() == S(":")) {
+          name = link->getFirst().ti_cast_get<Ast::Identifier>();
+          target = link->getSecond().ti_cast_get<Ast::Identifier>();
+        }
+        if (lang == 0 || name == 0 || target == 0) {
+          state->addNotice(newSrdObj<Notices::InvalidLocalizationCommandNotice>(sl));
+          state->setData(SharedPtr<Ast::Node>(0));
+          return;
+        }
+        state->setData(Ast::Localization::create({
+          { "prodId", node->getProdId() },
+          { "sourceLocation", sl },
+          { "lang", lang->getValue() },
+          { "name", name->getValue() },
+          { "target", target->getValue() }
+        }));
       }
     ));
   }
