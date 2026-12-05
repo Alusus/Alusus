@@ -1924,7 +1924,7 @@ A record that holds the date and time information.
 #### getTimestamp
 
 ```
-@expname[time] func getTimestamp (result: ptr[Word[64]]): ptr[Word[64]];
+@expname[time] func getTimestamp (result: ptr[ArchInt]): ArchInt;
 ```
 
 Returns the time as the number of seconds since the Epoch. This is the same as `time` function for POSIX.

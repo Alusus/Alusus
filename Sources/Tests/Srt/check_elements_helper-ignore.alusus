@@ -1,0 +1,30 @@
+// The root elements of this file are excluded from execution by check_elements_test.alusus, which then checks them
+// with Spp.buildMgr.checkElements.
+
+func takesInt (i: Int) {
+    Console.print("takesInt(%i) ran.\n", i);
+}
+
+func returnsInt (): Int {
+    Console.print("returnsInt ran.\n");
+    return 3;
+}
+
+takesInt();
+takesInt(1);
+
+module Broken {
+    takesInt(2);
+    takesInt();
+}
+
+module Fine {
+    def initialized: Int(returnsInt());
+    takesInt(4);
+    func run {
+        takesInt(initialized);
+    }
+}
+
+def goodGlobal: Int(returnsInt());
+def badGlobal: Int(takesInt());
