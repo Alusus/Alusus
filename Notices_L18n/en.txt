@@ -23,6 +23,7 @@ CD1002:Missing definition name in 'def' command.
 CD1003:Invalid 'def' command.
 CD1004:Incompatible 'def' merge.
 CD1005:Invalid or missing target scope in 'within' command.
+CD1006:Invalid 'localization' command. Expected a language code followed by `new_name: old_name`.
 
 CG1001:Unrecognized error.
 CG1002:Invalid argument for 'dump_ast' command.

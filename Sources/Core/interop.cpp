@@ -22,7 +22,7 @@ DL_EXPORTED void* getFromGlobalStorage(Char const *name)
   return GLOBAL_STORAGE->getObject(name);
 }
 
-DL_EXPORTED void addLocalization(Char const *locale, Char const *key, Char const *value)
+DL_EXPORTED void addStringLocalization(Char const *locale, Char const *key, Char const *value)
 {
   Core::Notices::L18nDictionary::getSingleton()->addEntry(locale, key, value);
 }
@@ -161,6 +161,25 @@ DL_EXPORTED Srl::Array<SourceLocationInfo> CoreAstNode_getSourceLocations(Core::
 {
   Srl::Array<SourceLocationInfo> result;
   collectSourceLocationInfos(self->getSourceLocation().get(), result);
+  return result;
+}
+
+
+//==============================================================================
+// Core::Ast::Definition Functions
+
+/// Returns the names given to the definition by localizations in its scope, in the order in which the localizations
+/// were added. If lang is not null only the names of that language are returned.
+DL_EXPORTED Srl::Array<Core::Ast::Definition::NameLocalization> CoreAstDefinition_getNameLocalizations(
+  Core::Ast::Definition *self, Char const *lang
+) {
+  auto const &localizations = self->getNameLocalizations();
+  // Without a language filter the array is returned as is, which only shares its buffer.
+  if (lang == 0) return localizations;
+  Srl::Array<Core::Ast::Definition::NameLocalization> result;
+  for (Int i = 0; i < localizations.getLength(); ++i) {
+    if (localizations(i).lang == lang) result.add(localizations(i));
+  }
   return result;
 }
 

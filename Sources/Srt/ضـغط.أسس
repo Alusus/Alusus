@@ -12,9 +12,9 @@
 اشمل "مـتم/متم"؛
 اشمل "Zip.alusus"؛
 
-عرف ضـغط: لقب Zip؛
+ترجمة ar ضـغط: Zip؛
 @دمج عرف Zip: وحدة
 {
-  عرف استخرج_من_ملف: لقب extractFromFile؛
-  عرف اضغط_إلى_ملف: لقب compressToFile؛
+  ترجمة ar استخرج_من_ملف: extractFromFile؛
+  ترجمة ar اضغط_إلى_ملف: compressToFile؛
 }؛

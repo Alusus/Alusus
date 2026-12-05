@@ -27,6 +27,24 @@ class Definition : public Node, public MapContaining<Node>
   IMPLEMENT_INTERFACES(Node, MapContaining<Node>);
   OBJECT_FACTORY(Definition);
 
+  // The owning scope maintains the localized names.
+  friend class Scope;
+
+
+  //============================================================================
+  // Types
+
+  /**
+   * @brief A name given to the definition by a Localization in the definition's scope.
+   * Mirrored by `Core.Ast.NameLocalization` on Alusus side, which receives the array of these objects as is. Str has
+   * no members of its own, so it has the same layout as `Srl.String`.
+   */
+  public: struct NameLocalization
+  {
+    Str name;
+    Str lang;
+  };
+
 
   //============================================================================
   // Member Variables
@@ -34,6 +52,13 @@ class Definition : public Node, public MapContaining<Node>
   private: TiStr name;
   private: SharedPtr<Node> subject;
   private: TiBool toMerge;
+
+  /**
+   * @brief Names given to this definition by localizations in its scope.
+   * These are derived from the Localization objects in the owning scope, which maintains this list, so they aren't
+   * part of the definition's data and aren't cloned with it.
+   */
+  private: Srl::Array<NameLocalization> localizedNames;
 
 
   //============================================================================
@@ -77,6 +102,14 @@ class Definition : public Node, public MapContaining<Node>
   {
     return this->name;
   }
+
+  public: Srl::Array<NameLocalization> const& getNameLocalizations() const
+  {
+    return this->localizedNames;
+  }
+
+  /// Check whether the given name is the primary name or one of the localized names of this definition.
+  public: Bool hasName(Char const *n) const;
 
   public: void setSubject(SharedPtr<Node> const &t)
   {

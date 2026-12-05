@@ -13,12 +13,11 @@
 اشمل "Srl/Possible"؛
 
 @دمج وحدة مـتم {
-    عرف لـا_مضمون: لقب Possible؛
+    ترجمة ar لـا_مضمون: Possible؛
     @دمج صنف لـا_مضمون {
-        عرف القيمة: لقب value؛
-        عرف الخطأ: لقب error؛
-        عرف نجاح: لقب success؛
-        عرف فشل: لقب failure؛
+        ترجمة ar القيمة: value؛
+        ترجمة ar الخطأ: error؛
+        ترجمة ar نجاح: success؛
+        ترجمة ar فشل: failure؛
     }
 }
-

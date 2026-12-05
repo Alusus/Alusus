@@ -11,9 +11,9 @@
 
 اشمل "Oop"؛
 
-عرف نـبك: لقب Oop؛
+ترجمة ar نـبك: Oop؛
 @دمج وحدة نـبك {
-    عرف عرف_جدول_دالات: لقب defVtable؛
-    عرف اشتق_جدول_دالات: لقب inheritVTable؛
-    عرف اشتق_صنفا: لقب inheritClass؛
+    ترجمة ar عرف_جدول_دالات: defVtable؛
+    ترجمة ar اشتق_جدول_دالات: inheritVTable؛
+    ترجمة ar اشتق_صنفا: inheritClass؛
 }

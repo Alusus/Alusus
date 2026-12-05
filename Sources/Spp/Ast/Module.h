@@ -18,14 +18,12 @@ namespace Spp::Ast
 
 using namespace Core;
 
-class Module : public Core::Ast::Scope, public Core::Ast::Mergeable
+class Module : public Core::Ast::Scope
 {
   //============================================================================
   // Type Info
 
-  TYPE_INFO(Module, Core::Ast::Scope, "Spp.Ast", "Spp", "alusus.org", (
-    INHERITANCE_INTERFACES(Core::Ast::Mergeable)
-  ));
+  TYPE_INFO(Module, Core::Ast::Scope, "Spp.Ast", "Spp", "alusus.org");
   OBJECT_FACTORY(Module);
 
 
@@ -37,12 +35,6 @@ class Module : public Core::Ast::Scope, public Core::Ast::Mergeable
   IMPLEMENT_ATTR_CONSTRUCTOR(Module);
 
   IMPLEMENT_ATTR_LIST_CONSTRUCTOR(Module);
-
-
-  //============================================================================
-  // Mergeable Implementation
-
-  public: virtual Bool merge(Core::Ast::Node *src, Core::Ast::Seeker *seeker, Core::Notices::Store *noticeStore);
 
 }; // class
 

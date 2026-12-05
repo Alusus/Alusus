@@ -1,0 +1,35 @@
+------------------ Parsed Data Dump ------------------
+StringLiteral: hello [Main.Subject.Literal]
+------------------------------------------------------
+------------------ Parsed Data Dump ------------------
+StringLiteral: hello [Main.Subject.Literal]
+------------------------------------------------------
+------------------ Parsed Data Dump ------------------
+StringLiteral: world [Main.Subject.Literal]
+------------------------------------------------------
+[0;31mERROR CG1002: Invalid argument for 'dump_ast' command.[0m
+  localizations_test.alusus (20,10)
+------------------ Parsed Data Dump ------------------
+Scope [Main.Statements.StmtList]
+ Definition [Main.Def] greeting: StringLiteral: hello [Main.Subject.Literal]
+ Localization [Main.Localization] ar تحية: greeting
+ Localization [Main.Localization] fr salut: greeting
+ Localization [Main.Localization] ar عالم: world
+ Definition [Main.Def] world: StringLiteral: world [Main.Subject.Literal]
+ Localization [Main.Localization] en hi: تحية
+ Localization [Main.Localization] ar تحية: greeting
+------------------------------------------------------
+------------------ Parsed Data Dump ------------------
+StringLiteral: hello [Main.Subject.Literal]
+------------------------------------------------------
+------------------ Parsed Data Dump ------------------
+StringLiteral: extra [Main.Subject.Literal]
+------------------------------------------------------
+[0;31mERROR CP1001: Parser syntax error.[0m
+  localizations_test.alusus (32,16)
+[0;31mERROR CD1006: Invalid 'localization' command. Expected a language code followed by `new_name: old_name`.[0m
+  localizations_test.alusus (33,1)
+[0;31mERROR CD1006: Invalid 'localization' command. Expected a language code followed by `new_name: old_name`.[0m
+  localizations_test.alusus (34,1)
+[0;31mERROR CD1006: Invalid 'localization' command. Expected a language code followed by `new_name: old_name`.[0m
+  localizations_test.alusus (35,1)

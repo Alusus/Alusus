@@ -19,10 +19,10 @@ func importFile (filename: ptr[array[Char]]);
 تشمل الملف المعطى اسمه. هذه الدالة تعمل عمل الإيعاز `اشمل` (import) ولا تختلف عن ذلك الإيعاز سوى بقدرتها
 على شمول الملفات بشكل ديناميكي، أي باستخدام اسم ملف مولّد ديناميكيًا أثناء التنفيذ.
 
-## الدالة: أضف_ترجمة (addLocalization)
+## الدالة: أضف_ترجمة_نص (addStringLocalization)
 
 ```
-دالة أضف_ترجمة (
+دالة أضف_ترجمة_نص (
     رمز_اللغة: مؤشر[مصفوفة[مـحرف]]،
     المفتاح: مؤشر[مصفوفة[مـحرف]]،
     القيمة: مؤشر[مصفوفة[مـحرف]]
@@ -30,7 +30,7 @@ func importFile (filename: ptr[array[Char]]);
 ```
 
 ```
-func addLocalization (
+func addStringLocalization (
     locale: ptr[array[Char]],
     key: ptr[array[Char]],
     value: ptr[array[Char]]
@@ -1060,6 +1060,33 @@ Console.print("%s\n", castRef[link.first, Identifier].value.value.buf);
 * تـعريف (Definition)
 
     الخصائص: `الاسم: نـص_بهوية` (`name: TiStr`)، `للدمج: ثـنائي_بهوية` (`toMerge: TiBool`)، `الموضوع: عـقدة` (`subject: Node`).
+
+    `الاسم` هو الاسم الأصلي للتعريف. يمكن استرجاع الأسماء المعطاة للتعريف بواسطة الأمر `ترجمة` (localization) (انظر
+    [الترجمة](../lang_reference.ar.md#الترجمة)) باستخدام الدالتين التاليتين:
+
+    ```
+      عملية هذا.هات_ترجمات_الاسم (): مـصفوفة[تـرجمة_اسم]؛
+      عملية هذا.هات_ترجمات_الاسم (اللغة: مؤشر[مصفوفة[محرف]]): مـصفوفة[تـرجمة_اسم]؛
+    ```
+
+    ```
+      handler this.getNameLocalizations (): Array[NameLocalization];
+      handler this.getNameLocalizations (lang: ptr[array[Char]]): Array[NameLocalization];
+    ```
+
+    تُرجع الصيغة الأولى كل الأسماء المعطاة للتعريف بترتيب إضافة الترجمات، بينما تُرجع الصيغة الثانية الأسماء المعطاة
+    باللغة المحددة فقط. الصنف `تـرجمة_اسم` (`NameLocalization`) معرف داخل الوحدة `الـقلب.شـبم` (`Core.Ast`) ويحتوي
+    العناصر التالية:
+
+    * `الاسم: نـص` (`name: String`): الاسم المعطى للتعريف.
+    * `اللغة: نـص` (`lang: String`): رمز لغة الاسم.
+
+* تـرجمة (Localization)
+
+    الخصائص: `اللغة: نـص_بهوية` (`lang: TiStr`)، `الاسم: نـص_بهوية` (`name: TiStr`)، `الهدف: نـص_بهوية` (`target: TiStr`).
+
+    يمثل هذا الصنف الأمر `ترجمة` (localization) الذي يعطي التعريفات المسماة `الهدف` في المجال نفسه الاسم الإضافي
+    `الاسم` باللغة `اللغة`.
 
 * إيـعاز (GenericCommand)
 

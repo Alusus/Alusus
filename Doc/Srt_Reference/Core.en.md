@@ -14,10 +14,10 @@ func importFile (filename: ptr[array[Char]]);
 Include the file with the given name. This function do the work of `import` directive and does not differ from it
 except that it is able to include files dynamically, by using the name of a file generated dynamically at run time.
 
-## addLocalization Function
+## addStringLocalization Function
 
 ```
-func addLocalization (
+func addStringLocalization (
     locale: ptr[array[Char]],
     key: ptr[array[Char]],
     value: ptr[array[Char]]
@@ -824,6 +824,28 @@ access interfaces mentioned above.
 * Definition
 
   Properties: `name: TiStr`, `toMerge: TiBool`, `subject: Node`.
+
+  `name` is the definition's original name. The names given to the definition by the `localization` command (see
+  [Localization](../lang_reference.en.md#localization)) can be retrieved with the following methods:
+
+  ```
+    handler this.getNameLocalizations (): Array[NameLocalization];
+    handler this.getNameLocalizations (lang: ptr[array[Char]]): Array[NameLocalization];
+  ```
+
+  The first form returns all the names given to the definition, in the order in which the localizations were added,
+  while the second form returns only the names given in the specified language. `NameLocalization` is defined inside
+  module `Core.Ast` and has the following members:
+
+  * `name: String`: The name given to the definition.
+  * `lang: String`: The language code of the name.
+
+* Localization
+
+  Properties: `lang: TiStr`, `name: TiStr`, `target: TiStr`.
+
+  Represents the `localization` command, which gives the definitions named `target` in the same scope the additional
+  name `name` in the language `lang`.
 
 * GenericCommand
 

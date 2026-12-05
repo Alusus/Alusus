@@ -9,75 +9,77 @@
  */
 //==============================================================================
 
-عرف نـبم: لقب Spp؛
+ترجمة ar نـبم: Spp؛
 @دمج عرف Spp: وحدة
 {
-    عرف خـيارات_الساعي: {
-        عرف _تخطى_المالكين_: لقب SeekerFlags.SKIP_OWNERS؛
-        عرف _تخطى_المملوكين_: لقب SeekerFlags.SKIP_OWNED؛
-        عرف _تخطى_الاستخدامات_: لقب SeekerFlags.SKIP_USES؛
-        عرف _تخطى_الأبناء_: لقب SeekerFlags.SKIP_CHILDREN؛
+    ترجمة ar خـيارات_الساعي: SeekerFlags؛
+    @دمج عرف SeekerFlags: {
+        ترجمة ar _تخطى_المالكين_: SKIP_OWNERS؛
+        ترجمة ar _تخطى_المملوكين_: SKIP_OWNED؛
+        ترجمة ar _تخطى_الاستخدامات_: SKIP_USES؛
+        ترجمة ar _تخطى_الأبناء_: SKIP_CHILDREN؛
     }
     
-    عرف نـطاق_التعريف: {
-        عرف _دالة_: 0؛
-        عرف _كائن_: 1؛
-        عرف _عمومي_: 2؛
+    ترجمة ar نـطاق_التعريف: DefinitionDomain؛
+    @دمج عرف DefinitionDomain: {
+        ترجمة ar _دالة_: FUNCTION؛
+        ترجمة ar _كائن_: OBJECT؛
+        ترجمة ar _عمومي_: GLOBAL؛
     }
 
-    عرف مدير_القواعد: لقب grammarMgr؛
-    عرف مـدير_القواعد: لقب GrammarMgr؛
+    ترجمة ar مدير_القواعد: grammarMgr؛
+    ترجمة ar مـدير_القواعد: GrammarMgr؛
     @دمج صنف مـدير_القواعد {
-        عرف أضف_أمرا_مخصصا: لقب addCustomCommand؛
-        عرف أضف_قاعدة_مخصصة: لقب addCustomGrammar؛
+        ترجمة ar أضف_أمرا_مخصصا: addCustomCommand؛
+        ترجمة ar أضف_قاعدة_مخصصة: addCustomGrammar؛
     }
 
-    عرف مدير_شبم: لقب astMgr؛
-    عرف مـدير_شبم: لقب AstMgr؛
+    ترجمة ar مدير_شبم: astMgr؛
+    ترجمة ar مـدير_شبم: AstMgr؛
     @دمج صنف AstMgr {
-        عرف جد_عناصر: لقب findElements؛
-        عرف هات_اسم_تعريف: لقب getDefinitionName؛
-        عرف هات_المبدلات: لقب getModifiers؛
-        عرف جد_مبدلا: لقب findModifier؛
-        عرف جد_مبدلا_لعنصر: لقب findModifierForElement؛
-        عرف هات_كلمة_المبدل_المفتاحية: لقب getModifierKeyword؛
-        عرف هات_معطيات_مبدل: لقب getModifierParams؛
-        عرف هات_المعطيات_النصية_لمبدل: لقب getModifierStringParams؛
-        عرف هات_النصوص_من_معطيات_نصية: لقب getStringsFromStringParams؛
-        عرف هات_متغيرات_صنف: لقب getClassVars؛
-        عرف هات_أسماء_متغيرات_صنف: لقب getClassVarNames؛
-        عرف هات_دالات_صنف: لقب getClassFuncs؛
-        عرف هات_أسماء_دالات_صنف: لقب getClassFuncNames؛
-        عرف هات_أصناف_معطيات_دالة: لقب getFuncArgTypes؛
-        عرف هات_صنف_معطى_دالة: لقب getFuncArgType؛
-        عرف هات_المسار_الكامل_لشفرة_عنصر: لقب getSourceFullPathForElement؛
-        عرف هات_مجلد_شفرة_عنصر: لقب getSourceDirectoryForElement؛
-        عرف أضف_عنصرا_قابلا_للدمج: لقب addPossiblyMergeableElement؛
-        عرف احشر_شبم: لقب insertAst؛
-        عرف أنشئ_شبم: لقب buildAst؛
-        عرف هات_مالك_عبارة_التمهيد_الحالية: لقب getCurrentPreprocessOwner؛
-        عرف هات_محشر_عبارة_التمهيد_الحالية: لقب getCurrentPreprocessInsertionPosition؛
-        عرف هات_نطاق_المتغير: لقب getVariableDomain؛
-        عرف تتبع_الصنف: لقب traceType؛
-        عرف طابق_طبعة_قالب: لقب matchTemplateInstance؛
-        عرف أهو_قابل_للتمثيل: لقب isCastableTo؛
-        عرف استنبط_صنف_الناتج: لقب computeResultType؛
-        عرف كرر_شبم: لقب cloneAst؛
-        عرف أدرج_شبم: لقب dumpAst؛
-        عرف هات_صنف_السند_ل: لقب getReferenceTypeFor؛
-        عرف حاول_جلب_صنف_المحتوى_العميق: لقب tryGetDeepReferenceContentType؛
-        عرف مهد_متن_صنف: لقب preprocessTypeBody؛
-        عرف مهد_متن_دالة: لقب preprocessFunctionBody؛
-        عرف احشر_عمليات_النسخ: لقب insertCopyHandlers؛
-        عرف احشر_مكونا: لقب insertMixin؛
+        ترجمة ar جد_عناصر: findElements؛
+        ترجمة ar هات_اسم_تعريف: getDefinitionName؛
+        ترجمة ar هات_المبدلات: getModifiers؛
+        ترجمة ar جد_مبدلا: findModifier؛
+        ترجمة ar جد_مبدلا_لعنصر: findModifierForElement؛
+        ترجمة ar هات_كلمة_المبدل_المفتاحية: getModifierKeyword؛
+        ترجمة ar هات_معطيات_مبدل: getModifierParams؛
+        ترجمة ar هات_المعطيات_النصية_لمبدل: getModifierStringParams؛
+        ترجمة ar هات_النصوص_من_معطيات_نصية: getStringsFromStringParams؛
+        ترجمة ar هات_متغيرات_صنف: getClassVars؛
+        ترجمة ar هات_أسماء_متغيرات_صنف: getClassVarNames؛
+        ترجمة ar هات_دالات_صنف: getClassFuncs؛
+        ترجمة ar هات_أسماء_دالات_صنف: getClassFuncNames؛
+        ترجمة ar هات_أصناف_معطيات_دالة: getFuncArgTypes؛
+        ترجمة ar هات_صنف_معطى_دالة: getFuncArgType؛
+        ترجمة ar هات_المسار_الكامل_لشفرة_عنصر: getSourceFullPathForElement؛
+        ترجمة ar هات_مجلد_شفرة_عنصر: getSourceDirectoryForElement؛
+        ترجمة ar أضف_عنصرا_قابلا_للدمج: addPossiblyMergeableElement؛
+        ترجمة ar احشر_شبم: insertAst؛
+        ترجمة ar أنشئ_شبم: buildAst؛
+        ترجمة ar هات_مالك_عبارة_التمهيد_الحالية: getCurrentPreprocessOwner؛
+        ترجمة ar هات_محشر_عبارة_التمهيد_الحالية: getCurrentPreprocessInsertionPosition؛
+        ترجمة ar هات_نطاق_المتغير: getVariableDomain؛
+        ترجمة ar تتبع_الصنف: traceType؛
+        ترجمة ar طابق_طبعة_قالب: matchTemplateInstance؛
+        ترجمة ar أهو_قابل_للتمثيل: isCastableTo؛
+        ترجمة ar استنبط_صنف_الناتج: computeResultType؛
+        ترجمة ar كرر_شبم: cloneAst؛
+        ترجمة ar أدرج_شبم: dumpAst؛
+        ترجمة ar هات_صنف_السند_ل: getReferenceTypeFor؛
+        ترجمة ar حاول_جلب_صنف_المحتوى_العميق: tryGetDeepReferenceContentType؛
+        ترجمة ar مهد_متن_صنف: preprocessTypeBody؛
+        ترجمة ar مهد_متن_دالة: preprocessFunctionBody؛
+        ترجمة ar احشر_عمليات_النسخ: insertCopyHandlers؛
+        ترجمة ar احشر_مكونا: insertMixin؛
     }
 
-    عرف مدير_البناء: لقب buildMgr؛
-    عرف مـدير_البناء: لقب BuildMgr؛
+    ترجمة ar مدير_البناء: buildMgr؛
+    ترجمة ar مـدير_البناء: BuildMgr؛
     @دمج صنف BuildMgr {
-        عرف أدرج_تو_لعنصر: لقب dumpLlvmIrForElement؛
-        عرف أنشء_ملفا_رقميا_لعنصر: لقب buildObjectFileForElement؛
-        عرف ارفع_إشعار_بناء: لقب raiseBuildNotice؛
-        عرف افحص_عناصرا: لقب checkElements؛
+        ترجمة ar أدرج_تو_لعنصر: dumpLlvmIrForElement؛
+        ترجمة ar أنشء_ملفا_رقميا_لعنصر: buildObjectFileForElement؛
+        ترجمة ar ارفع_إشعار_بناء: raiseBuildNotice؛
+        ترجمة ar افحص_عناصرا: checkElements؛
     }
 }

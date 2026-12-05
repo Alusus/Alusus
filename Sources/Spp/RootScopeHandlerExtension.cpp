@@ -56,7 +56,8 @@ void RootScopeHandlerExtension::_addNewElement(
     if (
       root->get(i) != 0 &&
       !root->get(i)->isDerivedFrom<Core::Ast::Definition>() &&
-      !root->get(i)->isDerivedFrom<Core::Ast::Bridge>()
+      !root->get(i)->isDerivedFrom<Core::Ast::Bridge>() &&
+      !root->get(i)->isDerivedFrom<Core::Ast::Localization>()
     ) execute = true;
   }
 

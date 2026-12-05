@@ -11,33 +11,33 @@
 
 اشمل "Build.alusus"؛
 
-عرف بـناء: لقب Build؛
+ترجمة ar بـناء: Build؛
 @دمج وحدة بـناء {
-    عرف اعتماديات: لقب deps؛
+    ترجمة ar اعتماديات: deps؛
 
-    عرف وحدة_بناء: لقب Unit؛
+    ترجمة ar وحدة_بناء: Unit؛
     @دمج صنف Unit {
-        عرف الاعتماديات: لقب deps؛
-        عرف أضف_اعتمادية: لقب addDependency؛
-        عرف أضف_اعتماديات: لقب addDependencies؛
-        عرف أضف_خيارا: لقب addFlag؛
-        عرف أضف_خيارات: لقب addFlags؛
-        عرف تحسين: لقب optimize؛
+        ترجمة ar الاعتماديات: deps؛
+        ترجمة ar أضف_اعتمادية: addDependency؛
+        ترجمة ar أضف_اعتماديات: addDependencies؛
+        ترجمة ar أضف_خيارا: addFlag؛
+        ترجمة ar أضف_خيارات: addFlags؛
+        ترجمة ar تحسين: optimize؛
     }
 
-    عرف تـنفيذي: لقب Exe؛
+    ترجمة ar تـنفيذي: Exe؛
     @دمج صنف تـنفيذي {
-        عرف أنتج: لقب generate؛
-        عرف معرف_النتيجة: لقب targetTriple؛
-        عرف اسم_المجمع: لقب linkerFilename؛
+        ترجمة ar أنتج: generate؛
+        ترجمة ar معرف_النتيجة: targetTriple؛
+        ترجمة ar اسم_المجمع: linkerFilename؛
     }
 
-    عرف ويـب_أسمبلي: لقب Wasm؛
+    ترجمة ar ويـب_أسمبلي: Wasm؛
     @دمج صنف ويـب_أسمبلي {
-        عرف أنتج: لقب generate؛
+        ترجمة ar أنتج: generate؛
     }
 
-    عرف أنشئ_تنفيذيا: لقب genExecutable؛
-    عرف أنشئ_ويب_أسمبلي: لقب genWasm؛
+    ترجمة ar أنشئ_تنفيذيا: genExecutable؛
+    ترجمة ar أنشئ_ويب_أسمبلي: genWasm؛
 }
 

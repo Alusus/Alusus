@@ -13,38 +13,38 @@
 اشمل "Srl/refs"؛
 
 @دمج وحدة Srl {
-    عرّف سـندنا: لقب SrdRef؛
-    @دمج صنف SrdRef {
-        عرف عداد_السندات: لقب refCounter؛
-        عرف كائن: لقب obj؛
-        عرف احجز: لقب alloc؛
-        عرف أنشئ: لقب construct؛
-        عرف تملك: لقب own؛
-        عرف حرر: لقب release؛
-        عرف عين: لقب assign؛
-        عرف أهو_عدم: لقب isNull؛
+    ترجمة ar سـندنا: SrdRef؛
+    @دمج صنف سـندنا {
+        ترجمة ar عداد_السندات: refCounter؛
+        ترجمة ar كائن: obj؛
+        ترجمة ar احجز: alloc؛
+        ترجمة ar أنشئ: construct؛
+        ترجمة ar تملك: own؛
+        ترجمة ar حرر: release؛
+        ترجمة ar عين: assign؛
+        ترجمة ar أهو_عدم: isNull؛
     }؛
 
-    عرّف سـندهم: لقب WkRef؛
-    @دمج صنف WkRef {
-        عرف عداد_السندات: لقب refCounter؛
-        عرف كائن: لقب obj؛
-        عرف حرر: لقب release؛
-        عرف عين: لقب assign؛
-        عرف أهو_عدم: لقب isNull؛
+    ترجمة ar سـندهم: WkRef؛
+    @دمج صنف سـندهم {
+        ترجمة ar عداد_السندات: refCounter؛
+        ترجمة ar كائن: obj؛
+        ترجمة ar حرر: release؛
+        ترجمة ar عين: assign؛
+        ترجمة ar أهو_عدم: isNull؛
     }؛
 
-    عرّف سـندي: لقب UnqRef؛
-    @دمج صنف UnqRef {
-        عرف كائن: لقب obj؛
-        عرف أنشئ: لقب construct؛
-        عرف حرر: لقب release؛
-        عرف أهو_عدم: لقب isNull؛
+    ترجمة ar سـندي: UnqRef؛
+    @دمج صنف سـندي {
+        ترجمة ar كائن: obj؛
+        ترجمة ar أنشئ: construct؛
+        ترجمة ar حرر: release؛
+        ترجمة ar أهو_عدم: isNull؛
     }؛
 
-    عرف مثل_سندنا: لقب castSrdRef؛
-    عرف احجز_كائنا: لقب allocObj؛
-    عرف أنشئ_كائنا: لقب newObj؛
-    عرف حرر_كائنا: لقب freeObj؛
-    عرف حرر_مؤشر_كائن: لقب freeObjPtr؛
-}؛
+    ترجمة ar مثل_سندنا: castSrdRef؛
+    ترجمة ar احجز_كائنا: allocObj؛
+    ترجمة ar أنشئ_كائنا: newObj؛
+    ترجمة ar حرر_كائنا: freeObj؛
+    ترجمة ar حرر_مؤشر_كائن: freeObjPtr؛
+}
