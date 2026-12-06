@@ -1,0 +1,35 @@
+def x: {
+  def greeting: "hello";
+  localization ar تحية: greeting;
+  localization fr salut: greeting;
+
+  // Localization comes before the definition.
+  localization ar عالم: world;
+  def world: "world";
+
+  // Localizations don't chain.
+  localization en hi: تحية;
+
+  // Exact duplicates are ignored.
+  localization ar تحية: greeting;
+};
+
+dump_ast x.تحية;
+dump_ast x.salut;
+dump_ast x.عالم;
+dump_ast x.hi;
+dump_ast x;
+
+// Merging into a plain block.
+@merge def x: {
+  localization de gruss: greeting;
+  def extra: "extra";
+};
+dump_ast x.gruss;
+dump_ast x.extra;
+
+// Invalid commands.
+localization ar;
+localization ar a;
+localization ar a: b.c;
+localization "ar" a: b;

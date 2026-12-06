@@ -14,157 +14,156 @@
 
 @دمج عرف Srl: وحدة
 {
-  عرف شـبكة: لقب Net؛
+  ترجمة ar شـبكة: Net؛
   @دمج عرف Net: وحدة
   {
-    عرف هات_اعتماديات_البناء: لقب getBuildDependencies؛
+    ترجمة ar هات_اعتماديات_البناء: getBuildDependencies؛
 
-    عرف كـرل: لقب Curl؛
+    ترجمة ar كـرل: Curl؛
     @دمج عرف Curl: صنف {
-      عرف نفذ: لقب exec؛
+      ترجمة ar نفذ: exec؛
     }
 
-    عرف مـعلومات_كرل: {
-      عرف _رمز_الإجابة_: لقب CurlInfo.RESPONSE_CODE؛
+    ترجمة ar مـعلومات_كرل: CurlInfo؛
+    @دمج عرف CurlInfo: وحدة {
+      ترجمة ar _رمز_الإجابة_: RESPONSE_CODE؛
     }؛
 
-    عرف خـيارات_كرل: {
-      عرف _معلومات_الكتابة_: لقب CurlOpt.WRITEDATA؛
-      عرف _الرابط_: لقب CurlOpt.URL؛
-      عرف _المنفذ_: لقب CurlOpt.PORT؛
-      عرف _الوسيط_: لقب CurlOpt.PROXY؛
-      عرف _كلمة_سر_المستخدم_: لقب CurlOpt.USERPWD؛
-      عرف _كلمة_سر_مستخدم_الوسيط_: لقب CurlOpt.PROXYUSERPWD؛
-      عرف _معلومات_القراءة_: لقب CurlOpt.READDATA؛
-      عرف _صوان_الخطأ_: لقب CurlOpt.ERRORBUFFER؛
-      عرف _صوان_الخطا_: لقب CurlOpt.ERRORBUFFER؛
-      عرف _دالة_الكتابة_: لقب CurlOpt.WRITEFUNCTION؛
-      عرف _دالة_القراءة_: لقب CurlOpt.READFUNCTION؛
-      عرف _المهلة_الزمنية_: لقب CurlOpt.TIMEOUT؛
-      عرف _حقول_الايداع_: لقب CurlOpt.POSTFIELDS؛
-      عرف _المحيل_: لقب CurlOpt.REFERER؛
-      عرف _منفذ_اف_تي_بي_: لقب CurlOpt.FTPPORT؛
-      عرف _وكيل_المستخدم_: لقب CurlOpt.USERAGENT؛
-      عرف _حد_السرعة_الدنيا_: لقب CurlOpt.LOW_SPEED_LIMIT؛
-      عرف _وقت_السرعة_الدنيا_: لقب CurlOpt.LOW_SPEED_TIME؛
-      عرف _استئنف_من_: لقب CurlOpt.RESUME_FROM؛
-      عرف _تعريف_ارتباط_: لقب CurlOpt.COOKIE؛
-      عرف _حقل_بننت_رأسي_: لقب CurlOpt.HTTPHEADER؛
-      عرف _ايداع_بننت_: لقب CurlOpt.HTTPPOST؛
-      عرف _شهادة_طما_: لقب CurlOpt.SSLCERT؛
-      عرف _كلمة_سر_مفتاح_: لقب CurlOpt.KEYPASSWD؛
-      عرف _المعلومات_الرأسية_: لقب CurlOpt.HEADERDATA؛
-      عرف _ملف_تعريف_الارتباط_: لقب CurlOpt.COOKIEFILE؛
-      عرف _إصدار_طما_: لقب CurlOpt.SSLVERSION؛
-      عرف _اصدار_طما_: لقب CurlOpt.SSLVERSION؛
-      عرف _شرط_وقتي_: لقب CurlOpt.TIMECONDITION؛
-      عرف _قيمة_وقتية_: لقب CurlOpt.TIMEVALUE؛
-      عرف _طلب_مخصص_: لقب CurlOpt.CUSTOMREQUEST؛
-      عرف _دفق_الخطأ_المعياري_: لقب CurlOpt.STDERR؛
-      عرف _إسهاب_: لقب CurlOpt.VERBOSE؛
-      عرف _اسهاب_: لقب CurlOpt.VERBOSE؛
-      عرف _حقل_رأسي_: لقب CurlOpt.HEADER؛
-      عرف _لا_تقدم_: لقب CurlOpt.NOPROGRESS؛
-      عرف _لا_متن_: لقب CurlOpt.NOBODY؛
-      عرف _تخلى_عند_الخطأ_: لقب CurlOpt.FAILONERROR؛
-      عرف _تحميل_: لقب CurlOpt.UPLOAD؛
-      عرف _ايداع_: لقب CurlOpt.POST؛
-      عرف _ادراج_مجلد_فقط_: لقب CurlOpt.DIRLISTONLY؛
-      عرف _إدراج_مجلد_فقط_: لقب CurlOpt.DIRLISTONLY؛
-      عرف _تتبع_الموقع_: لقب CurlOpt.FOLLOWLOCATION؛
-      عرف _وضع_: لقب CurlOpt.PUT؛
-      عرف _دالة_تقدم_: لقب CurlOpt.PROGRESSFUNCTIONP؛
-      عرف _معلومات_تقدم_: لقب CurlOpt.PROGRESSDATA؛
-      عرف _محيل_تلقائي_: لقب CurlOpt.AUTOREFERER؛
-      عرف _منفذ_الوسيط_: لقب CurlOpt.PROXYPORT؛
-      عرف _حجم_حقل_الايداع_: لقب CurlOpt.POSTFIELDSIZE؛
-      عرف _نفق_الوسيط_: لقب CurlOpt.HTTPPROXYTUNNEL؛
-      عرف _واجهة_: لقب CurlOpt.INTERFACE؛
-      عرف _فحص_قرين_طما_: لقب CurlOpt.SSL_VERIFYPEER؛
-      عرف _حد_اعادات_التوجيه_: لقب CurlOpt.MAXREDIRS؛
-      عرف _وقت_الملف_: لقب CurlOpt.FILETIME؛
-      عرف _خيارات_تلنت_: لقب CurlOpt.TELNETOPTIONS؛
-      عرف _حد_الاتصالات_: لقب CurlOpt.MAXCONNECTS؛
-      عرف _امنع_اعادة_الاستخدام_: لقب ِCurlOpt.FORBID_REUSE؛
-      عرف _ملف_عشوائي_: لقب CurlOpt.RANDOM_FILE؛
-      عرف _مهلة_الاتصال_الزمنية_: لقب CurlOpt.CONNECTTIMEOUT؛
-      عرف _دالة_حقل_رأسي_: لقب CurlOpt.HEADERFUNCTION؛
-      عرف _جلب_بننت_: لقب CurlOpt.HTTPGET؛
-      عرف _فحص_مضيف_طما_: لقب CurlOpt.SSL_VERIFYHOST؛
-      عرف _جرة_تعريفات_ارتباط_: لقب CurlOpt.COOKIEJAR؛
-      عرف _قائمة_تشفير_طما_: لقب CurlOpt.SSL_CIPHER_LIST؛
-      عرف _اصدار_بننت_: لقب CurlOpt.HTTP_VERSION؛
-      عرف _صنف_شهادة_طما_: لقب CurlOpt.SSLCERTTYPE؛
-      عرف _مفتاح_طما_: لقب CurlOpt.SSLKEY؛
-      عرف _صنف_مفتاح_طما_: لقب CurlOpt.SSLKEYTYPE؛
-      عرف _محرك_طما_: لقب CurlOpt.SSLENGINE؛
-      عرف _محرك_طما_الافتراضي_: لقب CurlOpt.SSLENGINE_DEFAULT؛
-      عرف _جلسة_تعريفات_ارتباط_: لقب CurlOpt.COOKIESESSION؛
-      عرف _حجم_الصوان_: لقب CurlOpt.BUFFERSIZE؛
-      عرف _لا_اشارة_: لقب CurlOpt.NOSIGNAL؛
-      عرف _نوع_الوسيط_: لقب CurlOpt.PROXYTYPE؛
-      عرف _اقبل_ترميز_: لقب CurlOpt.ACCEPT_ENCODING؛
-      عرف _مصادقة_بننت_: لقب CurlOpt.HTTPAUTH؛
-      عرف _أنشئ_المجلدات_المفقودة_اف_تي_بي_: لقب CurlOpt.FTP_CREATE_MISSING_DIRS؛
-      عرف _مصادقة_الوسيط_: لقب CurlOpt.PROXYAUTH؛
-      عرف _مهلة_اف_تي_بي_الزمنية_: لقب CurlOpt.FTP_RESPONSE_TIMEOUT؛
-      عرف _مهلة_الخادم_الزمنية_: لقب CurlOpt.SERVER_RESPONSE_TIMEOUT؛
-      عرف _حجم_الملف_الأقصى_: لقب CurlOpt.MAXFILESIZE؛
-      عرف _استخدم_طما_: لقب CurlOpt.USE_SSL؛
-      عرف _حساب_اف_تي_بي_: لقب CurlOpt.FTP_ACCOUNT؛
-      عرف _قائمة_تعريفات_الارتباط_: لقب CurlOpt.COOKIELIST؛
-      عرف _تجاهل_طول_المحتوى_: لقب CurlOpt.IGNORE_CONTENT_LENGTH؛
-      عرف _المنفذ_المحلي_: لقب CurlOpt.LOCALPORT؛
-      عرف _اتصل_فقط_: لقب CurlOpt.CONNECT_ONLY؛
-      عرف _دالة_الانتقال_: لقب CurlOpt.SEEKFUNCTION؛
-      عرف _معلومات_الانتقال_: لقب CurlOpt.SEEKDATA؛
-      عرف _اسم_المستخدم_: لقب CurlOpt.USERNAME؛
-      عرف _كلمة_السر_: لقب CurlOpt.PASSWORD؛
-      عرف _اسم_مستخدم_الوسيط_: لقب CutlOpt.PROXYUSERNAME؛
-      عرف _كلمة_سر_الوسيط_: لقب CurlOpt.PROXYPASSWORD؛
-      عرف _لا_وسيط_: لقب CurlOpt.NOPROXY؛
-      عرف _ترميز_النقل_: لقب CurlOpt.TRANSFER_ENCODING؛
-      عرف _خيارات_طما_: لقب CurlOpt.SSL_OPTIONS؛
-      عرف _حقل_رأسي_لوسيط_: لقب CurlOpt.PROXYHEADER؛
-      عرف _حالة_تحقق_طما_: لقب CutlOpt.SSL_VERIFYSTATUS؛
+    ترجمة ar خـيارات_كرل: CurlOpt؛
+    @دمج عرف خـيارات_كرل: وحدة {
+      ترجمة ar _معلومات_الكتابة_: WRITEDATA؛
+      ترجمة ar _الرابط_: URL؛
+      ترجمة ar _المنفذ_: PORT؛
+      ترجمة ar _الوسيط_: PROXY؛
+      ترجمة ar _كلمة_سر_المستخدم_: USERPWD؛
+      ترجمة ar _كلمة_سر_مستخدم_الوسيط_: PROXYUSERPWD؛
+      ترجمة ar _معلومات_القراءة_: READDATA؛
+      ترجمة ar _صوان_الخطأ_: ERRORBUFFER؛
+      ترجمة ar _دالة_الكتابة_: WRITEFUNCTION؛
+      ترجمة ar _دالة_القراءة_: READFUNCTION؛
+      ترجمة ar _المهلة_الزمنية_: TIMEOUT؛
+      ترجمة ar _حقول_الإيداع_: POSTFIELDS؛
+      ترجمة ar _المحيل_: REFERER؛
+      ترجمة ar _منفذ_اف_تي_بي_: FTPPORT؛
+      ترجمة ar _وكيل_المستخدم_: USERAGENT؛
+      ترجمة ar _حد_السرعة_الدنيا_: LOW_SPEED_LIMIT؛
+      ترجمة ar _وقت_السرعة_الدنيا_: LOW_SPEED_TIME؛
+      ترجمة ar _استئنف_من_: RESUME_FROM؛
+      ترجمة ar _تعريف_ارتباط_: COOKIE؛
+      ترجمة ar _حقل_بننت_رأسي_: HTTPHEADER؛
+      ترجمة ar _إيداع_بننت_: HTTPPOST؛
+      ترجمة ar _شهادة_طما_: SSLCERT؛
+      ترجمة ar _كلمة_سر_مفتاح_: KEYPASSWD؛
+      ترجمة ar _المعلومات_الرأسية_: HEADERDATA؛
+      ترجمة ar _ملف_تعريف_الارتباط_: COOKIEFILE؛
+      ترجمة ar _إصدار_طما_: SSLVERSION؛
+      ترجمة ar _شرط_وقتي_: TIMECONDITION؛
+      ترجمة ar _قيمة_وقتية_: TIMEVALUE؛
+      ترجمة ar _طلب_مخصص_: CUSTOMREQUEST؛
+      ترجمة ar _دفق_الخطأ_المعياري_: STDERR؛
+      ترجمة ar _إسهاب_: VERBOSE؛
+      ترجمة ar _حقل_رأسي_: HEADER؛
+      ترجمة ar _لا_تقدم_: NOPROGRESS؛
+      ترجمة ar _لا_متن_: NOBODY؛
+      ترجمة ar _تخلى_عند_الخطأ_: FAILONERROR؛
+      ترجمة ar _تحميل_: UPLOAD؛
+      ترجمة ar _إيداع_: POST؛
+      ترجمة ar _إدراج_مجلد_فقط_: DIRLISTONLY؛
+      ترجمة ar _تتبع_الموقع_: FOLLOWLOCATION؛
+      ترجمة ar _وضع_: PUT؛
+      ترجمة ar _دالة_تقدم_: PROGRESSFUNCTIONP؛
+      ترجمة ar _معلومات_تقدم_: PROGRESSDATA؛
+      ترجمة ar _محيل_تلقائي_: AUTOREFERER؛
+      ترجمة ar _منفذ_الوسيط_: PROXYPORT؛
+      ترجمة ar _حجم_حقل_الإيداع_: POSTFIELDSIZE؛
+      ترجمة ar _نفق_الوسيط_: HTTPPROXYTUNNEL؛
+      ترجمة ar _واجهة_: INTERFACE؛
+      ترجمة ar _فحص_قرين_طما_: SSL_VERIFYPEER؛
+      ترجمة ar _حد_اعادات_التوجيه_: MAXREDIRS؛
+      ترجمة ar _وقت_الملف_: FILETIME؛
+      ترجمة ar _خيارات_تلنت_: TELNETOPTIONS؛
+      ترجمة ar _حد_الاتصالات_: MAXCONNECTS؛
+      ترجمة ar _امنع_اعادة_الاستخدام_: FORBID_REUSE؛
+      ترجمة ar _ملف_عشوائي_: RANDOM_FILE؛
+      ترجمة ar _مهلة_الاتصال_الزمنية_: CONNECTTIMEOUT؛
+      ترجمة ar _دالة_حقل_رأسي_: HEADERFUNCTION؛
+      ترجمة ar _جلب_بننت_: HTTPGET؛
+      ترجمة ar _فحص_مضيف_طما_: SSL_VERIFYHOST؛
+      ترجمة ar _جرة_تعريفات_ارتباط_: COOKIEJAR؛
+      ترجمة ar _قائمة_تشفير_طما_: SSL_CIPHER_LIST؛
+      ترجمة ar _اصدار_بننت_: HTTP_VERSION؛
+      ترجمة ar _صنف_شهادة_طما_: SSLCERTTYPE؛
+      ترجمة ar _مفتاح_طما_: SSLKEY؛
+      ترجمة ar _صنف_مفتاح_طما_: SSLKEYTYPE؛
+      ترجمة ar _محرك_طما_: SSLENGINE؛
+      ترجمة ar _محرك_طما_الافتراضي_: SSLENGINE_DEFAULT؛
+      ترجمة ar _جلسة_تعريفات_ارتباط_: COOKIESESSION؛
+      ترجمة ar _حجم_الصوان_: BUFFERSIZE؛
+      ترجمة ar _لا_اشارة_: NOSIGNAL؛
+      ترجمة ar _نوع_الوسيط_: PROXYTYPE؛
+      ترجمة ar _اقبل_ترميز_: ACCEPT_ENCODING؛
+      ترجمة ar _مصادقة_بننت_: HTTPAUTH؛
+      ترجمة ar _أنشئ_المجلدات_المفقودة_اف_تي_بي_: FTP_CREATE_MISSING_DIRS؛
+      ترجمة ar _مصادقة_الوسيط_: PROXYAUTH؛
+      ترجمة ar _مهلة_اف_تي_بي_الزمنية_: FTP_RESPONSE_TIMEOUT؛
+      ترجمة ar _مهلة_الخادم_الزمنية_: SERVER_RESPONSE_TIMEOUT؛
+      ترجمة ar _حجم_الملف_الأقصى_: MAXFILESIZE؛
+      ترجمة ar _استخدم_طما_: USE_SSL؛
+      ترجمة ar _حساب_اف_تي_بي_: FTP_ACCOUNT؛
+      ترجمة ar _قائمة_تعريفات_الارتباط_: COOKIELIST؛
+      ترجمة ar _تجاهل_طول_المحتوى_: IGNORE_CONTENT_LENGTH؛
+      ترجمة ar _المنفذ_المحلي_: LOCALPORT؛
+      ترجمة ar _اتصل_فقط_: CONNECT_ONLY؛
+      ترجمة ar _دالة_الانتقال_: SEEKFUNCTION؛
+      ترجمة ar _معلومات_الانتقال_: SEEKDATA؛
+      ترجمة ar _اسم_المستخدم_: USERNAME؛
+      ترجمة ar _كلمة_السر_: PASSWORD؛
+      ترجمة ar _اسم_مستخدم_الوسيط_: PROXYUSERNAME؛
+      ترجمة ar _كلمة_سر_الوسيط_: PROXYPASSWORD؛
+      ترجمة ar _لا_وسيط_: NOPROXY؛
+      ترجمة ar _ترميز_النقل_: TRANSFER_ENCODING؛
+      ترجمة ar _خيارات_طما_: SSL_OPTIONS؛
+      ترجمة ar _حقل_رأسي_لوسيط_: PROXYHEADER؛
+      ترجمة ar _حالة_تحقق_طما_: SSL_VERIFYSTATUS؛
     }؛
 
-    عرف رمـز_كرل: {
-      عرف _أوكي_: لقب CurlCode.OK؛
+    ترجمة ar رمـز_كرل: CurlCode؛
+    @دمج عرف رمـز_كرل: وحدة {
+      ترجمة ar _أوكي_: OK؛
     }؛
 
-    عرف كـرل_شامل: لقب CurlGlobal؛
-    @دمج عرف CurlGlobal: وحدة
+    ترجمة ar كـرل_شامل: CurlGlobal؛
+    @دمج عرف كـرل_شامل: وحدة
     {
-      عرف هيئ: لقب init؛
-      عرف نظف: لقب cleanup؛
+      ترجمة ar هيئ: init؛
+      ترجمة ar نظف: cleanup؛
     }؛
 
-    عرف كـرل_سهل: لقب CurlEasy؛
-    @دمج عرف CurlEasy: وحدة
+    ترجمة ar كـرل_سهل: CurlEasy؛
+    @دمج عرف كـرل_سهل: وحدة
     {
-      عرف هيئ: لقب init؛
-      عرف نظف: لقب cleanup؛
-      عرف اضبط_خيارا: لقب setOpt؛
-      عرف رمز: لقب escape؛
-      عرف أنجز: لقب perform؛
-      عرف هات_معلومة: لقب getInfo؛
-      عرف صفر: لقب reset؛
+      ترجمة ar هيئ: init؛
+      ترجمة ar نظف: cleanup؛
+      ترجمة ar اضبط_خيارا: setOpt؛
+      ترجمة ar رمز: escape؛
+      ترجمة ar أنجز: perform؛
+      ترجمة ar هات_معلومة: getInfo؛
+      ترجمة ar صفر: reset؛
     }؛
 
-    عرف كـرل_سلسلة_محارف: لقب CurlSlist؛
-    @دمج عرف CurlSlist: صنف
+    ترجمة ar كـرل_سلسلة_محارف: CurlSlist؛
+    @دمج عرف كـرل_سلسلة_محارف: صنف
     {
-      عرف ألحق: لقب append؛
-      عرف ألحق_أعلى: لقب appendNodup؛
-      عرف هات_الأخير: لقب getLast؛
-      عرف كرر: لقب duplicate؛
-      عرف حرر_الكل: لقب freeAll؛
+      ترجمة ar ألحق: append؛
+      ترجمة ar ألحق_أعلى: appendNodup؛
+      ترجمة ar هات_الأخير: getLast؛
+      ترجمة ar كرر: duplicate؛
+      ترجمة ar حرر_الكل: freeAll؛
     }؛
 
-    عرف شفر_عنوانيا: لقب uriEncode؛
-    عرف فك_عنوانيا: لقب uriDecode؛
-    عرف هات: لقب get؛
+    ترجمة ar شفر_عنوانيا: uriEncode؛
+    ترجمة ar فك_عنوانيا: uriDecode؛
+    ترجمة ar هات: get؛
   }؛
 }؛
 

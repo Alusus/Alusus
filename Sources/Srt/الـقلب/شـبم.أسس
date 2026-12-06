@@ -10,42 +10,48 @@
 //==============================================================================
 
 @دمج وحدة الـقلب {
-    عرف شـبم: لقب Ast؛
+    ترجمة ar شـبم: Ast؛
     @دمج وحدة شـبم {
-        عرف مـعلومات_موقع_مصدر: لقب SourceLocationInfo؛
+        ترجمة ar مـعلومات_موقع_مصدر: SourceLocationInfo؛
         @دمج صنف مـعلومات_موقع_مصدر {
-            عرف اسم_الملف: لقب filename؛
-            عرف السطر: لقب line؛
-            عرف العمود: لقب column؛
+            ترجمة ar اسم_الملف: filename؛
+            ترجمة ar السطر: line؛
+            ترجمة ar العمود: column؛
         }
 
-        عرف عـقدة: لقب Node؛
+        ترجمة ar تـرجمة_اسم: NameLocalization؛
+        @دمج صنف تـرجمة_اسم {
+            ترجمة ar الاسم: name؛
+            ترجمة ar اللغة: lang؛
+        }
+
+        ترجمة ar عـقدة: Node؛
         @دمج صنف عـقدة {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف المالك: لقب owner؛
-            عرف أمملوك_ل: لقب isOwnedBy؛
-            عرف المبدلات: لقب modifiers؛
-            عرف هات_بيانات_وصفية: لقب getMetadata؛
-            عرف حدد_بيانات_وصفية: لقب setMetadata؛
-            عرف أزل_بيانات_وصفية: لقب removeMetadata؛
-            عرف هات_مواقع_المصدر: لقب getSourceLocations؛
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar المالك: owner؛
+            ترجمة ar أمملوك_ل: isOwnedBy؛
+            ترجمة ar المبدلات: modifiers؛
+            ترجمة ar هات_بيانات_وصفية: getMetadata؛
+            ترجمة ar حدد_بيانات_وصفية: setMetadata؛
+            ترجمة ar أزل_بيانات_وصفية: removeMetadata؛
+            ترجمة ar هات_مواقع_المصدر: getSourceLocations؛
         }
 
-        عرف نـوع_قوس: لقب BracketType؛
+        ترجمة ar نـوع_قوس: BracketType؛
         @دمج صنف نـوع_قوس {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف القيمة: لقب value؛
-            عرف أنشئ: لقب create؛
-            عرف _هلالي_: لقب ROUND؛
-            عرف _معقوف_: لقب SQUARE؛
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar القيمة: value؛
+            ترجمة ar أنشئ: create؛
+            ترجمة ar _هلالي_: ROUND؛
+            ترجمة ar _معقوف_: SQUARE؛
         }
 
         ماكرو عرب_صنف_شبم_نصيا [الاسم_الانجليزي، الاسم_العربي] {
-            عرف الاسم_العربي: لقب الاسم_الانجليزي؛
+            ترجمة ar الاسم_العربي: الاسم_الانجليزي؛
             @دمج صنف الاسم_العربي {
-                عرف هات_هوية_الصنف: لقب getTypeInfo؛
-                عرف أنشئ: لقب create؛
-                عرف القيمة: لقب value؛
+                ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+                ترجمة ar أنشئ: create؛
+                ترجمة ar القيمة: value؛
             }
         }
 
@@ -55,160 +61,169 @@
         عرب_صنف_شبم_نصيا[IntegerLiteral، صـحيح_حرفي]؛
         عرب_صنف_شبم_نصيا[FloatLiteral، عـائم_حرفي]؛
 
-        عرف لـقب: لقب Alias؛
+        ترجمة ar لـقب: Alias؛
         @دمج صنف Alias {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف المرجع: لقب reference؛
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar المرجع: reference؛
         }
 
-        عرف قـوس: لقب Bracket؛
+        ترجمة ar قـوس: Bracket؛
         @دمج صنف Bracket {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف النوع: لقب type؛
-            عرف المعامل: لقب operand؛
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar النوع: type؛
+            ترجمة ar المعامل: operand؛
         }
 
-        عرف جـسر: لقب Bridge؛
+        ترجمة ar جـسر: Bridge؛
         @دمج صنف Bridge {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف الهدف: لقب target؛
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar الهدف: target؛
         }
 
-        عرف تـعريف: لقب Definition؛
+        ترجمة ar تـعريف: Definition؛
         @دمج صنف Definition {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف الاسم: لقب name؛
-            عرف للدمج: لقب toMerge؛
-            عرف الموضوع: لقب subject؛
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar الاسم: name؛
+            ترجمة ar للدمج: toMerge؛
+            ترجمة ar الموضوع: subject؛
+            ترجمة ar هات_ترجمات_الاسم: getNameLocalizations؛
         }
 
-        عرف إيـعاز: لقب GenericCommand؛
+        ترجمة ar تـرجمة: Localization؛
+        @دمج صنف Localization {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar اللغة: lang؛
+            ترجمة ar الاسم: name؛
+            ترجمة ar الهدف: target؛
+        }
+
+        ترجمة ar إيـعاز: GenericCommand؛
         @دمج صنف GenericCommand {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف النوع: لقب type؛
-            عرف المعطيات: لقب args؛
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar النوع: type؛
+            ترجمة ar المعطيات: args؛
         }
 
-        عرف قـائمة: لقب List؛
+        ترجمة ar قـائمة: List؛
         @دمج صنف List {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
         }
 
-        عرف مـعجم: لقب Map؛
+        ترجمة ar مـعجم: Map؛
         @دمج صنف Map {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
         }
 
-        عرف ضـمن: لقب Within؛
+        ترجمة ar ضـمن: Within؛
         @دمج صنف Within {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف المشير: لقب qualifier؛
-            عرف الموضوع: لقب subject؛
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar المشير: qualifier؛
+            ترجمة ar الموضوع: subject؛
         }
 
-        عرف مـمرر_معطيات: لقب ParamPass؛
+        ترجمة ar مـمرر_معطيات: ParamPass؛
         @دمج صنف ParamPass {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف النوع: لقب type؛
-            عرف المعامل: لقب operand؛
-            عرف المعطى: لقب param؛
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar النوع: type؛
+            ترجمة ar المعامل: operand؛
+            ترجمة ar المعطى: param؛
         }
 
-        عرف مـجال: لقب Scope؛
+        ترجمة ar مـجال: Scope؛
         @دمج صنف Scope {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
         }
 
-        عرف رمـز: لقب Token؛
+        ترجمة ar رمـز: Token؛
         @دمج صنف Token {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف المعرف: لقب id؛
-            عرف النص: لقب text؛
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar المعرف: id؛
+            ترجمة ar النص: text؛
         }
 
-        عرف مـؤثر_قبلي: لقب PrefixOperator؛
+        ترجمة ar مـؤثر_قبلي: PrefixOperator؛
         @دمج صنف PrefixOperator {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف النوع: لقب type؛
-            عرف المعامل: لقب operand؛
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar النوع: type؛
+            ترجمة ar المعامل: operand؛
         }
 
-        عرف مـؤثر_بعدي: لقب PostfixOperator؛
+        ترجمة ar مـؤثر_بعدي: PostfixOperator؛
         @دمج صنف PostfixOperator {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف النوع: لقب type؛
-            عرف المعامل: لقب operand؛
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar النوع: type؛
+            ترجمة ar المعامل: operand؛
         }
 
-        عرف مـؤثر_تعيين: لقب AssignmentOperator؛
+        ترجمة ar مـؤثر_تعيين: AssignmentOperator؛
         @دمج صنف AssignmentOperator {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف النوع: لقب type؛
-            عرف الأول: لقب first؛
-            عرف الثاني: لقب second؛
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar النوع: type؛
+            ترجمة ar الأول: first؛
+            ترجمة ar الثاني: second؛
         }
 
-        عرف مـؤثر_مقارنة: لقب ComparisonOperator؛
+        ترجمة ar مـؤثر_مقارنة: ComparisonOperator؛
         @دمج صنف ComparisonOperator {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف النوع: لقب type؛
-            عرف الأول: لقب first؛
-            عرف الثاني: لقب second؛
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar النوع: type؛
+            ترجمة ar الأول: first؛
+            ترجمة ar الثاني: second؛
         }
 
-        عرف مـؤثر_جمع: لقب AdditionOperator؛
+        ترجمة ar مـؤثر_جمع: AdditionOperator؛
         @دمج صنف AdditionOperator {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف النوع: لقب type؛
-            عرف الأول: لقب first؛
-            عرف الثاني: لقب second؛
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar النوع: type؛
+            ترجمة ar الأول: first؛
+            ترجمة ar الثاني: second؛
         }
 
-        عرف مـؤثر_ضرب: لقب MultiplicationOperator؛
+        ترجمة ar مـؤثر_ضرب: MultiplicationOperator؛
         @دمج صنف MultiplicationOperator {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف النوع: لقب type؛
-            عرف الأول: لقب first؛
-            عرف الثاني: لقب second؛
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar النوع: type؛
+            ترجمة ar الأول: first؛
+            ترجمة ar الثاني: second؛
         }
 
-        عرف مـؤثر_بتي: لقب BitwiseOperator؛
+        ترجمة ar مـؤثر_بتي: BitwiseOperator؛
         @دمج صنف BitwiseOperator {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف النوع: لقب type؛
-            عرف الأول: لقب first؛
-            عرف الثاني: لقب second؛
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar النوع: type؛
+            ترجمة ar الأول: first؛
+            ترجمة ar الثاني: second؛
         }
 
-        عرف مـؤثر_منطقي: لقب LogOperator؛
+        ترجمة ar مـؤثر_منطقي: LogOperator؛
         @دمج صنف LogOperator {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف النوع: لقب type؛
-            عرف الأول: لقب first؛
-            عرف الثاني: لقب second؛
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar النوع: type؛
+            ترجمة ar الأول: first؛
+            ترجمة ar الثاني: second؛
         }
 
-        عرف مـؤثر_ربط: لقب LinkOperator؛
+        ترجمة ar مـؤثر_ربط: LinkOperator؛
         @دمج صنف LinkOperator {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف النوع: لقب type؛
-            عرف الأول: لقب first؛
-            عرف الثاني: لقب second؛
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar النوع: type؛
+            ترجمة ar الأول: first؛
+            ترجمة ar الثاني: second؛
         }
 
-        عرف مـؤثر_شرط: لقب ConditionalOperator؛
+        ترجمة ar مـؤثر_شرط: ConditionalOperator؛
         @دمج صنف ConditionalOperator {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف النوع: لقب type؛
-            عرف الأول: لقب first؛
-            عرف الثاني: لقب second؛
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar النوع: type؛
+            ترجمة ar الأول: first؛
+            ترجمة ar الثاني: second؛
         }
 
-        عرف مـمر: لقب Passage؛
+        ترجمة ar مـمر: Passage؛
         @دمج صنف Passage {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف أنشئ: لقب create؛
-            عرف الهدف: لقب target؛
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar أنشئ: create؛
+            ترجمة ar الهدف: target؛
         }
     }
 }

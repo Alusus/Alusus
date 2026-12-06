@@ -1,0 +1,101 @@
+import "Srl/Console.alusus";
+import "Srl/String";
+use Srl;
+
+module Test {
+    // Overloads defined before and after the localization both get the new name.
+    func describe (i: Int) {
+        Console.print("describe Int: %d\n", i);
+    }
+
+    localization ar صف: describe;
+
+    func describe (s: CharsPtr) {
+        Console.print("describe CharsPtr: %s\n", s);
+    }
+
+    class Point {
+        def x: Int;
+        def y: Int;
+        localization ar س: x;
+        localization ar ص: y;
+
+        handler this.sum(): Int {
+            return this.x + this.y;
+        }
+        localization ar المجموع: sum;
+    }
+    localization ar نـقطة: Point;
+
+    class Box [T: type] {
+        def value: T;
+        localization ar القيمة: value;
+    }
+    localization ar صـندوق: Box;
+
+    macro defLocalized [englishName, arabicName] {
+        localization ar arabicName: englishName;
+    }
+}
+
+// Overloads merged into the module later also get the new name.
+@merge module Test {
+    func describe (i: Int, j: Int) {
+        Console.print("describe Int, Int: %d, %d\n", i, j);
+    }
+
+    defLocalized[describe, اوصف];
+}
+
+func testOverloads {
+    Test.صف(5);
+    Test.صف("text");
+    Test.صف(1, 2);
+    Test.اوصف(7);
+}
+testOverloads();
+
+func testMembers {
+    def p: Test.نـقطة;
+    p.س = 3;
+    p.ص = 4;
+    Console.print("point: %d, %d, sum: %d\n", p.x, p.y, p.المجموع());
+}
+testMembers();
+
+func testTemplates {
+    def b: Test.صـندوق[Int];
+    b.القيمة = 10;
+    Console.print("box: %d\n", b.value);
+    def b2: Test.Box[String];
+    b2.القيمة = String("templated");
+    Console.print("box: %s\n", b2.value.buf);
+}
+testTemplates();
+
+func testFunctionBody {
+    def count: Int(2);
+    localization ar العدد: count;
+    العدد = العدد + 1;
+    Console.print("count: %d\n", count);
+}
+testFunctionBody();
+
+// Localizing the members of an enum-like block by merging into it.
+def Color: {
+    def RED: 0;
+    def GREEN: 1;
+};
+localization ar لـون: Color;
+@merge def Color: {
+    localization ar _أحمر_: RED;
+    localization ar _أخضر_: GREEN;
+};
+Console.print("colors: %d, %d\n", لـون._أحمر_, Color._أخضر_);
+
+// Root level localizations.
+func double (i: Int): Int {
+    return i * 2;
+}
+localization ar ضاعف: double;
+Console.print("double: %d\n", ضاعف(21));

@@ -29,6 +29,16 @@ void Definition::setName(Char const *n)
 }
 
 
+Bool Definition::hasName(Char const *n) const
+{
+  if (this->name == n) return true;
+  for (Int i = 0; i < this->localizedNames.getLength(); ++i) {
+    if (this->localizedNames(i).name == n) return true;
+  }
+  return false;
+}
+
+
 //==============================================================================
 // Printing Functions
 

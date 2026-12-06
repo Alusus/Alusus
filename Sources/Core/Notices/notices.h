@@ -171,6 +171,9 @@ DEFINE_NOTICE(IncompatibleDefMergeNotice, "Core.Notices", "Core", "alusus.org", 
 DEFINE_NOTICE(InvalidWithinTargetNotice, "Core.Notices", "Core", "alusus.org", "CD1005", 1,
   "Invalid or missing target scope in 'within' command."
 );
+DEFINE_NOTICE(InvalidLocalizationCommandNotice, "Core.Notices", "Core", "alusus.org", "CD1006", 1,
+  "Invalid 'localization' command. Expected a language code followed by `new_name: old_name`."
+);
 
 } // namespace
 

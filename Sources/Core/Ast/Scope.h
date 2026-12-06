@@ -16,12 +16,14 @@
 namespace Core::Ast
 {
 
-class Scope : public List
+class Scope : public List, public Mergeable
 {
   //============================================================================
   // Type Info
 
-  TYPE_INFO(Scope, List, "Core.Ast", "Core", "alusus.org");
+  TYPE_INFO(Scope, List, "Core.Ast", "Core", "alusus.org", (
+    INHERITANCE_INTERFACES(Mergeable)
+  ));
   OBJECT_FACTORY(Scope);
 
 
@@ -34,10 +36,17 @@ class Scope : public List
    * @brief An index of the definitions in this scope, grouped by name.
    * Each list holds the definitions of a single name in the order in which
    * they appear in the scope, since multiple definitions can share the same
-   * name (like overloaded functions). Emptied lists are kept so that pointers
-   * to them remain valid while the scope gets modified.
+   * name (like overloaded functions). A definition is listed under its primary
+   * name as well as under each of its localized names. Emptied lists are kept
+   * so that pointers to them remain valid while the scope gets modified.
    */
   private: std::unordered_map<Str, std::vector<Definition*>> definitionsIndex;
+
+  /**
+   * @brief An index of the localizations in this scope, grouped by target name.
+   * Each list holds the localizations in the order in which they were added.
+   */
+  private: std::unordered_map<Str, std::vector<Localization*>> localizationsIndex;
 
 
   //============================================================================
@@ -89,9 +98,37 @@ class Scope : public List
   /// Inform the scope that one of its definitions has been renamed.
   public: void onDefinitionRenamed(Definition *def, Str const &oldName);
 
-  private: void addToDefinitionsIndex(Int index);
+  /// Inform the scope that one of its localizations is about to change.
+  public: void onLocalizationWillChange(Localization *localization);
 
-  private: void removeFromDefinitionsIndex(Definition *def, Str const &name);
+  /// Inform the scope that one of its localizations has changed.
+  public: void onLocalizationChanged(Localization *localization);
+
+  private: void addToIndexesAndLocalizations(Int index);
+
+  private: void removeFromIndexesAndLocalizations(Int index);
+
+  private: void addDefIndexAndLocalizations(Definition *def, Int index);
+
+  private: void removeDefIndexAndLocalizations(Definition *def, Str const &name);
+
+  private: void addLocalizationToIndexAndDefs(Localization *localization);
+
+  private: void removeLocalizationToIndexAndDefs(Localization *localization);
+
+  /**
+   * @brief Recompute the localized names of a definition from the localizations targeting its primary name.
+   * @param index The index of the definition within the scope, or -1 to look it up.
+   */
+  private: void refreshLocalizedNames(Definition *def, Int index);
+
+  /// Detach all localized names from a definition and remove it from the index of each of those names.
+  private: void clearLocalizedNames(Definition *def);
+
+  /// Add a definition to the index of the given name, keeping the scope order of that name's list.
+  private: void indexDefinitionName(Definition *def, Str const &name, Int index);
+
+  private: void unindexDefinitionName(Definition *def, Str const &name);
 
   /// @}
 
@@ -106,6 +143,13 @@ class Scope : public List
   public: Bridge* getBridge(Int index) const;
 
   /// @}
+
+
+  //============================================================================
+  // Mergeable Implementation
+
+  /// Add the elements of the given scope to this scope, merging the definitions marked to be merged.
+  public: virtual Bool merge(Node *src, Seeker *seeker, Notices::Store *noticeStore);
 
 }; // class
 

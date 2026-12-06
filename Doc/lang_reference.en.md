@@ -2187,13 +2187,59 @@ objects, as following:
 
 Aliases can be used to create a definition that is just an alias for another definition. This is similar to the
 typedef command in C except that it's more powerful allowing you to create aliases for classes, functions, variavbles
-as well as modules. In addition to writing aliases for the sake of simplfying access to otherwise lengthy definitions,
-this can be used to write localizations for libraries, allowing the same library to have multiple interfaces in
-different languages. Examples:
+as well as modules. Aliases are useful for simplifying access to otherwise lengthy definitions. To give a definition
+a name in another language use the `localization` command instead (see below). Examples:
 
 ```
   def int: alias Int[32]; // 'int' is now equivalent to 'Int[32]'
 ```
+
+## Localization
+
+The `localization` command gives the definitions of a given name an additional name in a given language. This allows
+the same library to have interfaces in multiple languages. The command has the following syntax:
+
+```
+localization <language_code> <new_name>: <original_name>;
+```
+
+For example:
+
+```
+  func print (s: CharsPtr) { ... }
+  localization fr imprimer: print;
+
+  imprimer("Hello"); // Same as print("Hello").
+```
+
+The localization applies to every definition in the same scope whose name is `<original_name>`, including definitions
+added after the localization, whether later in the same scope, or merged into it from elsewhere using `@merge`. This
+means that a single localization covers all overloads of a function. The new name is not added to definitions in other
+scopes, not even nested ones, so the localization must be placed in the same scope as the definitions it localizes.
+For example, localizing class members is done inside the class:
+
+```
+  class Point {
+    def x: Int;
+    def y: Int;
+  }
+
+  @merge class Point {
+    localization fr abscisse: x;
+    localization fr ordonnee: y;
+  }
+```
+
+Unlike aliases, localizations don't create new definitions. Instead, they add names to existing definitions, so a
+localized name refers to the same definitions as the original name. Tools can retrieve the names given to a
+definition along with their language codes using the `getNameLocalizations` method of `Core.Ast.Definition`.
+
+Notes:
+
+* Localizations only match the original names of definitions. A localization whose target is a name given by another
+  localization has no effect.
+* Repeating the same localization has no effect.
+* Localizations aren't applied to template instances generated before the localization was added.
 
 ## Modules
 

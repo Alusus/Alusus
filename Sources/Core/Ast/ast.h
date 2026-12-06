@@ -56,6 +56,7 @@ namespace Core::Ast
 {
   class Node;
   class Definition;
+  class Localization;
   class Identifier;
   class List;
   class Within;
@@ -205,6 +206,7 @@ Bool isEqual(SourceLocation const *sl1, SourceLocation const *sl2);
 #include "Route.h"
 
 #include "Definition.h"
+#include "Localization.h"
 #include "Bridge.h"
 #include "Scope.h"
 #include "ParamPass.h"

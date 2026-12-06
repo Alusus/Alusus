@@ -14,28 +14,27 @@
 
 @دمج عرّف Srl: وحدة
 {
-  عرّف وقـت: لقب Time؛
-  @دمج عرف Time: وحدة
+  ترجمة ar وقـت: Time؛
+  @دمج عرف وقـت: وحدة
   {
-    عرّف وقـت_مفصل: لقب DetailedTime؛
+    ترجمة ar وقـت_مفصل: DetailedTime؛
     @دمج عرّف DetailedTime: {
-      عرف ثانية: لقب second؛
-      عرف دقيقة: لقب minute؛
-      عرف ساعة: لقب hour؛
-      عرف يوم: لقب day؛
-      عرف شهر: لقب month؛
-      عرف سنة: لقب year؛
-      عرف يوم_اسبوعي: لقب weekDay؛
-      عرف يوم_سنوي: لقب yearDay؛
-      عرف إزاحة_زمنية: لقب timezoneOffset؛
-      عرف منطقة_زمنية: لقب timezone؛
+      ترجمة ar ثانية: second؛
+      ترجمة ar دقيقة: minute؛
+      ترجمة ar ساعة: hour؛
+      ترجمة ar يوم: day؛
+      ترجمة ar شهر: month؛
+      ترجمة ar سنة: year؛
+      ترجمة ar يوم_اسبوعي: weekDay؛
+      ترجمة ar يوم_سنوي: yearDay؛
+      ترجمة ar إزاحة_زمنية: timezoneOffset؛
+      ترجمة ar منطقة_زمنية: timezone؛
     }؛
 
-    عرف هات_الساعة: لقب getClock؛
-    عرف هات_الختم_الزمني: لقب getTimestamp؛
-    عرف الى_نص: لقب toString؛
-    عرف هات_وقتا_محليا_مفصلا: لقب getDetailedLocalTime؛
-    عرف هات_وقتا_عالميا_مفصلا: لقب getDetailedUTCTime؛
-  }؛
-}؛
-
+    ترجمة ar هات_الساعة: getClock؛
+    ترجمة ar هات_الختم_الزمني: getTimestamp؛
+    ترجمة ar الى_نص: toString؛
+    ترجمة ar هات_وقتا_محليا_مفصلا: getDetailedLocalTime؛
+    ترجمة ar هات_وقتا_عالميا_مفصلا: getDetailedUTCTime؛
+  }
+}

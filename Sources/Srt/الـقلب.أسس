@@ -8,12 +8,12 @@
  */
 //==============================================================================
 
-عرف الـقلب: لقب Core؛
+ترجمة ar الـقلب: Core؛
 @دمج عرف Core: وحدة {
-    عرف اشمل_ملفا: لقب importFile؛
-    عرف أضف_ترجمة: لقب addLocalization;
-    عرف حدد_مرشح_تنفيذ_الجذر: لقب setRootExecutionFilter؛
-    عرف أضف_مستقبل_تنبيهات: لقب addNoticeListener؛
-    عرف أزل_مستقبل_تنبيهات: لقب removeNoticeListener؛
-    عرف هات_الملفات_المشمولة: لقب getImportedFiles؛
+    ترجمة ar اشمل_ملفا: importFile؛
+    ترجمة ar أضف_ترجمة_نص: addStringLocalization؛
+    ترجمة ar حدد_مرشح_تنفيذ_الجذر: setRootExecutionFilter؛
+    ترجمة ar أضف_مستقبل_تنبيهات: addNoticeListener؛
+    ترجمة ar أزل_مستقبل_تنبيهات: removeNoticeListener؛
+    ترجمة ar هات_الملفات_المشمولة: getImportedFiles؛
 }

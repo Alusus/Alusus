@@ -11,325 +11,325 @@
 //==============================================================================
 
 @دمج وحدة نـبم {
-    عرف شـبم: لقب Ast؛
+    ترجمة ar شـبم: Ast؛
     @دمج وحدة شـبم {
-        عرف نـمط_سند: لقب ReferenceMode؛
-        @دمج صنف ReferenceMode {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف القيمة: لقب value؛
-            عرف أنشئ: لقب create؛
-            عرف _صريح_: لقب EXPLICIT؛
-            عرف _صريح_مؤقت_: لقب TEMP_EXPLICIT؛
-            عرف _ضمني_: لقب IMPLICIT؛
-            عرف _بلا_تتبع_: لقب NO_DEREF؛
+        ترجمة ar نـمط_سند: ReferenceMode؛
+        @دمج صنف نـمط_سند {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar القيمة: value؛
+            ترجمة ar أنشئ: create؛
+            ترجمة ar _صريح_: EXPLICIT؛
+            ترجمة ar _صريح_مؤقت_: TEMP_EXPLICIT؛
+            ترجمة ar _ضمني_: IMPLICIT؛
+            ترجمة ar _بلا_تتبع_: NO_DEREF؛
         }
-        عرف نـمط_مؤشر: لقب PointerMode؛
-        @دمج صنف PointerMode {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف القيمة: لقب value؛
-            عرف أنشئ: لقب create؛
-            عرف _كومة_: لقب HEAP؛
-            عرف _حرفي_: لقب LITERAL؛
+        ترجمة ar نـمط_مؤشر: PointerMode؛
+        @دمج صنف نـمط_مؤشر {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar القيمة: value؛
+            ترجمة ar أنشئ: create؛
+            ترجمة ar _كومة_: HEAP؛
+            ترجمة ar _حرفي_: LITERAL؛
         }
-        عرف نـوع_متغير_قالب: لقب TemplateVarType؛
-        @دمج صنف TemplateVarType {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف القيمة: لقب value؛
-            عرف أنشئ: لقب create؛
-            عرف _نص_: لقب STRING؛
-            عرف _صحيح_: لقب INTEGER؛
-            عرف _وحدة_: لقب MODULE؛
-            عرف _صنف_: لقب TYPE؛
-            عرف _دالة_: لقب FUNCTION؛
-            عرف _شبم_: لقب AST؛
-            عرف _إشارة_شبم_: لقب AST_REF؛
+        ترجمة ar نـوع_متغير_قالب: TemplateVarType؛
+        @دمج صنف نـوع_متغير_قالب {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar القيمة: value؛
+            ترجمة ar أنشئ: create؛
+            ترجمة ar _نص_: STRING؛
+            ترجمة ar _صحيح_: INTEGER؛
+            ترجمة ar _وحدة_: MODULE؛
+            ترجمة ar _صنف_: TYPE؛
+            ترجمة ar _دالة_: FUNCTION؛
+            ترجمة ar _شبم_: AST؛
+            ترجمة ar _إشارة_شبم_: AST_REF؛
         }
-        عرف نـمط_تهيئة_متغير: لقب VarInitMode؛
-        @دمج صنف VarInitMode {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف القيمة: لقب value؛
-            عرف أنشئ: لقب create؛
-            عرف _ربط_: لقب BIND؛
-            عرف _نسخ_: لقب COPY؛
-            عرف _غير_محدد_: لقب UNRESOLVED؛
-        }
-
-        عرف صـنف: لقب Type؛
-        @دمج صنف Type {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
+        ترجمة ar نـمط_تهيئة_متغير: VarInitMode؛
+        @دمج صنف نـمط_تهيئة_متغير {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar القيمة: value؛
+            ترجمة ar أنشئ: create؛
+            ترجمة ar _ربط_: BIND؛
+            ترجمة ar _نسخ_: COPY؛
+            ترجمة ar _غير_محدد_: UNRESOLVED؛
         }
 
-        عرف صـنف_بيانات: لقب DataType؛
-        @دمج صنف DataType {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
+        ترجمة ar صـنف: Type؛
+        @دمج صنف صـنف {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
         }
 
-        عرف صـنف_صحيح: لقب IntegerType؛
-        @دمج صنف IntegerType {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف عدم_حرفي: لقب nullLiteral؛
-            عرف بإشارة: لقب withSign؛
-            عرف المتن: لقب body؛
+        ترجمة ar صـنف_بيانات: DataType؛
+        @دمج صنف صـنف_بيانات {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
         }
 
-        عرف صـنف_عائم: لقب FloatType؛
-        @دمج صنف FloatType {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف المتن: لقب body؛
+        ترجمة ar صـنف_صحيح: IntegerType؛
+        @دمج صنف صـنف_صحيح {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar عدم_حرفي: nullLiteral؛
+            ترجمة ar بإشارة: withSign؛
+            ترجمة ar المتن: body؛
         }
 
-        عرف صـنف_مصفوفة: لقب ArrayType؛
-        @دمج صنف ArrayType {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف المتن: لقب body؛
+        ترجمة ar صـنف_عائم: FloatType؛
+        @دمج صنف صـنف_عائم {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar المتن: body؛
         }
 
-        عرف صـنف_مؤشر: لقب PointerType؛
-        @دمج صنف PointerType {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف النمط: لقب mode؛
-            عرف المتن: لقب body؛
+        ترجمة ar صـنف_مصفوفة: ArrayType؛
+        @دمج صنف صـنف_مصفوفة {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar المتن: body؛
         }
 
-        عرف صـنف_سند: لقب ReferenceType؛
-        @دمج صنف ReferenceType {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف النمط: لقب mode؛
-            عرف المتن: لقب body؛
+        ترجمة ar صـنف_مؤشر: PointerType؛
+        @دمج صنف صـنف_مؤشر {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar النمط: mode؛
+            ترجمة ar المتن: body؛
         }
 
-        عرف صـنف_عدم: لقب VoidType؛
-        @دمج صنف VoidType {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف المتن: لقب body؛
+        ترجمة ar صـنف_سند: ReferenceType؛
+        @دمج صنف صـنف_سند {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar النمط: mode؛
+            ترجمة ar المتن: body؛
         }
 
-        عرف صـنف_مستخدم: لقب UserType؛
-        @دمج صنف UserType {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف المتن: لقب body؛
+        ترجمة ar صـنف_عدم: VoidType؛
+        @دمج صنف صـنف_عدم {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar المتن: body؛
         }
 
-        عرف صـنف_دالة: لقب FunctionType؛
-        @دمج صنف FunctionType {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف عضو: لقب member؛
-            عرف أصناف_المعطيات: لقب argTypes؛
-            عرف صنف_الإرجاع: لقب retType؛
+        ترجمة ar صـنف_مستخدم: UserType؛
+        @دمج صنف صـنف_مستخدم {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar المتن: body؛
         }
 
-        عرف قـالب: لقب Template؛
-        @دمج صنف Template {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف الطبعات_لامشتركة: لقب instancesUnshareable؛
-            عرف تعريفات_المتغيرات: لقب varDefs؛
-            عرف المتن: لقب body؛
+        ترجمة ar صـنف_دالة: FunctionType؛
+        @دمج صنف صـنف_دالة {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar عضو: member؛
+            ترجمة ar أصناف_المعطيات: argTypes؛
+            ترجمة ar صنف_الإرجاع: retType؛
         }
 
-        عرف تـعريف_معطى_قالب: لقب TemplateVarDef؛
-        @دمج صنف TemplateVarDef {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف الاسم: لقب name؛
-            عرف النوع: لقب type؛
-            عرف القيمة_الافتراضية: لقب defaultVal؛
+        ترجمة ar قـالب: Template؛
+        @دمج صنف قـالب {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar الطبعات_لامشتركة: instancesUnshareable؛
+            ترجمة ar تعريفات_المتغيرات: varDefs؛
+            ترجمة ar المتن: body؛
         }
 
-        عرف مـؤثر_مشير_شبم: لقب AstRefOp؛
-        @دمج صنف AstRefOp {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف المعامل: لقب operand؛
+        ترجمة ar تـعريف_معطى_قالب: TemplateVarDef؛
+        @دمج صنف تـعريف_معطى_قالب {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar الاسم: name؛
+            ترجمة ar النوع: type؛
+            ترجمة ar القيمة_الافتراضية: defaultVal؛
         }
 
-        عرف مـؤثر_تمثيل: لقب CastOp؛
-        @دمج صنف CastOp {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف المعامل: لقب operand؛
-            عرف الصنف_المستهدف: لقب targetType؛
+        ترجمة ar مـؤثر_مشير_شبم: AstRefOp؛
+        @دمج صنف مـؤثر_مشير_شبم {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar المعامل: operand؛
         }
 
-        عرف مـؤثر_التقاط: لقب PickOp؛
-        @دمج صنف PickOp {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف المعامل: لقب operand؛
-            عرف الصنف_المستهدف: لقب targetType؛
+        ترجمة ar مـؤثر_تمثيل: CastOp؛
+        @دمج صنف مـؤثر_تمثيل {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar المعامل: operand؛
+            ترجمة ar الصنف_المستهدف: targetType؛
         }
 
-        عرف مـؤثر_تهيئة: لقب InitOp؛
-        @دمج صنف InitOp {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف المعامل: لقب operand؛
-            عرف المعطى: لقب param؛
+        ترجمة ar مـؤثر_التقاط: PickOp؛
+        @دمج صنف مـؤثر_التقاط {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar المعامل: operand؛
+            ترجمة ar الصنف_المستهدف: targetType؛
         }
 
-        عرف مـؤثر_إتلاف: لقب TerminateOp؛
-        @دمج صنف TerminateOp {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف المعامل: لقب operand؛
+        ترجمة ar مـؤثر_تهيئة: InitOp؛
+        @دمج صنف مـؤثر_تهيئة {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar المعامل: operand؛
+            ترجمة ar المعطى: param؛
         }
 
-        عرف مـؤثر_التالي: لقب NextArgOp؛
-        @دمج صنف NextArgOp {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف المعامل: لقب operand؛
-            عرف الصنف_المستهدف: لقب targetType؛
+        ترجمة ar مـؤثر_إتلاف: TerminateOp؛
+        @دمج صنف مـؤثر_إتلاف {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar المعامل: operand؛
         }
 
-        عرف مـؤثر_تتبع: لقب DerefOp؛
-        @دمج صنف DerefOp {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف المعامل: لقب operand؛
+        ترجمة ar مـؤثر_التالي: NextArgOp؛
+        @دمج صنف مـؤثر_التالي {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar المعامل: operand؛
+            ترجمة ar الصنف_المستهدف: targetType؛
         }
 
-        عرف مـؤثر_تعطيل_تتبع: لقب NoDerefOp؛
-        @دمج صنف NoDerefOp {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف المعامل: لقب operand؛
+        ترجمة ar مـؤثر_تتبع: DerefOp؛
+        @دمج صنف مـؤثر_تتبع {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar المعامل: operand؛
         }
 
-        عرف مـؤثر_محتوى: لقب ContentOp؛
-        @دمج صنف ContentOp {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف المعامل: لقب operand؛
+        ترجمة ar مـؤثر_تعطيل_تتبع: NoDerefOp؛
+        @دمج صنف مـؤثر_تعطيل_تتبع {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar المعامل: operand؛
         }
 
-        عرف مـؤثر_مؤشر: لقب PointerOp؛
-        @دمج صنف PointerOp {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف المعامل: لقب operand؛
+        ترجمة ar مـؤثر_محتوى: ContentOp؛
+        @دمج صنف مـؤثر_محتوى {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar المعامل: operand؛
         }
 
-        عرف مـؤثر_حجم: لقب SizeOp؛
-        @دمج صنف SizeOp {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف المعامل: لقب operand؛
+        ترجمة ar مـؤثر_مؤشر: PointerOp؛
+        @دمج صنف مـؤثر_مؤشر {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar المعامل: operand؛
         }
 
-        عرف مـؤثر_صنف: لقب TypeOp؛
-        @دمج صنف TypeOp {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف المعامل: لقب operand؛
-            عرف النوع: لقب type؛
+        ترجمة ar مـؤثر_حجم: SizeOp؛
+        @دمج صنف مـؤثر_حجم {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar المعامل: operand؛
         }
 
-        عرف مـؤثر_استخدم_في: لقب UseInOp؛
-        @دمج صنف UseInOp {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف اسم_المعامل: لقب operandName؛
-            عرف تخطي_الحقن: لقب skipInjection؛
-            عرف المعامل: لقب operand؛
-            عرف المتن: لقب body؛
+        ترجمة ar مـؤثر_صنف: TypeOp؛
+        @دمج صنف مـؤثر_صنف {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar المعامل: operand؛
+            ترجمة ar النوع: type؛
         }
 
-        عرف مـتن: لقب Block؛
-        @دمج صنف Block {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
+        ترجمة ar مـؤثر_استخدم_في: UseInOp؛
+        @دمج صنف مـؤثر_استخدم_في {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar اسم_المعامل: operandName؛
+            ترجمة ar تخطي_الحقن: skipInjection؛
+            ترجمة ar المعامل: operand؛
+            ترجمة ar المتن: body؛
         }
 
-        عرف دالـة: لقب Function؛
-        @دمج صنف Function {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف الاسم: لقب name؛
-            عرف مضمن: لقب inlined؛
-            عرف الصنف: لقب type؛
-            عرف المتن: لقب body؛
+        ترجمة ar مـتن: Block؛
+        @دمج صنف مـتن {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
         }
 
-        عرف مـاكرو: لقب Macro؛
-        @دمج صنف Macro {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف عضو: لقب member؛
-            عرف أصناف_المعطيات: لقب argTypes؛
-            عرف المتن: لقب body؛
+        ترجمة ar دالـة: Function؛
+        @دمج صنف دالـة {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar الاسم: name؛
+            ترجمة ar مضمن: inlined؛
+            ترجمة ar الصنف: type؛
+            ترجمة ar المتن: body؛
         }
 
-        عرف وحـدة: لقب Module؛
-        @دمج صنف Module {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
+        ترجمة ar مـاكرو: Macro؛
+        @دمج صنف مـاكرو {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar عضو: member؛
+            ترجمة ar أصناف_المعطيات: argTypes؛
+            ترجمة ar المتن: body؛
         }
 
-        عرف مـتغير: لقب Variable؛
-        @دمج صنف Variable {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف نمط_التهيئة: لقب initMode؛
-            عرف قيمة_فقط: لقب valueOnly؛
-            عرف مشير_الصنف: لقب typeRef؛
-            عرف معطيات_التهيئة: لقب initArgs؛
-            عرف الصنف: لقب type؛
+        ترجمة ar وحـدة: Module؛
+        @دمج صنف وحـدة {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
         }
 
-        عرف عـبارة_إذا: لقب IfStatement؛
-        @دمج صنف IfStatement {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف الشرط: لقب condition؛
-            عرف متن_إذا: لقب ifBody؛
-            عرف متن_وإلا: لقب elseBody؛
+        ترجمة ar مـتغير: Variable؛
+        @دمج صنف مـتغير {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar نمط_التهيئة: initMode؛
+            ترجمة ar قيمة_فقط: valueOnly؛
+            ترجمة ar مشير_الصنف: typeRef؛
+            ترجمة ar معطيات_التهيئة: initArgs؛
+            ترجمة ar الصنف: type؛
         }
 
-        عرف عـبارة_بينما: لقب WhileStatement؛
-        @دمج صنف WhileStatement {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف الشرط: لقب condition؛
-            عرف المتن: لقب body؛
+        ترجمة ar عـبارة_إذا: IfStatement؛
+        @دمج صنف عـبارة_إذا {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar الشرط: condition؛
+            ترجمة ar متن_إذا: ifBody؛
+            ترجمة ar متن_وإلا: elseBody؛
         }
 
-        عرف عـبارة_لكل: لقب ForStatement؛
-        @دمج صنف ForStatement {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف المهيئ: لقب initializer؛
-            عرف الشرط: لقب condition؛
-            عرف المحدث: لقب updater؛
-            عرف المتن: لقب body؛
+        ترجمة ar عـبارة_بينما: WhileStatement؛
+        @دمج صنف عـبارة_بينما {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar الشرط: condition؛
+            ترجمة ar المتن: body؛
         }
 
-        عرف عـبارة_أكمل: لقب ContinueStatement؛
-        @دمج صنف ContinueStatement {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف الخطوات: لقب steps؛
+        ترجمة ar عـبارة_لكل: ForStatement؛
+        @دمج صنف عـبارة_لكل {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar المهيئ: initializer؛
+            ترجمة ar الشرط: condition؛
+            ترجمة ar المحدث: updater؛
+            ترجمة ar المتن: body؛
         }
 
-        عرف عـبارة_اقطع: لقب BreakStatement؛
-        @دمج صنف BreakStatement {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف الخطوات: لقب steps؛
+        ترجمة ar عـبارة_أكمل: ContinueStatement؛
+        @دمج صنف عـبارة_أكمل {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar الخطوات: steps؛
         }
 
-        عرف عـبارة_ارجع: لقب ReturnStatement؛
-        @دمج صنف ReturnStatement {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف المعامل: لقب operand؛
+        ترجمة ar عـبارة_اقطع: BreakStatement؛
+        @دمج صنف عـبارة_اقطع {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar الخطوات: steps؛
         }
 
-        عرف عـبارة_تمهيد: لقب PreprocessStatement؛
-        @دمج صنف PreprocessStatement {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف المتن: لقب body؛
+        ترجمة ar عـبارة_ارجع: ReturnStatement؛
+        @دمج صنف عـبارة_ارجع {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar المعامل: operand؛
         }
 
-        عرف عـبارة_ترجمة_قبلية: لقب PreGenTransformStatement؛
-        @دمج صنف PreGenTransformStatement {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف التحويل: لقب transform؛
-            عرف المتن: لقب body؛
+        ترجمة ar عـبارة_تمهيد: PreprocessStatement؛
+        @دمج صنف عـبارة_تمهيد {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar المتن: body؛
         }
 
-        عرف رزمـة_معطيات: لقب ArgPack؛
-        @دمج صنف ArgPack {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف الأدنى: لقب min؛
-            عرف الأقصى: لقب max؛
-            عرف صنف_المعطى: لقب argType؛
+        ترجمة ar عـبارة_ترجمة_قبلية: PreGenTransformStatement؛
+        @دمج صنف عـبارة_ترجمة_قبلية {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar التحويل: transform؛
+            ترجمة ar المتن: body؛
         }
 
-        عرف إيـعاز_شبم_حرفي: لقب AstLiteralCommand؛
-        @دمج صنف AstLiteralCommand {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
-            عرف التمهيد_معطل: لقب preprocessDisabled؛
-            عرف المتن: لقب body؛
+        ترجمة ar رزمـة_معطيات: ArgPack؛
+        @دمج صنف رزمـة_معطيات {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar الأدنى: min؛
+            ترجمة ar الأقصى: max؛
+            ترجمة ar صنف_المعطى: argType؛
         }
 
-        عرف مـشير_هذا_الصنف: لقب ThisTypeRef؛
-        @دمج صنف ThisTypeRef {
-            عرف هات_هوية_الصنف: لقب getTypeInfo؛
+        ترجمة ar إيـعاز_شبم_حرفي: AstLiteralCommand؛
+        @دمج صنف إيـعاز_شبم_حرفي {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
+            ترجمة ar التمهيد_معطل: preprocessDisabled؛
+            ترجمة ar المتن: body؛
+        }
+
+        ترجمة ar مـشير_هذا_الصنف: ThisTypeRef؛
+        @دمج صنف مـشير_هذا_الصنف {
+            ترجمة ar هات_هوية_الصنف: getTypeInfo؛
         }
     }
 }
