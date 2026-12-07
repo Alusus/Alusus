@@ -1,0 +1,27 @@
+import "Srl/Console";
+import "Srl/Array";
+import "compiler";
+import "Spp";
+
+// The seeker can reach the same element more than once, for example by finding it in its own scope and then again
+// through a `use` statement in an outer scope that leads back to that scope. findElements should report each element
+// only once.
+
+module A {
+    def X: Int;
+    def AliasX: alias X;
+    module Inner {
+        def y: Int;
+    }
+}
+use A;
+
+func printCount(label: CharsPtr, results: Srl.Array[ref[Core.Ast.Node]]) {
+    Srl.Console.print("%s: %d\n", label, results.getLength());
+}
+
+printCount("X from A", Spp.astMgr.findElements((ast X), A~ast, 0));
+printCount("X from A.Inner", Spp.astMgr.findElements((ast X), A.Inner~ast, 0));
+printCount("X from Root", Spp.astMgr.findElements((ast X), Root~ast, 0));
+printCount("AliasX from A", Spp.astMgr.findElements((ast AliasX), A~ast, 0));
+printCount("AliasX from Root", Spp.astMgr.findElements((ast AliasX), Root~ast, 0));
