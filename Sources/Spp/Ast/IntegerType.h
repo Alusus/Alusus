@@ -37,6 +37,8 @@ class IntegerType : public DataType
 
   private: TiBool withSign;
 
+  private: mutable OwnerKeyedCache<Word> bitCountCache;
+
 
   //============================================================================
   // Implementations

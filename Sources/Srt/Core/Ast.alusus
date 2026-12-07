@@ -12,6 +12,7 @@
 
 @merge module Core {
     module Ast {
+        use Srl;
         use Basic;
 
         // A single source location record. Mirrors the `SourceLocationInfo` struct in Core/interop.cpp.

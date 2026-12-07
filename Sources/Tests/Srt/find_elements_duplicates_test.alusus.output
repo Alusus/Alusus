@@ -1,0 +1,5 @@
+X from A: 1
+X from A.Inner: 1
+X from Root: 1
+AliasX from A: 1
+AliasX from Root: 1
