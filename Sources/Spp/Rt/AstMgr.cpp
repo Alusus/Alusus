@@ -144,11 +144,14 @@ Array<Core::Ast::Node*> AstMgr::_findElements(
     }
     ref = scope->getElement(0);
   }
+  // The seeker can report the same element more than once, e.g. when the element is found in its own scope and again
+  // through a `use` statement in an outer scope that leads back to the same scope, so duplicates are skipped.
+  std::unordered_set<Core::Ast::Node*> found;
   astMgr->rootManager->getSeeker()->extForeach(ref, target,
-    [&result](TiInt action, Core::Ast::Node *obj, Core::Ast::Seeker::NoticePtr const &notice)->Core::Ast::Seeker::Verb
+    [&result, &found](TiInt action, Core::Ast::Node *obj, Core::Ast::Seeker::NoticePtr const &notice)->Core::Ast::Seeker::Verb
     {
       if (action != Core::Ast::Seeker::Action::TARGET_MATCH) return Core::Ast::Seeker::Verb::MOVE;
-      if (obj != 0) result.add(obj);
+      if (obj != 0 && found.insert(obj).second) result.add(obj);
       return Core::Ast::Seeker::Verb::MOVE;
     },
     flags

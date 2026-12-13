@@ -12,6 +12,9 @@
 
 @merge module Spp {
     module Ast {
+        use Srl;
+        use Core.Basic;
+
         def defAstType: alias Core.Ast.defAstType;
         def defTiEnumType: alias AstInteropHelpers.defTiEnumType;
 

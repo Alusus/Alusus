@@ -107,8 +107,10 @@ DEFINE_TEMPLATE_TYPE_NAME(std::function, "std::function");
 namespace Core { namespace Basic {
   template<class T> class SharedPtr;
   template<class T> class WeakPtr;
+  template<class F> class FunctionRef;
 } }
 DEFINE_TEMPLATE_TYPE_NAME(Core::Basic::SharedPtr, "alusus.org/Core/Core.Basic.SharedPtr");
 DEFINE_TEMPLATE_TYPE_NAME(Core::Basic::WeakPtr, "alusus.org/Core/Core.Basic.WeakPtr");
+DEFINE_TEMPLATE_TYPE_NAME(Core::Basic::FunctionRef, "alusus.org/Core/Core.Basic.FunctionRef");
 
 #endif

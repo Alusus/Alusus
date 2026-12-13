@@ -22,17 +22,19 @@ Word IntegerType::getBitCount(Helper *helper) const
 {
   if (this->isNullLiteral()) return 1;
 
-  static SharedPtr<Core::Ast::Node> bitCountRef;
-  if (bitCountRef == 0) {
-    bitCountRef = helper->getRootManager()->parseExpression(S("bitCount"));
-  }
-  auto bitCountText = ti_cast<Core::Ast::IntegerLiteral>(
-    helper->getSeeker()->doGet(bitCountRef.get(), this->getOwner())
-  );
-  if (bitCountText == 0) {
-    throw EXCEPTION(GenericException, S("Could not find bitCount value."));
-  }
-  return std::stol(bitCountText->getValue().get());
+  return this->bitCountCache.get(this->getOwner(), [=]()->Word {
+    static SharedPtr<Core::Ast::Node> bitCountRef;
+    if (bitCountRef == 0) {
+      bitCountRef = helper->getRootManager()->parseExpression(S("bitCount"));
+    }
+    auto bitCountText = ti_cast<Core::Ast::IntegerLiteral>(
+      helper->getSeeker()->doGet(bitCountRef.get(), this->getOwner())
+    );
+    if (bitCountText == 0) {
+      throw EXCEPTION(GenericException, S("Could not find bitCount value."));
+    }
+    return std::stol(bitCountText->getValue().get());
+  });
 }
 
 

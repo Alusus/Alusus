@@ -39,6 +39,8 @@ class ReferenceType : public DataType
 
   private: ReferenceMode mode;
 
+  private: mutable OwnerKeyedCache<Type*> contentTypeCache;
+
 
   //============================================================================
   // Implementations

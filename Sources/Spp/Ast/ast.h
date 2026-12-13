@@ -157,6 +157,7 @@ Function* getDummyBuiltInOpFunction();
 // Includes
 
 #include "callee_lookup_defs.h"
+#include "OwnerKeyedCache.h"
 
 //// AST Classes
 #include "Block.h"

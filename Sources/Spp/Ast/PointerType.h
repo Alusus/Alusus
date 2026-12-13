@@ -39,6 +39,8 @@ class PointerType : public DataType
 
   private: PointerMode mode = PointerMode::HEAP;
 
+  private: mutable OwnerKeyedCache<Type*> contentTypeCache;
+
 
   //============================================================================
   // Implementations

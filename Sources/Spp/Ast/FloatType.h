@@ -26,6 +26,12 @@ class FloatType : public DataType
 
 
   //============================================================================
+  // Member Variables
+
+  private: mutable OwnerKeyedCache<Word> bitCountCache;
+
+
+  //============================================================================
   // Constructors & Destructor
 
   IMPLEMENT_EMPTY_CONSTRUCTOR(FloatType);

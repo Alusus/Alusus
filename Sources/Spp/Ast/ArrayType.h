@@ -26,6 +26,14 @@ class ArrayType : public DataType
 
 
   //============================================================================
+  // Member Variables
+
+  private: mutable OwnerKeyedCache<Type*> contentTypeCache;
+
+  private: mutable OwnerKeyedCache<Word> sizeCache;
+
+
+  //============================================================================
   // Constructors & Destructor
 
   IMPLEMENT_EMPTY_CONSTRUCTOR(ArrayType);

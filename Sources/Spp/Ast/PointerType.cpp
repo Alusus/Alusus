@@ -20,19 +20,21 @@ namespace Spp { namespace Ast
 
 Type* PointerType::getContentType(Helper *helper) const
 {
-  static SharedPtr<Core::Ast::Node> contentTypeRef;
-  if (contentTypeRef == 0) {
-    contentTypeRef = helper->getRootManager()->parseExpression(S("type"));
-  }
-  auto typePassage = ti_cast<Core::Ast::Passage>(
-    helper->getSeeker()->doGet(contentTypeRef.get(), this->getOwner())
-  );
-  if (typePassage == 0) return 0;
-  auto type = ti_cast<Spp::Ast::Type>(typePassage->get());
-  if (type == 0) {
-    throw EXCEPTION(GenericException, S("Invalid pointer content type found."));
-  }
-  return type;
+  return this->contentTypeCache.get(this->getOwner(), [=]()->Type* {
+    static SharedPtr<Core::Ast::Node> contentTypeRef;
+    if (contentTypeRef == 0) {
+      contentTypeRef = helper->getRootManager()->parseExpression(S("type"));
+    }
+    auto typePassage = ti_cast<Core::Ast::Passage>(
+      helper->getSeeker()->doGet(contentTypeRef.get(), this->getOwner())
+    );
+    if (typePassage == 0) return 0;
+    auto type = ti_cast<Spp::Ast::Type>(typePassage->get());
+    if (type == 0) {
+      throw EXCEPTION(GenericException, S("Invalid pointer content type found."));
+    }
+    return type;
+  });
 }
 
 

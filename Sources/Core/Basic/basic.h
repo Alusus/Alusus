@@ -789,6 +789,7 @@ extern std::istream &inStream;
 #include "ti_object_factories.h"
 
 #include "Finally.h"
+#include "FunctionRef.h"
 #include "signals.h"
 
 #include "Argument.h"

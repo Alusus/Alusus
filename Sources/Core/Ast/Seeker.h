@@ -57,9 +57,11 @@ class Seeker : public TiObject, public DynamicBinding, public DynamicInterfacing
   /// The notice passed to the callbacks. It's only set with the ERROR action.
   public: typedef SharedPtr<Notices::Notice> NoticePtr;
 
-  public: typedef std::function<Verb(TiInt action, Node *&obj, NoticePtr const &notice)> SetCallback;
-  public: typedef std::function<Verb(TiInt action, Node *obj, NoticePtr const &notice)> RemoveCallback;
-  public: typedef std::function<Verb(TiInt action, Node *obj, NoticePtr const &notice)> ForeachCallback;
+  // The callbacks are only called during the seek call that receives them, so they are references to the callables
+  // rather than std::function objects, which avoids copying them and allocating memory for every seek.
+  public: typedef FunctionRef<Verb(TiInt action, Node *&obj, NoticePtr const &notice)> SetCallback;
+  public: typedef FunctionRef<Verb(TiInt action, Node *obj, NoticePtr const &notice)> RemoveCallback;
+  public: typedef FunctionRef<Verb(TiInt action, Node *obj, NoticePtr const &notice)> ForeachCallback;
 
 
   //============================================================================

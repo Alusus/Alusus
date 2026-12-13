@@ -20,17 +20,19 @@ namespace Spp::Ast
 
 Word FloatType::getBitCount(Helper *helper) const
 {
-  static SharedPtr<Core::Ast::Node> bitCountRef;
-  if (bitCountRef == 0) {
-    bitCountRef = helper->getRootManager()->parseExpression(S("bitCount"));
-  }
-  auto bitCount = ti_cast<Core::Ast::IntegerLiteral>(
-    helper->getSeeker()->doGet(bitCountRef.get(), this->getOwner())
-  );
-  if (bitCount == 0) {
-    throw EXCEPTION(GenericException, S("Could not find bitCount value."));
-  }
-  return std::stol(bitCount->getValue().get());
+  return this->bitCountCache.get(this->getOwner(), [=]()->Word {
+    static SharedPtr<Core::Ast::Node> bitCountRef;
+    if (bitCountRef == 0) {
+      bitCountRef = helper->getRootManager()->parseExpression(S("bitCount"));
+    }
+    auto bitCount = ti_cast<Core::Ast::IntegerLiteral>(
+      helper->getSeeker()->doGet(bitCountRef.get(), this->getOwner())
+    );
+    if (bitCount == 0) {
+      throw EXCEPTION(GenericException, S("Could not find bitCount value."));
+    }
+    return std::stol(bitCount->getValue().get());
+  });
 }
 
 
