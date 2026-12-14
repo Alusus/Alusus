@@ -67,23 +67,23 @@ void SppFactory::createGrammar()
   });
 
   // Add translations for def modifiers.
-  this->set(S("root.Main.Def.modifierActions.shared"), newSrdObj<Grammar::StoreModifierAction>(S("shared")));
-  this->set(S("root.Main.Def.modifierActions.مشترك"), newSrdObj<Grammar::StoreModifierAction>(S("shared")));
-  this->set(S("root.Main.Def.modifierActions.no_bind"), newSrdObj<Grammar::StoreModifierAction>(S("no_bind")));
-  this->set(S("root.Main.Def.modifierActions.دون_ربط"), newSrdObj<Grammar::StoreModifierAction>(S("no_bind")));
+  this->set(S("root.Main.Def.modifierActions.shared"), newSObj<Grammar::StoreModifierAction>(S("shared")));
+  this->set(S("root.Main.Def.modifierActions.مشترك"), newSObj<Grammar::StoreModifierAction>(S("shared")));
+  this->set(S("root.Main.Def.modifierActions.no_bind"), newSObj<Grammar::StoreModifierAction>(S("no_bind")));
+  this->set(S("root.Main.Def.modifierActions.دون_ربط"), newSObj<Grammar::StoreModifierAction>(S("no_bind")));
   // A parameterless injection stores 0, meaning unlimited injection levels.
   this->set(
-    S("root.Main.Def.modifierActions.injection"), newSrdObj<Grammar::StoreModifierAction>(S("injection"), S("0"))
+    S("root.Main.Def.modifierActions.injection"), newSObj<Grammar::StoreModifierAction>(S("injection"), S("0"))
   );
-  this->set(S("root.Main.Def.modifierActions.حقنة"), newSrdObj<Grammar::StoreModifierAction>(S("injection"), S("0")));
+  this->set(S("root.Main.Def.modifierActions.حقنة"), newSObj<Grammar::StoreModifierAction>(S("injection"), S("0")));
   this->set(
-    S("root.Main.Def.modifierActions.not_injected"), newSrdObj<Grammar::StoreModifierAction>(S("not_injected"))
+    S("root.Main.Def.modifierActions.not_injected"), newSObj<Grammar::StoreModifierAction>(S("not_injected"))
   );
-  this->set(S("root.Main.Def.modifierActions.لا_يحقن"), newSrdObj<Grammar::StoreModifierAction>(S("not_injected")));
-  this->set(S("root.Main.Def.modifierActions.operation"), newSrdObj<Grammar::StoreModifierAction>(S("operation")));
-  this->set(S("root.Main.Def.modifierActions.عملية"), newSrdObj<Grammar::StoreModifierAction>(S("operation")));
-  this->set(S("root.Main.Def.modifierActions.priority"), newSrdObj<Grammar::StoreModifierAction>(S("priority")));
-  this->set(S("root.Main.Def.modifierActions.أولوية"), newSrdObj<Grammar::StoreModifierAction>(S("priority")));
+  this->set(S("root.Main.Def.modifierActions.لا_يحقن"), newSObj<Grammar::StoreModifierAction>(S("not_injected")));
+  this->set(S("root.Main.Def.modifierActions.operation"), newSObj<Grammar::StoreModifierAction>(S("operation")));
+  this->set(S("root.Main.Def.modifierActions.عملية"), newSObj<Grammar::StoreModifierAction>(S("operation")));
+  this->set(S("root.Main.Def.modifierActions.priority"), newSObj<Grammar::StoreModifierAction>(S("priority")));
+  this->set(S("root.Main.Def.modifierActions.أولوية"), newSObj<Grammar::StoreModifierAction>(S("priority")));
 
   // Create leading commands.
 
@@ -122,7 +122,7 @@ void SppFactory::createGrammar()
       TiInt::create(1),
       TiInt::create(ParsingFlags::PASS_ITEMS_UP)
     }
-  }, newSrdObj<Handlers::IfParsingHandler>());
+  }, newSObj<Handlers::IfParsingHandler>());
 
   //// while = "while" + Expression + Statement
   this->createCommand(S("root.Main.While"), {{
@@ -141,7 +141,7 @@ void SppFactory::createGrammar()
         TiInt::create(ParsingFlags::PASS_ITEMS_UP)
       }
     }
-  }}, newSrdObj<Handlers::WhileParsingHandler>());
+  }}, newSObj<Handlers::WhileParsingHandler>());
 
   //// for = "for" + Exp + Statement
   this->createCommand(S("root.Main.For"), {{
@@ -160,7 +160,7 @@ void SppFactory::createGrammar()
         TiInt::create(ParsingFlags::PASS_ITEMS_UP)
       }
     }
-  }}, newSrdObj<Handlers::ForParsingHandler>());
+  }}, newSObj<Handlers::ForParsingHandler>());
 
   //// continue = "continue" + Subject.Literal
   this->createCommand(S("root.Main.Continue"), {{
@@ -171,7 +171,7 @@ void SppFactory::createGrammar()
       TiInt::create(1),
       TiInt::create(ParsingFlags::PASS_ITEMS_UP)
     }}
-  }}, newSrdObj<CustomParsingHandler>([](Parser *parser, ParserState *state) {
+  }}, newSObj<CustomParsingHandler>([](Parser *parser, ParserState *state) {
     auto node = state->getData().get();
     auto currentList = ti_cast<Containing<Core::Ast::Node>>(node);
     auto continueStatement = Ast::ContinueStatement::create({
@@ -182,7 +182,7 @@ void SppFactory::createGrammar()
       auto intLiteral = ti_cast<Core::Ast::IntegerLiteral>(currentList->getElement(1));
       if (currentList->getElement(1) != 0 && intLiteral == 0) {
         state->addNotice(
-          newSrdObj<Spp::Notices::InvalidContinueStatementNotice>(Core::Ast::findSourceLocation(node))
+          newSObj<Spp::Notices::InvalidContinueStatementNotice>(Core::Ast::findSourceLocation(node))
         );
         state->setData(SharedPtr<Core::Ast::Node>(0));
         return;
@@ -201,7 +201,7 @@ void SppFactory::createGrammar()
       TiInt::create(1),
       TiInt::create(ParsingFlags::PASS_ITEMS_UP)
     }}
-  }}, newSrdObj<CustomParsingHandler>([](Parser *parser, ParserState *state) {
+  }}, newSObj<CustomParsingHandler>([](Parser *parser, ParserState *state) {
     auto node = state->getData().get();
     auto currentList = ti_cast<Containing<Core::Ast::Node>>(node);
     auto breakStatement = Ast::BreakStatement::create({
@@ -211,7 +211,7 @@ void SppFactory::createGrammar()
     if (currentList != 0) {
       auto intLiteral = ti_cast<Core::Ast::IntegerLiteral>(currentList->getElement(1));
       if (currentList->getElement(1) != 0 && intLiteral == 0) {
-        state->addNotice(newSrdObj<Spp::Notices::InvalidBreakStatementNotice>(Core::Ast::findSourceLocation(node)));
+        state->addNotice(newSObj<Spp::Notices::InvalidBreakStatementNotice>(Core::Ast::findSourceLocation(node)));
         state->setData(SharedPtr<Core::Ast::Node>(0));
         return;
       }
@@ -229,7 +229,7 @@ void SppFactory::createGrammar()
       TiInt::create(1),
       TiInt::create(ParsingFlags::PASS_ITEMS_UP)
     }}
-  }}, newSrdObj<CustomParsingHandler>([](Parser *parser, ParserState *state) {
+  }}, newSObj<CustomParsingHandler>([](Parser *parser, ParserState *state) {
     auto node = state->getData().get();
     auto currentList = ti_cast<Containing<Core::Ast::Node>>(node);
     auto returnStatement = Ast::ReturnStatement::create({
@@ -251,18 +251,18 @@ void SppFactory::createGrammar()
       TiInt::create(1),
       TiInt::create(ParsingFlags::PASS_ITEMS_UP)
     }}
-  }}, newSrdObj<Handlers::VarParsingHandler>());
+  }}, newSObj<Handlers::VarParsingHandler>());
   this->set(S("root.Main.Var.modifierActions"), Map::create({}, {
-    {S("shared"), newSrdObj<Grammar::StoreModifierAction>(S("shared"))},
-    {S("مشترك"), newSrdObj<Grammar::StoreModifierAction>(S("shared"))},
-    {S("no_bind"), newSrdObj<Grammar::StoreModifierAction>(S("no_bind"))},
-    {S("دون_ربط"), newSrdObj<Grammar::StoreModifierAction>(S("no_bind"))},
-    {S("injection"), newSrdObj<Grammar::StoreModifierAction>(S("injection"), S("0"))},
-    {S("حقنة"), newSrdObj<Grammar::StoreModifierAction>(S("injection"), S("0"))},
-    {S("not_injected"), newSrdObj<Grammar::StoreModifierAction>(S("not_injected"))},
-    {S("لا_يحقن"), newSrdObj<Grammar::StoreModifierAction>(S("not_injected"))},
-    {S("priority"), newSrdObj<Grammar::StoreModifierAction>(S("priority"))},
-    {S("أولوية"), newSrdObj<Grammar::StoreModifierAction>(S("priority"))}
+    {S("shared"), newSObj<Grammar::StoreModifierAction>(S("shared"))},
+    {S("مشترك"), newSObj<Grammar::StoreModifierAction>(S("shared"))},
+    {S("no_bind"), newSObj<Grammar::StoreModifierAction>(S("no_bind"))},
+    {S("دون_ربط"), newSObj<Grammar::StoreModifierAction>(S("no_bind"))},
+    {S("injection"), newSObj<Grammar::StoreModifierAction>(S("injection"), S("0"))},
+    {S("حقنة"), newSObj<Grammar::StoreModifierAction>(S("injection"), S("0"))},
+    {S("not_injected"), newSObj<Grammar::StoreModifierAction>(S("not_injected"))},
+    {S("لا_يحقن"), newSObj<Grammar::StoreModifierAction>(S("not_injected"))},
+    {S("priority"), newSObj<Grammar::StoreModifierAction>(S("priority"))},
+    {S("أولوية"), newSObj<Grammar::StoreModifierAction>(S("priority"))}
   }));
 
   //// TypeOp = "handler" + Exp + TypeOpOptions + Statement
@@ -294,22 +294,22 @@ void SppFactory::createGrammar()
         TiInt::create(ParsingFlags::PASS_ITEMS_UP)
       }
     }
-  }}, newSrdObj<Handlers::TypeHandlersParsingHandler>());
+  }}, newSObj<Handlers::TypeHandlersParsingHandler>());
   this->set(S("root.Main.TypeOp.modifierActions"), Map::create({}, {
-    {S("تصدير"), newSrdObj<Grammar::TranslateModifierAction>(S("expname"))},
-    {S("دون_ربط"), newSrdObj<Grammar::TranslateModifierAction>(S("no_bind"))},
-    {S("حقنة"), newSrdObj<Grammar::TranslateModifierAction>(S("injection"))},
-    {S("لا_يحقن"), newSrdObj<Grammar::TranslateModifierAction>(S("not_injected"))},
-    {S("مضمن"), newSrdObj<Grammar::TranslateModifierAction>(S("inline"))}
+    {S("تصدير"), newSObj<Grammar::TranslateModifierAction>(S("expname"))},
+    {S("دون_ربط"), newSObj<Grammar::TranslateModifierAction>(S("no_bind"))},
+    {S("حقنة"), newSObj<Grammar::TranslateModifierAction>(S("injection"))},
+    {S("لا_يحقن"), newSObj<Grammar::TranslateModifierAction>(S("not_injected"))},
+    {S("مضمن"), newSObj<Grammar::TranslateModifierAction>(S("inline"))}
   }));
   this->createCommand(S("root.Main.TypeOpOptions"), {{
     Map::create({}, {
       { S("as_ptr"), 0 },
-      { S("كمؤشر"), newSrdObj<TiStr>(("as_ptr")) },
+      { S("كمؤشر"), newSObj<TiStr>(("as_ptr")) },
       { S("set_ptr"), 0 },
-      { S("حدد_مؤشر"), newSrdObj<TiStr>(("set_ptr")) }
+      { S("حدد_مؤشر"), newSObj<TiStr>(("set_ptr")) }
     }), {}
-  }}, newSrdObj<GenericParsingHandler>());
+  }}, newSObj<GenericParsingHandler>());
 
   // Create inner commands.
 
@@ -330,9 +330,9 @@ void SppFactory::createGrammar()
         TiInt::create(ParsingFlags::PASS_ITEMS_UP)
       }
     }
-  }}, newSrdObj<Handlers::ModuleParsingHandler>());
+  }}, newSObj<Handlers::ModuleParsingHandler>());
   this->set(S("root.Main.Module.modifierActions"), Map::create({}, {
-    {S("دمج"), newSrdObj<Grammar::TranslateModifierAction>(S("merge"))}
+    {S("دمج"), newSObj<Grammar::TranslateModifierAction>(S("merge"))}
   }));
   this->set(S("root.Main.ModuleBody"), SymbolDefinition::create({
     {S("baseRef"), PARSE_REF(S("root.Set"))},
@@ -373,10 +373,10 @@ void SppFactory::createGrammar()
         TiInt::create(ParsingFlags::PASS_ITEMS_UP)
       }
     }
-  }}, newSrdObj<Handlers::TypeParsingHandler>());
+  }}, newSObj<Handlers::TypeParsingHandler>());
   this->set(S("root.Main.Type.modifierActions"), Map::create({}, {
-    {S("دمج"), newSrdObj<Grammar::TranslateModifierAction>(S("merge"))},
-    {S("طبعات_لامشتركة"), newSrdObj<Grammar::TranslateModifierAction>(S("unshared_instances"))}
+    {S("دمج"), newSObj<Grammar::TranslateModifierAction>(S("merge"))},
+    {S("طبعات_لامشتركة"), newSObj<Grammar::TranslateModifierAction>(S("unshared_instances"))}
   }));
 
   // Function
@@ -408,20 +408,20 @@ void SppFactory::createGrammar()
         TiInt::create(ParsingFlags::PASS_ITEMS_UP)
       }
     }
-  }}, newSrdObj<Handlers::FunctionParsingHandler>());
+  }}, newSObj<Handlers::FunctionParsingHandler>());
   this->set(S("root.Main.Function.modifierActions"), Map::create({}, {
-    {S("تصدير"), newSrdObj<Grammar::TranslateModifierAction>(S("expname"))},
-    {S("عضو"), newSrdObj<Grammar::TranslateModifierAction>(S("member"))},
-    {S("مضمن"), newSrdObj<Grammar::TranslateModifierAction>(S("inline"))},
-    {S("operation"), newSrdObj<Grammar::StoreModifierAction>(S("operation"))},
-    {S("عملية"), newSrdObj<Grammar::StoreModifierAction>(S("operation"))},
-    {S("no_bind"), newSrdObj<Grammar::StoreModifierAction>(S("no_bind"))},
-    {S("دون_ربط"), newSrdObj<Grammar::StoreModifierAction>(S("no_bind"))},
-    {S("injection"), newSrdObj<Grammar::StoreModifierAction>(S("injection"), S("0"))},
-    {S("حقنة"), newSrdObj<Grammar::StoreModifierAction>(S("injection"), S("0"))},
-    {S("not_injected"), newSrdObj<Grammar::StoreModifierAction>(S("not_injected"))},
-    {S("لا_يحقن"), newSrdObj<Grammar::StoreModifierAction>(S("not_injected"))},
-    {S("طبعات_لامشتركة"),newSrdObj<Grammar::TranslateModifierAction>(S("unshared_instances"))}
+    {S("تصدير"), newSObj<Grammar::TranslateModifierAction>(S("expname"))},
+    {S("عضو"), newSObj<Grammar::TranslateModifierAction>(S("member"))},
+    {S("مضمن"), newSObj<Grammar::TranslateModifierAction>(S("inline"))},
+    {S("operation"), newSObj<Grammar::StoreModifierAction>(S("operation"))},
+    {S("عملية"), newSObj<Grammar::StoreModifierAction>(S("operation"))},
+    {S("no_bind"), newSObj<Grammar::StoreModifierAction>(S("no_bind"))},
+    {S("دون_ربط"), newSObj<Grammar::StoreModifierAction>(S("no_bind"))},
+    {S("injection"), newSObj<Grammar::StoreModifierAction>(S("injection"), S("0"))},
+    {S("حقنة"), newSObj<Grammar::StoreModifierAction>(S("injection"), S("0"))},
+    {S("not_injected"), newSObj<Grammar::StoreModifierAction>(S("not_injected"))},
+    {S("لا_يحقن"), newSObj<Grammar::StoreModifierAction>(S("not_injected"))},
+    {S("طبعات_لامشتركة"),newSObj<Grammar::TranslateModifierAction>(S("unshared_instances"))}
   }));
 
   // FuncSigExpression
@@ -433,49 +433,49 @@ void SppFactory::createGrammar()
   this->set(S("root.Main.FuncSigExpression.LowerLinkExp"), SymbolDefinition::create({
     {S("baseRef"), PARSE_REF(S("module.base.LowerLinkExp"))},
   }, {
-    {S("vars"), Map::create({}, {{S("enable"), newSrdObj<TiInt>(1)}})},
+    {S("vars"), Map::create({}, {{S("enable"), newSObj<TiInt>(1)}})},
   }).get());
   this->set(S("root.Main.FuncSigExpression.AssignmentExp"), SymbolDefinition::create({
     {S("baseRef"), PARSE_REF(S("module.base.AssignmentExp"))},
   }, {
-    {S("vars"), Map::create({}, {{S("enable"), newSrdObj<TiInt>(0)}})},
+    {S("vars"), Map::create({}, {{S("enable"), newSObj<TiInt>(0)}})},
   }).get());
   this->set(S("root.Main.FuncSigExpression.LogExp"), SymbolDefinition::create({
     {S("baseRef"), PARSE_REF(S("module.base.LogExp"))},
   }, {
-    {S("vars"), Map::create({}, {{S("enable"), newSrdObj<TiInt>(0)}})},
+    {S("vars"), Map::create({}, {{S("enable"), newSObj<TiInt>(0)}})},
   }).get());
   this->set(S("root.Main.FuncSigExpression.ComparisonExp"), SymbolDefinition::create({
     {S("baseRef"), PARSE_REF(S("module.base.ComparisonExp"))},
   }, {
-    {S("vars"), Map::create({}, {{S("enable"), newSrdObj<TiInt>(0)}})},
+    {S("vars"), Map::create({}, {{S("enable"), newSObj<TiInt>(0)}})},
   }).get());
   this->set(S("root.Main.FuncSigExpression.LowLinkExp"), SymbolDefinition::create({
     {S("baseRef"), PARSE_REF(S("module.base.LowLinkExp"))},
   }, {
-    {S("vars"), Map::create({}, {{S("enable"), newSrdObj<TiInt>(1)}})},
+    {S("vars"), Map::create({}, {{S("enable"), newSObj<TiInt>(1)}})},
   }).get());
   this->set(S("root.Main.FuncSigExpression.AddExp"), SymbolDefinition::create({
     {S("baseRef"), PARSE_REF(S("module.base.AddExp"))},
   }, {
-    {S("vars"), Map::create({}, {{S("enable"), newSrdObj<TiInt>(0)}})},
+    {S("vars"), Map::create({}, {{S("enable"), newSObj<TiInt>(0)}})},
   }).get());
   this->set(S("root.Main.FuncSigExpression.MulExp"), SymbolDefinition::create({
     {S("baseRef"), PARSE_REF(S("module.base.MulExp"))},
   }, {
-    {S("vars"), Map::create({}, {{S("enable"), newSrdObj<TiInt>(0)}})},
+    {S("vars"), Map::create({}, {{S("enable"), newSObj<TiInt>(0)}})},
   }).get());
   this->set(S("root.Main.FuncSigExpression.BitwiseExp"), SymbolDefinition::create({
     {S("baseRef"), PARSE_REF(S("module.base.BitwiseExp"))},
   }, {
-    {S("vars"), Map::create({}, {{S("enable"), newSrdObj<TiInt>(0)}})},
+    {S("vars"), Map::create({}, {{S("enable"), newSObj<TiInt>(0)}})},
   }).get());
   this->set(S("root.Main.FuncSigExpression.UnaryExp"), SymbolDefinition::create({
     {S("baseRef"), PARSE_REF(S("module.base.UnaryExp"))},
   }, {
     {S("vars"), Map::create({}, {
-      {S("enable1"), newSrdObj<TiInt>(0)},
-      {S("enable2"), newSrdObj<TiInt>(0)}
+      {S("enable1"), newSObj<TiInt>(0)},
+      {S("enable2"), newSObj<TiInt>(0)}
     })},
   }).get());
 
@@ -519,9 +519,9 @@ void SppFactory::createGrammar()
         TiInt::create(ParsingFlags::PASS_ITEMS_UP)
       }
     }
-  }}, newSrdObj<Handlers::MacroParsingHandler>());
+  }}, newSObj<Handlers::MacroParsingHandler>());
   this->set(S("root.Main.Macro.modifierActions"), Map::create({}, {
-    {S("عضو"), newSrdObj<Grammar::TranslateModifierAction>(S("member"))}
+    {S("عضو"), newSObj<Grammar::TranslateModifierAction>(S("member"))}
   }));
 
   // Square Arguments Signature
@@ -535,9 +535,9 @@ void SppFactory::createGrammar()
       {S("sbj1"), PARSE_REF(S("module.expression"))},
       {S("sbj2"), PARSE_REF(S("module.expression"))},
       {S("sbj3"), PARSE_REF(S("module.expression"))},
-      {S("frc2"), newSrdObj<TiInt>(1)},
-      {S("frc3"), newSrdObj<TiInt>(1)},
-      {S("fltr"), newSrdObj<TiInt>(2)}
+      {S("frc2"), newSObj<TiInt>(1)},
+      {S("frc3"), newSObj<TiInt>(1)},
+      {S("fltr"), newSObj<TiInt>(2)}
     })}
   }).get());
 
@@ -552,7 +552,7 @@ void SppFactory::createGrammar()
         TiInt::create(ParsingFlags::PASS_ITEMS_UP)
       }
     }
-  }}, newSrdObj<CustomParsingHandler>([](Parser *parser, ParserState *state) {
+  }}, newSObj<CustomParsingHandler>([](Parser *parser, ParserState *state) {
     auto node = state->getData().get();
     auto currentList = ti_cast<Containing<Core::Ast::Node>>(node);
     if (currentList->getElementCount() != 2) {
@@ -583,7 +583,7 @@ void SppFactory::createGrammar()
       TiInt::create(1),
       TiInt::create(ParsingFlags::PASS_ITEMS_UP)
     }
-  }, newSrdObj<CustomParsingHandler>(
+  }, newSObj<CustomParsingHandler>(
     [](Core::Processing::Parser *parser, Core::Processing::ParserState *state) {
       auto node = state->getData().get();
       auto currentList = ti_cast<Containing<Core::Ast::Node>>(node);
@@ -619,7 +619,7 @@ void SppFactory::createGrammar()
     }
   ));
   this->set(S("root.Main.AstLiteral.modifierActions"), Map::create({}, {
-    {S("بلا_تمهيد"), newSrdObj<Grammar::TranslateModifierAction>(S("no_preprocess"))}
+    {S("بلا_تمهيد"), newSObj<Grammar::TranslateModifierAction>(S("no_preprocess"))}
   }));
 
   // BlockSet
@@ -657,31 +657,31 @@ void SppFactory::createGrammar()
   this->createCommand(S("root.Main.Keywords"), {{
     Map::create({}, {
       { S("this"), 0 },
-      { S("هذا"), newSrdObj<TiStr>(("this")) },
+      { S("هذا"), newSObj<TiStr>(("this")) },
       { S("value"), 0 },
-      { S("قيمة"), newSrdObj<TiStr>(("value")) },
+      { S("قيمة"), newSObj<TiStr>(("value")) },
       { S("module"), 0 },
-      { S("وحدة"), newSrdObj<TiStr>(("module")) },
+      { S("وحدة"), newSObj<TiStr>(("module")) },
       { S("type"), 0 },
-      { S("صنف"), newSrdObj<TiStr>(("type")) },
+      { S("صنف"), newSObj<TiStr>(("type")) },
       { S("function"), 0 },
-      { S("دالة"), newSrdObj<TiStr>(("function")) },
+      { S("دالة"), newSObj<TiStr>(("function")) },
       { S("integer"), 0 },
-      { S("صحيح"), newSrdObj<TiStr>(("integer")) },
+      { S("صحيح"), newSObj<TiStr>(("integer")) },
       { S("string"), 0 },
-      { S("محارف"), newSrdObj<TiStr>(("string")) },
+      { S("محارف"), newSObj<TiStr>(("string")) },
       { S("ast"), 0 },
-      { S("شبم"), newSrdObj<TiStr>(("ast")) },
+      { S("شبم"), newSObj<TiStr>(("ast")) },
       { S("ast_ref"), 0 },
-      { S("سند_شبم"), newSrdObj<TiStr>(("ast_ref")) },
+      { S("سند_شبم"), newSObj<TiStr>(("ast_ref")) },
       { S("any"), 0 },
-      { S("أيما"), newSrdObj<TiStr>(("any")) }
+      { S("أيما"), newSObj<TiStr>(("any")) }
     }),
     {
     }
-  }}, newSrdObj<CustomParsingHandler>([](Parser *parser, ParserState *state) {
+  }}, newSObj<CustomParsingHandler>([](Parser *parser, ParserState *state) {
     auto current = state->getData().ti_cast_get<Core::Ast::Token>();
-    SharedPtr<Core::Ast::Text> newObj = newSrdObj<Core::Ast::Identifier>();
+    SharedPtr<Core::Ast::Text> newObj = newSObj<Core::Ast::Identifier>();
     newObj->setValue(current->getText());
     newObj->setProdId(current->getProdId());
     newObj->setSourceLocation(Core::Ast::findSourceLocation(current));
@@ -693,7 +693,7 @@ void SppFactory::createGrammar()
     Map::create({}, { { S("this_type"), 0 }, { S("هذا_الصنف"), 0 } }),
     {
     }
-  }}, newSrdObj<CustomParsingHandler>([](Parser *parser, ParserState *state) {
+  }}, newSObj<CustomParsingHandler>([](Parser *parser, ParserState *state) {
     auto node = state->getData().get();
     auto thisTypeRef = Ast::ThisTypeRef::create({
       { "prodId", node->getProdId() },
@@ -750,9 +750,9 @@ void SppFactory::createGrammar()
       {S("sbj1"), PARSE_REF(S("module.expression"))},
       {S("sbj2"), PARSE_REF(S("module.expression"))},
       {S("sbj3"), PARSE_REF(S("module.expression"))},
-      {S("frc2"), newSrdObj<TiInt>(1)},
-      {S("frc3"), newSrdObj<TiInt>(1)},
-      {S("fltr"), newSrdObj<TiInt>(2)}
+      {S("frc2"), newSObj<TiInt>(1)},
+      {S("frc3"), newSObj<TiInt>(1)},
+      {S("fltr"), newSObj<TiInt>(2)}
     })}
   }).get());
   // ~pick
@@ -807,9 +807,9 @@ void SppFactory::createGrammar()
       {S("sbj1"), PARSE_REF(S("module.expression"))},
       {S("sbj2"), PARSE_REF(S("module.expression"))},
       {S("sbj3"), PARSE_REF(S("module.expression"))},
-      {S("frc2"), newSrdObj<TiInt>(0)},
-      {S("frc3"), newSrdObj<TiInt>(0)},
-      {S("fltr"), newSrdObj<TiInt>(1)}
+      {S("frc2"), newSObj<TiInt>(0)},
+      {S("frc3"), newSObj<TiInt>(0)},
+      {S("fltr"), newSObj<TiInt>(1)}
     })}
   }).get());
   // ~terminate
@@ -834,9 +834,9 @@ void SppFactory::createGrammar()
       {S("sbj1"), PARSE_REF(S("module.expression"))},
       {S("sbj2"), PARSE_REF(S("module.expression"))},
       {S("sbj3"), PARSE_REF(S("module.expression"))},
-      {S("frc2"), newSrdObj<TiInt>(0)},
-      {S("frc3"), newSrdObj<TiInt>(0)},
-      {S("fltr"), newSrdObj<TiInt>(1)}
+      {S("frc2"), newSObj<TiInt>(0)},
+      {S("frc3"), newSObj<TiInt>(0)},
+      {S("fltr"), newSObj<TiInt>(1)}
     })}
   }).get());
   // ~next_arg
@@ -874,7 +874,7 @@ void SppFactory::createGrammar()
         TiInt::create(ParsingFlags::PASS_ITEMS_UP)
       }
     }
-  }}, newSrdObj<Spp::Handlers::UseInParsingHandler>());
+  }}, newSObj<Spp::Handlers::UseInParsingHandler>());
   this->set(S("root.Main.UseInSubject"), Module::create({
     {S("baseRef"), PARSE_REF(S("module.owner.Subject")) }
   }).get());
@@ -885,17 +885,17 @@ void SppFactory::createGrammar()
       {S("sbj1"), PARSE_REF(S("module.Identifier"))},
       {S("sbj2"), PARSE_REF(S("module.Identifier"))},
       {S("sbj3"), PARSE_REF(S("module.Identifier"))},
-      {S("frc2"), newSrdObj<TiInt>(1)},
-      {S("frc3"), newSrdObj<TiInt>(1)},
-      {S("fltr"), newSrdObj<TiInt>(1)}
+      {S("frc2"), newSObj<TiInt>(1)},
+      {S("frc3"), newSObj<TiInt>(1)},
+      {S("fltr"), newSObj<TiInt>(1)}
     })}
   }).get());
   this->createCommand(S("root.Main.UseInOptions"), {{
     Map::create({}, {
       { S("no_injection"), 0 },
-      { S("بلا_حقن"), newSrdObj<TiStr>(("no_injection")) }
+      { S("بلا_حقن"), newSObj<TiStr>(("no_injection")) }
     }), {}
-  }}, newSrdObj<GenericParsingHandler>());
+  }}, newSObj<GenericParsingHandler>());
 
   // Add command references.
 
@@ -1109,7 +1109,7 @@ Bool SppFactory::createCustomCommand(
     if (!parseCommandSection(sectionList.at(i), section, noticeStore)) return false;
     sections.push_back(section);
   }
-  this->createCommand(Str(S("root.Main.")) + qualifier, sections, newSrdObj<CustomParsingHandler>(
+  this->createCommand(Str(S("root.Main.")) + qualifier, sections, newSObj<CustomParsingHandler>(
     [=](Parser *parser, ParserState *state)
     {
       auto data = state->getData();

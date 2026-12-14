@@ -20,14 +20,12 @@ module AstInteropHelpers {
 
     // Creates a text based node (Identifier, IntegerLiteral, ...) using its object factory. The classes of these
     // nodes are still being generated when this is used, so they can't be referred to directly.
-    function createTextNode (
-        nodeTypeName: ptr[array[Word[8]]], text: ptr[array[Char]]
-    ): SrdRef[Node] {
+    function createTextNode (nodeTypeName: CharsPtr, text: CharsPtr): SRef[Node] {
         var ti: ref[TypeInfo](getFromGlobalStorage(nodeTypeName)~cast[ptr[TypeInfo]]~cnt);
         var obj = ti.objectFactory.createShared();
         var value: TiStr = text;
         getInterface[obj.obj, Binding].setMember("value", castRef[value, TiObject]);
-        return castSrdRef[obj, Node];
+        return castSRef[obj, Node];
     }
 
     // Collects the identifiers found in the given AST, which can be a single identifier or a (nested) list of
@@ -48,8 +46,8 @@ module AstInteropHelpers {
 
     // Returns the Alusus type AST corresponding to the given C++ binding member type, or an empty ref if the
     // type has no Alusus counterpart.
-    function getBindingMemberTypeAst (typeName: String): SrdRef[Node] {
-        var result: SrdRef[Node];
+    function getBindingMemberTypeAst (typeName: String): SRef[Node] {
+        var result: SRef[Node];
         var name: String;
         var kind: Int = 0; // 0: Core.Basic, 1: Core.Ast, 2: Spp.Ast.
         if typeName == "alusus.org/Core/Core.Basic.TiStrBase<alusus.org/Core/Core.Basic.TiObject>" {
@@ -75,7 +73,7 @@ module AstInteropHelpers {
         } else {
             return result;
         }
-        var interpolations = Map[String, SrdRef[Node]]().{
+        var interpolations = Map[String, SRef[Node]]().{
             set("typeName", createTextNode(identifierTypeName, name));
         };
         if kind == 0 {
@@ -107,7 +105,7 @@ module AstInteropHelpers {
             var neededType := binding.getMemberNeededType(i);
             var typeAst = getBindingMemberTypeAst(neededType.uniqueName);
             if typeAst.obj~ptr == 0 continue;
-            var interpolations = Map[String, SrdRef[Node]]().{
+            var interpolations = Map[String, SRef[Node]]().{
                 set("propName", createTextNode(identifierTypeName, key));
                 set("propType", typeAst);
                 set("propIndex", createTextNode(integerLiteralTypeName, String.format("%i", i)));
@@ -138,7 +136,7 @@ module AstInteropHelpers {
             var neededType := map.getElementNeededType(key);
             var typeAst = getBindingMemberTypeAst(neededType.uniqueName);
             if typeAst.obj~ptr == 0 continue;
-            var interpolations = Map[String, SrdRef[Node]]().{
+            var interpolations = Map[String, SRef[Node]]().{
                 set("propName", createTextNode(identifierTypeName, key));
                 set("propType", typeAst);
                 set("propIndex", createTextNode(integerLiteralTypeName, String.format("%i", i)));
@@ -160,7 +158,7 @@ module AstInteropHelpers {
 
     // Inserts getters and setters for the binding members and the map elements of the C++ class with the given unique
     // name.
-    function insertAccessors (uniqueName: ptr[array[Word[8]]]) {
+    function insertAccessors (uniqueName: CharsPtr) {
         var ti: ref[TypeInfo](getFromGlobalStorage(uniqueName)~cast[ptr[TypeInfo]]~cnt);
         // Abstract classes have no object factory, so there's no object to probe for the members.
         if ti.objectFactory~ptr == 0 return;
@@ -175,7 +173,7 @@ module AstInteropHelpers {
         var names: Array[String];
         collectIdentifierNames(values, names);
         for i: Int = 0, i < names.getLength(), ++i {
-            var interpolations = Map[String, SrdRef[Node]]().{
+            var interpolations = Map[String, SRef[Node]]().{
                 set("valueName", createTextNode(identifierTypeName, names(i)));
                 set("valueIndex", createTextNode(integerLiteralTypeName, String.format("%i", i)));
             };

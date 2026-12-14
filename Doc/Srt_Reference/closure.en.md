@@ -59,7 +59,7 @@ class Record {
     var i: Int;
 }
 
-var r1: SrdRef[Record];
+var r1: SRef[Record];
 r1.construct();
 r1.i = 10;
 r1.c = closure() {
@@ -67,10 +67,10 @@ r1.c = closure() {
 };
 r1.release(); // r1 will not be released and neither will the closure it owns.
 
-var r2: SrdRef[Record];
+var r2: SRef[Record];
 r2.construct();
 r2.i = 10;
-var r22: WkRef[Record] = r2;
+var r22: WRef[Record] = r2;
 r2.c = closure() {
     Console.print("%d\n", r22.i);
 };
@@ -144,7 +144,7 @@ If that variable is a reference then the closure will capture the reference, and
 
 * **auto:** If you don't set the capturing way manually then auto way will be used.
 In that way the compiler determines the way to capture based on the variable's type.
-If it is a user-defined type and not `SrdRef` then it will use `identical`, otherwise it will
+If it is a user-defined type and not `SRef` then it will use `identical`, otherwise it will
 use `by_val` instead.
 
 It is possible to check whether the closure's pointer is null or not by using `isNull` function.

@@ -41,7 +41,7 @@ template <class TYPE> class TextParsingHandler : public GenericParsingHandler
   protected: virtual SharedPtr<Core::Ast::Node> createTokenNode(
     ParserState *state, Int levelIndex, Word tokenId, TiStr const *tokenText
   ) {
-    auto obj = newSrdObj<TYPE>();
+    auto obj = newSObj<TYPE>();
     obj->setValue(tokenText);
     return obj;
   }

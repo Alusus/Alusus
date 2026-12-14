@@ -17,12 +17,12 @@ define void @"test()"() {
 "#block0":
   %t1 = alloca %T1, align 4
   %t2 = alloca %T2, align 4
-  %0 = call i32 @"T1.~cast(ref[T1])=>(Int[32])"(ptr %t1)
-  %1 = call i32 @"T2.~cast(ref[T2])=>(Int[32])"(ptr %t2)
+  %0 = call i32 @"T1.~cast(ref[T1])=>(int[32])"(ptr %t1)
+  %1 = call i32 @"T2.~cast(ref[T2])=>(int[32])"(ptr %t2)
   ret void
 }
 
-define i32 @"T1.~cast(ref[T1])=>(Int[32])"(ptr %this) {
+define i32 @"T1.~cast(ref[T1])=>(int[32])"(ptr %this) {
 "#block1":
   %this1 = alloca ptr, align 8
   store ptr %this, ptr %this1, align 8
@@ -32,7 +32,7 @@ define i32 @"T1.~cast(ref[T1])=>(Int[32])"(ptr %this) {
   ret i32 %2
 }
 
-define i32 @"T2.~cast(ref[T2])=>(Int[32])"(ptr %this) {
+define i32 @"T2.~cast(ref[T2])=>(int[32])"(ptr %this) {
 "#block2":
   %this1 = alloca ptr, align 8
   store ptr %this, ptr %this1, align 8

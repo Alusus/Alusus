@@ -53,21 +53,21 @@ define void @__entry__2() {
   ret void
 }
 
-define i32 @"Main.main()=>(Int[32])"() {
+define i32 @"Main.main()=>(int[32])"() {
 "#block1":
-  call void (ptr, ...) @"Main.f0(ptr[Word[8]],ArgPack[Int[32],0,0])"(ptr @"#anonymous0")
-  call void (ptr, ...) @"Main.f1(ptr[Word[8]],ArgPack[any,0,0])"(ptr @"#anonymous1", ptr @"#anonymous2")
-  call void (ptr, ...) @"Main.f1(ptr[Word[8]],ArgPack[any,0,0])"(ptr @"#anonymous3", ptr @"#anonymous4", ptr @"#anonymous5")
-  call void (ptr, ...) @"Main.f2(ptr[Word[8]],ArgPack[any,1,0])"(ptr @"#anonymous6", ptr @"#anonymous7")
-  call void (ptr, ...) @"Main.f3(ptr[Word[8]],ArgPack[ptr[Word[8]],1,2])"(ptr @"#anonymous8", ptr @"#anonymous9", ptr @"#anonymous10")
-  %0 = call i32 (i32, ...) @"Main.f5(Int[32],ArgPack[Int[32],0,0])=>(Int[32])"(i32 5, i32 1, i32 2, i32 -3, i32 7, i32 9)
-  %1 = call i32 (i32, ...) @"Main.f5(Int[32],ArgPack[Int[32],0,0])=>(Int[32])"(i32 5, i32 1, i32 2, i32 -3, i32 7, i32 9)
+  call void (ptr, ...) @"Main.f0(ptr[word[8]],ArgPack[int[32],0,0])"(ptr @"#anonymous0")
+  call void (ptr, ...) @"Main.f1(ptr[word[8]],ArgPack[any,0,0])"(ptr @"#anonymous1", ptr @"#anonymous2")
+  call void (ptr, ...) @"Main.f1(ptr[word[8]],ArgPack[any,0,0])"(ptr @"#anonymous3", ptr @"#anonymous4", ptr @"#anonymous5")
+  call void (ptr, ...) @"Main.f2(ptr[word[8]],ArgPack[any,1,0])"(ptr @"#anonymous6", ptr @"#anonymous7")
+  call void (ptr, ...) @"Main.f3(ptr[word[8]],ArgPack[ptr[word[8]],1,2])"(ptr @"#anonymous8", ptr @"#anonymous9", ptr @"#anonymous10")
+  %0 = call i32 (i32, ...) @"Main.f5(int[32],ArgPack[int[32],0,0])=>(int[32])"(i32 5, i32 1, i32 2, i32 -3, i32 7, i32 9)
+  %1 = call i32 (i32, ...) @"Main.f5(int[32],ArgPack[int[32],0,0])=>(int[32])"(i32 5, i32 1, i32 2, i32 -3, i32 7, i32 9)
   %mt = alloca %Main_Mt, align 4
   call void @"Main.Mt.~init(ref[Main.Mt])"(ptr %mt)
-  call void (i32, ...) @"Main.f6(Int[32],ArgPack[any,0,0])"(i32 1, ptr %mt)
+  call void (i32, ...) @"Main.f6(int[32],ArgPack[any,0,0])"(i32 1, ptr %mt)
 }
 
-define void @"Main.f0(ptr[Word[8]],ArgPack[Int[32],0,0])"(ptr %a, ...) {
+define void @"Main.f0(ptr[word[8]],ArgPack[int[32],0,0])"(ptr %a, ...) {
 "#block2":
   %__vaList = alloca %__VaList, align 8
   call void @llvm.va_start(ptr %__vaList)
@@ -77,7 +77,7 @@ define void @"Main.f0(ptr[Word[8]],ArgPack[Int[32],0,0])"(ptr %a, ...) {
   ret void
 }
 
-define void @"Main.f1(ptr[Word[8]],ArgPack[any,0,0])"(ptr %a, ...) {
+define void @"Main.f1(ptr[word[8]],ArgPack[any,0,0])"(ptr %a, ...) {
 "#block3":
   %__vaList = alloca %__VaList, align 8
   call void @llvm.va_start(ptr %__vaList)
@@ -87,7 +87,7 @@ define void @"Main.f1(ptr[Word[8]],ArgPack[any,0,0])"(ptr %a, ...) {
   ret void
 }
 
-define void @"Main.f2(ptr[Word[8]],ArgPack[any,1,0])"(ptr %a, ...) {
+define void @"Main.f2(ptr[word[8]],ArgPack[any,1,0])"(ptr %a, ...) {
 "#block4":
   %__vaList = alloca %__VaList, align 8
   call void @llvm.va_start(ptr %__vaList)
@@ -97,7 +97,7 @@ define void @"Main.f2(ptr[Word[8]],ArgPack[any,1,0])"(ptr %a, ...) {
   ret void
 }
 
-define void @"Main.f3(ptr[Word[8]],ArgPack[ptr[Word[8]],1,2])"(ptr %a, ...) {
+define void @"Main.f3(ptr[word[8]],ArgPack[ptr[word[8]],1,2])"(ptr %a, ...) {
 "#block5":
   %__vaList = alloca %__VaList, align 8
   call void @llvm.va_start(ptr %__vaList)
@@ -107,7 +107,7 @@ define void @"Main.f3(ptr[Word[8]],ArgPack[ptr[Word[8]],1,2])"(ptr %a, ...) {
   ret void
 }
 
-define i32 @"Main.f5(Int[32],ArgPack[Int[32],0,0])=>(Int[32])"(i32 %count, ...) {
+define i32 @"Main.f5(int[32],ArgPack[int[32],0,0])=>(int[32])"(i32 %count, ...) {
 "#block6":
   %__vaList = alloca %__VaList, align 8
   call void @llvm.va_start(ptr %__vaList)
@@ -148,7 +148,7 @@ define void @"Main.Mt.~init(ref[Main.Mt])"(ptr %this) {
   ret void
 }
 
-define void @"Main.f6(Int[32],ArgPack[any,0,0])"(i32 %count, ...) {
+define void @"Main.f6(int[32],ArgPack[any,0,0])"(i32 %count, ...) {
 "#block13":
   %__vaList = alloca %__VaList, align 8
   call void @llvm.va_start(ptr %__vaList)
@@ -184,7 +184,7 @@ define ptr @"Main.Mt.=(ref[Main.Mt],ref[Main.Mt])=>(ref[Main.Mt])"(ptr %this, pt
   ret ptr %5
 }
 
-define void @"Main.f1(ptr[Word[8]],ArgPack[Int[32],0,0])"(ptr %a, ...) {
+define void @"Main.f1(ptr[word[8]],ArgPack[int[32],0,0])"(ptr %a, ...) {
 "#block15":
   %__vaList = alloca %__VaList, align 8
   call void @llvm.va_start(ptr %__vaList)
@@ -194,7 +194,7 @@ define void @"Main.f1(ptr[Word[8]],ArgPack[Int[32],0,0])"(ptr %a, ...) {
   ret void
 }
 
-define void @"Main.f1(Int[32],ArgPack[any,0,0])"(i32 %a, ...) {
+define void @"Main.f1(int[32],ArgPack[any,0,0])"(i32 %a, ...) {
 "#block16":
   %__vaList = alloca %__VaList, align 8
   call void @llvm.va_start(ptr %__vaList)
@@ -204,7 +204,7 @@ define void @"Main.f1(Int[32],ArgPack[any,0,0])"(i32 %a, ...) {
   ret void
 }
 
-define void @"Main.f4(ptr[Word[8]],ArgPack[Word[8],0,0])"(ptr %a, ...) {
+define void @"Main.f4(ptr[word[8]],ArgPack[word[8],0,0])"(ptr %a, ...) {
 "#block17":
   %__vaList = alloca %__VaList, align 8
   call void @llvm.va_start(ptr %__vaList)

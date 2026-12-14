@@ -94,7 +94,7 @@ void CalleeTracer::_lookupCallee(TiObject *self, CalleeLookupRequest &request, C
           
           // If we are going out of the current function then we should only be able to access global variables.
           if (domain == Ast::DefinitionDomain::FUNCTION && searchingFunctionOwners) {
-            result.notice = newSrdObj<Spp::Notices::AccessingLocalVarInOtherFuncNotice>(
+            result.notice = newSObj<Spp::Notices::AccessingLocalVarInOtherFuncNotice>(
               Core::Ast::findSourceLocation(request.astNode)
             );
             return Core::Ast::Seeker::Verb::STOP;
@@ -129,7 +129,7 @@ void CalleeTracer::_lookupCallee(TiObject *self, CalleeLookupRequest &request, C
         if (request.mode == CalleeLookupMode::OBJECT_MEMBER) {
           if (obj == 0 || obj->findOwner<Type>() != target) {
             // The found member was probably an alias to a non member.
-            result.notice = newSrdObj<Spp::Notices::InvalidTypeMemberNotice>(
+            result.notice = newSObj<Spp::Notices::InvalidTypeMemberNotice>(
               Core::Ast::findSourceLocation(request.astNode)
             );
             return Core::Ast::Seeker::Verb::MOVE;
@@ -276,9 +276,9 @@ void CalleeTracer::_lookupCallee(TiObject *self, CalleeLookupRequest &request, C
       // If no ref symbol was provided it means we are applying an operation on a reuslt rather than searching by
       // symbol, so in this case using InvalidOperationNotice is more appropriate than UnknownSymbolNotice.
       if (request.ref == 0) {
-        result.notice = newSrdObj<Spp::Notices::InvalidOperationNotice>();
+        result.notice = newSObj<Spp::Notices::InvalidOperationNotice>();
       } else {
-        result.notice = newSrdObj<Spp::Notices::UnknownSymbolNotice>();
+        result.notice = newSObj<Spp::Notices::UnknownSymbolNotice>();
       }
     }
 
@@ -295,12 +295,12 @@ void CalleeTracer::_lookupCallee_routing(TiObject *self, CalleeLookupRequest &re
   auto helper = tracer->helper;
 
   if (request.templateParam != 0 && ti_cast<Template>(request.target) == 0) {
-    result.notice = newSrdObj<Spp::Notices::InvalidOperationNotice>();
+    result.notice = newSObj<Spp::Notices::InvalidOperationNotice>();
     return;
   }
 
   if (request.target == 0) {
-    if (result.notice == 0) result.notice = newSrdObj<Spp::Notices::InvalidOperationNotice>();
+    if (result.notice == 0) result.notice = newSObj<Spp::Notices::InvalidOperationNotice>();
     return;
   }
 
@@ -312,7 +312,7 @@ void CalleeTracer::_lookupCallee_routing(TiObject *self, CalleeLookupRequest &re
     !request.target->isDerivedFrom<Template>() &&
     !helper->isVariable(request.target)
   ) {
-    if (result.notice == 0) result.notice = newSrdObj<Spp::Notices::InvalidOperationNotice>();
+    if (result.notice == 0) result.notice = newSObj<Spp::Notices::InvalidOperationNotice>();
     return;
   }
 
@@ -348,7 +348,7 @@ void CalleeTracer::_lookupCallee_routing(TiObject *self, CalleeLookupRequest &re
     tracer->lookupCallee_literal(request, result);
   } else {
     // Invalid
-    if (result.notice == 0) result.notice = newSrdObj<Spp::Notices::InvalidOperationNotice>();
+    if (result.notice == 0) result.notice = newSObj<Spp::Notices::InvalidOperationNotice>();
   }
 }
 
@@ -364,12 +364,12 @@ void CalleeTracer::_lookupCallee_function(TiObject *self, CalleeLookupRequest &r
   auto func = static_cast<Ast::Function*>(request.target);
 
   if (request.op == S("[]")) {
-    result.notice = newSrdObj<Spp::Notices::InvalidOperationNotice>();
+    result.notice = newSObj<Spp::Notices::InvalidOperationNotice>();
     return;
   }
 
   if (!func->getType()->isMember() && request.thisType != 0) {
-    result.notice = newSrdObj<Spp::Notices::InvalidGlobalDefAccessNotice>(
+    result.notice = newSObj<Spp::Notices::InvalidGlobalDefAccessNotice>(
       Core::Ast::findSourceLocation(request.target)
     );
     return;
@@ -381,11 +381,11 @@ void CalleeTracer::_lookupCallee_function(TiObject *self, CalleeLookupRequest &r
     // This is checked before the function's operation modifier is considered since we want the function itself
     // regardless of what kind of handler it is.
     if (request.mode == CalleeLookupMode::OBJECT_MEMBER) {
-      result.notice = newSrdObj<Spp::Notices::InvalidOperationNotice>();
+      result.notice = newSObj<Spp::Notices::InvalidOperationNotice>();
       return;
     }
     if (func->getType()->matchTargetType(request.argTypes->getElement(0), helper) != TypeMatchStatus::EXACT) {
-      result.notice = newSrdObj<Spp::Notices::NoMatchingPickTargetNotice>();
+      result.notice = newSObj<Spp::Notices::NoMatchingPickTargetNotice>();
       return;
     }
     result.matchStatus = TypeMatchStatus::EXACT;
@@ -411,7 +411,7 @@ void CalleeTracer::_lookupCallee_function(TiObject *self, CalleeLookupRequest &r
     if (useThis) argTypes.add(request.thisType);
     auto matchStatus = func->getType()->matchCall(&argTypes, helper);
     if (matchStatus < TypeMatchStatus::CUSTOM_CASTER) {
-      result.notice = newSrdObj<Spp::Notices::InvalidOperationNotice>();
+      result.notice = newSObj<Spp::Notices::InvalidOperationNotice>();
       return;
     }
 
@@ -424,7 +424,7 @@ void CalleeTracer::_lookupCallee_function(TiObject *self, CalleeLookupRequest &r
       result.pushObject(request.target);
     } else if (CalleeTracer::isAssignOp(request.op)) {
       // This is a read property, so we shouldn't allow assign operations on it.
-      result.notice = newSrdObj<Spp::Notices::InvalidOperationNotice>();
+      result.notice = newSObj<Spp::Notices::InvalidOperationNotice>();
       return;
     } else {
       auto retType = helper->tryGetDeepReferenceContentType(func->getType()->traceRetType(helper));
@@ -450,7 +450,7 @@ void CalleeTracer::_lookupCallee_function(TiObject *self, CalleeLookupRequest &r
     result.pushObject(func);
     return;
   } else if (request.op != (defOp == 0 ? S("()") : defOp)) {
-    result.notice = newSrdObj<Spp::Notices::InvalidOperationNotice>();
+    result.notice = newSObj<Spp::Notices::InvalidOperationNotice>();
     return;
   }
 
@@ -460,7 +460,7 @@ void CalleeTracer::_lookupCallee_function(TiObject *self, CalleeLookupRequest &r
     result.stack.clear();
     result.pushObject(func);
   } else {
-    result.notice = newSrdObj<Spp::Notices::ArgsMismatchNotice>();
+    result.notice = newSObj<Spp::Notices::ArgsMismatchNotice>();
   }
 }
 
@@ -473,7 +473,7 @@ void CalleeTracer::_lookupCallee_type(TiObject *self, CalleeLookupRequest &reque
   auto type = static_cast<Type*>(request.target);
 
   if (request.op == S("[]")) {
-    result.notice = newSrdObj<Spp::Notices::InvalidOperationNotice>();
+    result.notice = newSObj<Spp::Notices::InvalidOperationNotice>();
     return;
   } else if (request.op == S("()")) {
     // A call on a type, like `MyType(...)`, can match any of the following, so we'll look for all of them and pick the
@@ -536,7 +536,7 @@ void CalleeTracer::_lookupCallee_type(TiObject *self, CalleeLookupRequest &reque
       // If the ref symbol we provided here was not found we'll provide a better error message to the user since
       // the user didn't manually provide this symbol.
       if (result.notice != 0 && result.notice->isA<Spp::Notices::UnknownSymbolNotice>()) {
-        result.notice = newSrdObj<Spp::Notices::InvalidOperationNotice>();
+        result.notice = newSObj<Spp::Notices::InvalidOperationNotice>();
       }
     }
   } else if (request.op == S("")) {
@@ -546,7 +546,7 @@ void CalleeTracer::_lookupCallee_type(TiObject *self, CalleeLookupRequest &reque
     result.stack.clear();
     result.pushObject(type);
   } else {
-    result.notice = newSrdObj<Spp::Notices::InvalidOperationNotice>();
+    result.notice = newSObj<Spp::Notices::InvalidOperationNotice>();
   }
 }
 
@@ -585,12 +585,12 @@ void CalleeTracer::_lookupCallee_scope(TiObject *self, CalleeLookupRequest &requ
   PREPARE_SELF(tracer, CalleeTracer);
 
   if (request.op == S("[]")) {
-    result.notice = newSrdObj<Spp::Notices::InvalidOperationNotice>();
+    result.notice = newSObj<Spp::Notices::InvalidOperationNotice>();
     return;
   }
 
   if (request.op != S("") || request.mode == CalleeLookupMode::OBJECT_MEMBER) {
-    result.notice = newSrdObj<Spp::Notices::InvalidOperationNotice>();
+    result.notice = newSObj<Spp::Notices::InvalidOperationNotice>();
   } else {
     result.matchStatus = TypeMatchStatus::EXACT;
     result.notice.reset();
@@ -605,7 +605,7 @@ void CalleeTracer::_lookupCallee_argPack(TiObject *self, CalleeLookupRequest &re
   PREPARE_SELF(tracer, CalleeTracer);
 
   if (request.op != S("")) {
-    result.notice = newSrdObj<Spp::Notices::InvalidOperationNotice>();
+    result.notice = newSObj<Spp::Notices::InvalidOperationNotice>();
     return;
   }
 
@@ -622,7 +622,7 @@ void CalleeTracer::_lookupCallee_var(TiObject *self, CalleeLookupRequest &reques
   auto helper = tracer->helper;
 
   if (request.op == S("[]")) {
-    result.notice = newSrdObj<Spp::Notices::InvalidOperationNotice>();
+    result.notice = newSObj<Spp::Notices::InvalidOperationNotice>();
     return;
   }
 
@@ -630,7 +630,7 @@ void CalleeTracer::_lookupCallee_var(TiObject *self, CalleeLookupRequest &reques
 
   auto objType = ti_cast<Type>(helper->traceType(request.target));
   if (objType == 0) {
-    result.notice = newSrdObj<Spp::Notices::InvalidTypeNotice>(Core::Ast::findSourceLocation(request.target));
+    result.notice = newSObj<Spp::Notices::InvalidTypeNotice>(Core::Ast::findSourceLocation(request.target));
     return;
   }
   Bool targetIsRef = false;
@@ -642,13 +642,13 @@ void CalleeTracer::_lookupCallee_var(TiObject *self, CalleeLookupRequest &reques
     targetIsRef = true;
   }
   if (objType == 0) {
-    result.notice = newSrdObj<Spp::Notices::InvalidTypeNotice>(Core::Ast::findSourceLocation(request.target));
+    result.notice = newSObj<Spp::Notices::InvalidTypeNotice>(Core::Ast::findSourceLocation(request.target));
     return;
   }
 
   if (request.mode == CalleeLookupMode::OBJECT_MEMBER) {
     if (helper->getVariableDomain(request.target) != Ast::DefinitionDomain::OBJECT) {
-      result.notice = newSrdObj<Spp::Notices::InvalidGlobalDefAccessNotice>(
+      result.notice = newSObj<Spp::Notices::InvalidGlobalDefAccessNotice>(
         Core::Ast::findSourceLocation(request.target)
       );
       return;
@@ -657,7 +657,7 @@ void CalleeTracer::_lookupCallee_var(TiObject *self, CalleeLookupRequest &reques
     if (
       !request.treatObjectMembersAsGlobals && helper->getVariableDomain(request.target) == Ast::DefinitionDomain::OBJECT
     ) {
-      result.notice = newSrdObj<Spp::Notices::InvalidObjectMemberAccessNotice>(
+      result.notice = newSObj<Spp::Notices::InvalidObjectMemberAccessNotice>(
         Core::Ast::findSourceLocation(request.target)
       );
       return;
@@ -672,7 +672,7 @@ void CalleeTracer::_lookupCallee_var(TiObject *self, CalleeLookupRequest &reques
     // match the given type.
     Function *caster;
     if (helper->matchTargetType(objType, request.argTypes->getElement(0), caster) != TypeMatchStatus::EXACT) {
-      result.notice = newSrdObj<Spp::Notices::NoMatchingPickTargetNotice>();
+      result.notice = newSObj<Spp::Notices::NoMatchingPickTargetNotice>();
       return;
     }
     result.matchStatus = TypeMatchStatus::EXACT;
@@ -725,7 +725,7 @@ void CalleeTracer::_lookupCallee_literal(TiObject *self, CalleeLookupRequest &re
   // object, similar to shared variables. Failing here lets lookups through an injected `this` fall back to the type's
   // scope.
   if (request.mode == CalleeLookupMode::OBJECT_MEMBER) {
-    result.notice = newSrdObj<Spp::Notices::InvalidGlobalDefAccessNotice>(
+    result.notice = newSObj<Spp::Notices::InvalidGlobalDefAccessNotice>(
       Core::Ast::findSourceLocation(request.target)
     );
     return;
@@ -751,7 +751,7 @@ void CalleeTracer::_lookupCallee_funcPtr(TiObject *self, CalleeLookupRequest &re
   auto helper = tracer->helper;
 
   if (request.op == S("[]")) {
-    result.notice = newSrdObj<Spp::Notices::InvalidOperationNotice>();
+    result.notice = newSObj<Spp::Notices::InvalidOperationNotice>();
     return;
   }
 
@@ -772,7 +772,7 @@ void CalleeTracer::_lookupCallee_funcPtr(TiObject *self, CalleeLookupRequest &re
     if (useThis) argTypes.add(request.thisType);
     auto matchStatus = funcType->matchCall(&argTypes, helper);
     if (matchStatus < TypeMatchStatus::CUSTOM_CASTER) {
-      result.notice = newSrdObj<Spp::Notices::InvalidOperationNotice>();
+      result.notice = newSObj<Spp::Notices::InvalidOperationNotice>();
       return;
     }
 
@@ -784,7 +784,7 @@ void CalleeTracer::_lookupCallee_funcPtr(TiObject *self, CalleeLookupRequest &re
       result.pushFunctionCall();
     } else if (CalleeTracer::isAssignOp(request.op)) {
       // This is a read property, so we shouldn't allow assign operations on it.
-      result.notice = newSrdObj<Spp::Notices::InvalidOperationNotice>();
+      result.notice = newSObj<Spp::Notices::InvalidOperationNotice>();
       return;
     } else {
       auto retType = helper->tryGetDeepReferenceContentType(funcType->traceRetType(helper));
@@ -808,7 +808,7 @@ void CalleeTracer::_lookupCallee_funcPtr(TiObject *self, CalleeLookupRequest &re
     result.stack.clear();
     return;
   } else if (request.op != (varTargetOp == 0 ? S("()") : varTargetOp)) {
-    result.notice = newSrdObj<Spp::Notices::InvalidOperationNotice>();
+    result.notice = newSObj<Spp::Notices::InvalidOperationNotice>();
     return;
   }
 
@@ -818,7 +818,7 @@ void CalleeTracer::_lookupCallee_funcPtr(TiObject *self, CalleeLookupRequest &re
     result.notice.reset();
     result.stack.clear();
   } else {
-    result.notice = newSrdObj<Spp::Notices::ArgsMismatchNotice>();
+    result.notice = newSObj<Spp::Notices::ArgsMismatchNotice>();
   }
 }
 
@@ -828,7 +828,7 @@ void CalleeTracer::_lookupCallee_customOp(TiObject *self, CalleeLookupRequest &r
   PREPARE_SELF(tracer, CalleeTracer);
 
   if (request.op == S("[]")) {
-    result.notice = newSrdObj<Spp::Notices::InvalidOperationNotice>();
+    result.notice = newSObj<Spp::Notices::InvalidOperationNotice>();
     return;
   }
 
@@ -840,7 +840,7 @@ void CalleeTracer::_lookupCallee_customOp(TiObject *self, CalleeLookupRequest &r
     // If the ref symbol we provided here was not found we'll provide a better error message to the user since
     // the user didn't manually provide this symbol.
     if (result.notice != 0 && result.notice->isA<Spp::Notices::UnknownSymbolNotice>()) {
-      result.notice = newSrdObj<Spp::Notices::InvalidOperationNotice>();
+      result.notice = newSObj<Spp::Notices::InvalidOperationNotice>();
     }
   }
 }
@@ -854,7 +854,7 @@ void CalleeTracer::_lookupCallee_builtInOp(TiObject *self, CalleeLookupRequest &
   auto type = static_cast<Type*>(request.target);
 
   if (request.op == S("[]")) {
-    result.notice = newSrdObj<Spp::Notices::InvalidOperationNotice>();
+    result.notice = newSObj<Spp::Notices::InvalidOperationNotice>();
     return;
   } else if (request.op == S("()")) {
     // Type must be an array for () operator.
@@ -868,11 +868,11 @@ void CalleeTracer::_lookupCallee_builtInOp(TiObject *self, CalleeLookupRequest &
         result.stack.clear();
         result.notice.reset();
       } else {
-        if (result.notice == 0) result.notice = newSrdObj<Spp::Notices::ArgsMismatchNotice>();
+        if (result.notice == 0) result.notice = newSObj<Spp::Notices::ArgsMismatchNotice>();
         return;
       }
     } else {
-      if (result.notice == 0) result.notice = newSrdObj<Spp::Notices::InvalidOperationNotice>();
+      if (result.notice == 0) result.notice = newSObj<Spp::Notices::InvalidOperationNotice>();
       return;
     }
   } else if (request.op == S("=")) {
@@ -890,18 +890,18 @@ void CalleeTracer::_lookupCallee_builtInOp(TiObject *self, CalleeLookupRequest &
           result.pushThisMarker();
         } else {
           if (result.notice == 0 || result.notice->isA<Spp::Notices::InvalidOperationNotice>()) {
-            result.notice = newSrdObj<Spp::Notices::IncompatibleOperatorTypesNotice>();
+            result.notice = newSObj<Spp::Notices::IncompatibleOperatorTypesNotice>();
           }
           return;
         }
       } else {
         if (result.notice == 0 || result.notice->isA<Spp::Notices::InvalidOperationNotice>()) {
-          result.notice = newSrdObj<Spp::Notices::TypeMissingAssignOpNotice>();
+          result.notice = newSObj<Spp::Notices::TypeMissingAssignOpNotice>();
         }
         return;
       }
     } else {
-      if (result.notice == 0) result.notice = newSrdObj<Spp::Notices::InvalidOperationNotice>();
+      if (result.notice == 0) result.notice = newSObj<Spp::Notices::InvalidOperationNotice>();
       return;
     }
   } else if (request.varTargetDef == 0 || findOperationModifier(request.varTargetDef) == 0) {
@@ -914,7 +914,7 @@ void CalleeTracer::_lookupCallee_builtInOp(TiObject *self, CalleeLookupRequest &
       result.pushThisMarker();
     }
   } else {
-    result.notice = newSrdObj<Spp::Notices::InvalidOperationNotice>();
+    result.notice = newSObj<Spp::Notices::InvalidOperationNotice>();
     return;
   }
 }
@@ -1041,13 +1041,13 @@ void CalleeTracer::selectBetterResult(CalleeLookupResult const &newResult, Calle
         }
         if (diffPoint != -1) {
           // Multiple callee match.
-          result.notice = newSrdObj<Spp::Notices::MultipleCalleeMatchNotice>(
+          result.notice = newSObj<Spp::Notices::MultipleCalleeMatchNotice>(
             Core::Ast::findSourceLocation(result.stack(diffPoint).obj),
             Core::Ast::findSourceLocation(newResult.stack(diffPoint).obj)
           );
         } else if (newResult.stack.getLength() != result.stack.getLength()) {
           // Multiple callee match.
-          result.notice = newSrdObj<Spp::Notices::MultipleCalleeMatchNotice>(
+          result.notice = newSObj<Spp::Notices::MultipleCalleeMatchNotice>(
             Core::Ast::findSourceLocation(result.stack(result.stack.getLength() - 1).obj),
             Core::Ast::findSourceLocation(newResult.stack(newResult.stack.getLength() - 1).obj)
           );

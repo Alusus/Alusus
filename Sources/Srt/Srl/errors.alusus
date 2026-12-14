@@ -29,14 +29,14 @@ import "String";
             return this.message;
         }
 
-        func new(c: String, m: String): SrdRef[GenericError] {
-            return SrdRef[GenericError].construct().{
+        func new(c: String, m: String): SRef[GenericError] {
+            return SRef[GenericError].construct().{
                 code = c;
                 message = m;
             }
         }
 
-        func new(c: String, m: String): SrdRef[GenericError] {
+        func new(c: String, m: String): SRef[GenericError] {
             return new(c, m);
         }
     }

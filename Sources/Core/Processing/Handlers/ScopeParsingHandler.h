@@ -40,7 +40,7 @@ template <class TYPE> class ScopeParsingHandler : public GenericParsingHandler
 
   public: static SharedPtr<ScopeParsingHandler<TYPE>> create(Ast::Seeker *seeker)
   {
-    return newSrdObj<ScopeParsingHandler<TYPE>>(seeker);
+    return newSObj<ScopeParsingHandler<TYPE>>(seeker);
   }
 
 
@@ -49,7 +49,7 @@ template <class TYPE> class ScopeParsingHandler : public GenericParsingHandler
 
   public: virtual void onProdStart(Parser *parser, ParserState *state, Ast::Token const *token)
   {
-    state->setData(newSrdObj<TYPE>());
+    state->setData(newSObj<TYPE>());
   }
 
   public: virtual void onLevelExit(Parser *parser, ParserState *state, SharedPtr<Ast::Node> const &data)

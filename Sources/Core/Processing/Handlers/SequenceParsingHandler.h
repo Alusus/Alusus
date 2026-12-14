@@ -86,7 +86,7 @@ template <class TYPE> class SequenceParsingHandler : public GenericParsingHandle
   protected: virtual SharedPtr<Ast::Node> createListNode(ParserState *state, Int levelIndex)
   {
     if (this->isEnabled(state, levelIndex)) {
-      return newSrdObj<TYPE>();
+      return newSObj<TYPE>();
     } else {
       return GenericParsingHandler::createListNode(state, levelIndex);
     }

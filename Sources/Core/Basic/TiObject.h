@@ -29,12 +29,12 @@ class TiObject
 {
   template <class T, class ...ARGS,
             typename std::enable_if<std::is_base_of<TiObject, T>::value, int>::type>
-  friend SrdRef<T> newSrdObj(ARGS... args);
+  friend SRef<T> newSObj(ARGS... args);
 
   //============================================================================
   // Member Variables
 
-  private: WkRef<TiObject> wkThis;
+  private: WRef<TiObject> wkThis;
 
 
   //============================================================================
@@ -46,7 +46,7 @@ class TiObject
   //============================================================================
   // Member Functions
 
-  public: WkRef<TiObject> const& getWkThis() const
+  public: WRef<TiObject> const& getWkThis() const
   {
     return this->wkThis;
   }

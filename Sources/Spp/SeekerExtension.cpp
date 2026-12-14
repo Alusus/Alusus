@@ -22,7 +22,7 @@ using namespace std::placeholders;
 
 void SeekerExtension::extend(Core::Ast::Seeker *seeker, SharedPtr<Ast::Helper> const &astHelper)
 {
-  auto extension = newSrdObj<SeekerExtension>(seeker);
+  auto extension = newSObj<SeekerExtension>(seeker);
   seeker->addDynamicInterface(extension);
 
   extension->astHelper = astHelper;
@@ -221,7 +221,7 @@ Core::Ast::Seeker::Verb SeekerExtension::_foreach_paramPassRouting(
     if (data->isDerivedFrom<Ast::Template>()) {
       return seekerExtension->foreach_paramPassOnTemplate(param, static_cast<Ast::Template*>(data), cb, flags);
     } else {
-      auto notice = newSrdObj<Spp::Notices::InvalidSquareBracketOperandNotice>(
+      auto notice = newSObj<Spp::Notices::InvalidSquareBracketOperandNotice>(
         Core::Ast::findSourceLocation(paramPass)
       );
       return cb(Core::Ast::Seeker::Action::ERROR, 0, notice);

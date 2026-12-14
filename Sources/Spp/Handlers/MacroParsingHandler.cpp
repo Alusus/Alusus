@@ -95,20 +95,20 @@ Bool MacroParsingHandler::parseArgs(
   if (args == 0) {
     return true;
   } else if (args->isDerivedFrom<Core::Ast::List>()) {
-    result = newSrdObj<Core::Ast::Map>();
+    result = newSObj<Core::Ast::Map>();
     auto argsList = static_cast<Core::Ast::List*>(args);
-    result = newSrdObj<Core::Ast::Map>();
+    result = newSObj<Core::Ast::Map>();
     for (Int i = 0; i < argsList->getCount(); ++i) {
       auto arg = argsList->get(i);
       if (arg == 0) {
-        state->addNotice(newSrdObj<Spp::Notices::InvalidMacroArgDefNotice>(Core::Ast::findSourceLocation(bracket)));
+        state->addNotice(newSObj<Spp::Notices::InvalidMacroArgDefNotice>(Core::Ast::findSourceLocation(bracket)));
         return false;
       }
       if (!this->parseArg(state, argsList->getElement(i), result)) return false;
     }
     return true;
   } else {
-    result = newSrdObj<Core::Ast::Map>();
+    result = newSObj<Core::Ast::Map>();
     return this->parseArg(state, args, result);
   }
 }
@@ -121,16 +121,16 @@ Bool MacroParsingHandler::parseArg(
   if (arg->isDerivedFrom<Core::Ast::LinkOperator>()) {
     auto link = static_cast<Core::Ast::LinkOperator*>(arg);
     if (link->getType() != S(":")) {
-      state->addNotice(newSrdObj<Spp::Notices::InvalidMacroArgDefNotice>(Core::Ast::findSourceLocation(link)));
+      state->addNotice(newSObj<Spp::Notices::InvalidMacroArgDefNotice>(Core::Ast::findSourceLocation(link)));
       return false;
     }
     auto name = link->getFirst().ti_cast_get<Core::Ast::Identifier>();
     if (name == 0) {
-      state->addNotice(newSrdObj<Spp::Notices::InvalidMacroArgDefNotice>(Core::Ast::findSourceLocation(link)));
+      state->addNotice(newSObj<Spp::Notices::InvalidMacroArgDefNotice>(Core::Ast::findSourceLocation(link)));
       return false;
     }
     if (!link->getSecond()->isDerivedFrom<Core::Ast::Identifier>()) {
-      state->addNotice(newSrdObj<Spp::Notices::InvalidMacroArgDefNotice>(Core::Ast::findSourceLocation(link)));
+      state->addNotice(newSObj<Spp::Notices::InvalidMacroArgDefNotice>(Core::Ast::findSourceLocation(link)));
       return false;
     }
     result->add(name->getValue().get(), link->getSecond());
@@ -140,7 +140,7 @@ Bool MacroParsingHandler::parseArg(
     result->add(name->getValue().get(), SharedPtr<Core::Ast::Node>::null);
     return true;
   } else {
-    state->addNotice(newSrdObj<Spp::Notices::InvalidMacroArgDefNotice>(Core::Ast::findSourceLocation(arg)));
+    state->addNotice(newSObj<Spp::Notices::InvalidMacroArgDefNotice>(Core::Ast::findSourceLocation(arg)));
     return false;
   }
 }

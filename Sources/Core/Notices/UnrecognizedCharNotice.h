@@ -111,7 +111,7 @@ class UnrecognizedCharNotice : public Notice
   public: void appendText(Char ch, Ast::SourceLocationRecord const &sl)
   {
     if (this->getSourceLocation() == 0) {
-      this->setSourceLocation(newSrdObj<Ast::SourceLocationRecord>(sl));
+      this->setSourceLocation(newSObj<Ast::SourceLocationRecord>(sl));
     }
     this->text.append(&ch, 1);
   }
@@ -134,7 +134,7 @@ class UnrecognizedCharNotice : public Notice
   {
     if (str == 0 || str[0] == C('\0')) return;
     if (this->getSourceLocation() == 0) {
-      this->setSourceLocation(newSrdObj<Ast::SourceLocationRecord>(sl));
+      this->setSourceLocation(newSObj<Ast::SourceLocationRecord>(sl));
     }
     this->text.append(str);
   }

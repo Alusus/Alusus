@@ -21,7 +21,7 @@ namespace Spp
 void RootScopeHandlerExtension::extend(
   Core::Main::RootScopeHandler *handler, Core::Main::RootManager *rootManager
 ) {
-  auto extension = newSrdObj<RootScopeHandlerExtension>(handler);
+  auto extension = newSObj<RootScopeHandlerExtension>(handler);
   handler->addDynamicInterface(extension);
 
   extension->rootManagerBox = TiBox<Core::Main::RootManager*>::create(rootManager);

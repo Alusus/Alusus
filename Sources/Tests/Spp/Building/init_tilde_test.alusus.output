@@ -19,15 +19,15 @@ define void @"test()"() {
   %a = alloca %T, align 4
   call void @"T.~init(ref[T])"(ptr %a)
   call void @"T.~init(ref[T])"(ptr %a)
-  call void @"T.~init(ref[T],Int[32])"(ptr %a, i32 5)
-  call void @"T.~init(ref[T],Int[32],Int[32])"(ptr %a, i32 6, i32 8)
+  call void @"T.~init(ref[T],int[32])"(ptr %a, i32 5)
+  call void @"T.~init(ref[T],int[32],int[32])"(ptr %a, i32 6, i32 8)
   %pa = alloca ptr, align 8
   %0 = load ptr, ptr %pa, align 8
   call void @"T.~init(ref[T])"(ptr %0)
   %1 = load ptr, ptr %pa, align 8
-  call void @"T.~init(ref[T],Int[32])"(ptr %1, i32 5)
+  call void @"T.~init(ref[T],int[32])"(ptr %1, i32 5)
   %2 = load ptr, ptr %pa, align 8
-  call void @"T.~init(ref[T],Int[32],Int[32])"(ptr %2, i32 6, i32 8)
+  call void @"T.~init(ref[T],int[32],int[32])"(ptr %2, i32 6, i32 8)
   %i = alloca i32, align 4
   store i32 5, ptr %i, align 4
   ret void
@@ -40,7 +40,7 @@ define void @"T.~init(ref[T])"(ptr %this) {
   ret void
 }
 
-define void @"T.~init(ref[T],Int[32])"(ptr %this, i32 %a) {
+define void @"T.~init(ref[T],int[32])"(ptr %this, i32 %a) {
 "#block2":
   %this1 = alloca ptr, align 8
   store ptr %this, ptr %this1, align 8
@@ -49,7 +49,7 @@ define void @"T.~init(ref[T],Int[32])"(ptr %this, i32 %a) {
   ret void
 }
 
-define void @"T.~init(ref[T],Int[32],Int[32])"(ptr %this, i32 %a, i32 %b) {
+define void @"T.~init(ref[T],int[32],int[32])"(ptr %this, i32 %a, i32 %b) {
 "#block3":
   %this1 = alloca ptr, align 8
   store ptr %this, ptr %this1, align 8

@@ -214,7 +214,7 @@ func getImportedFiles (): Array[String];
 ```
 
 ```
-  def createShared؛: ptr[@shared @no_bind function ():SrdRef[TiObject]];
+  def createShared؛: ptr[@shared @no_bind function ():SRef[TiObject]];
 ```
 
 تنشئ كائنًا وترجع سندا مشتركًا له بعد تهيئته.
@@ -418,7 +418,7 @@ func getImportedFiles (): Array[String];
 ```
 
 ```
-  func create (v: BasicType): SrdRef[ObjType]
+  func create (v: BasicType): SRef[ObjType]
 ```
 
 تنشئ كائنًا من هذا الصنف بالقيمة المعطاة وترجع سندًا مشتركًا للكائن.
@@ -879,7 +879,7 @@ func getImportedFiles (): Array[String];
 ```
 
 ```
-  handler this.getMetadata (name: ptr[array[Char]]): ref[SrdRef[Node]];
+  handler this.getMetadata (name: ptr[array[Char]]): ref[SRef[Node]];
 ```
 
 ترجع البيانات الوصفية ذات الاسم المعطى المرتبطة بهذه العقدة، أو سندًا فارغًا إن لم تكن هذه البيانات موجودة.
@@ -895,7 +895,7 @@ func getImportedFiles (): Array[String];
 ```
 
 ```
-  handler this.setMetadata (name: ptr[array[Char]], value: ref[SrdRef[Node]]);
+  handler this.setMetadata (name: ptr[array[Char]], value: ref[SRef[Node]]);
 ```
 
 تحدد البيانات الوصفية ذات الاسم المعطى لهذه العقدة بالقيمة المعطاة، مستبدلة أي بيانات وصفية سابقة بنفس
@@ -949,9 +949,9 @@ func getImportedFiles (): Array[String];
 
 ```
 use Core.Ast;
-var link: SrdRef[LinkOperator] = newSrdObj[LinkOperator];
+var link: SRef[LinkOperator] = newSObj[LinkOperator];
 link.type = TiStr(".");
-var a: SrdRef[Identifier] = Identifier.create("a");
+var a: SRef[Identifier] = Identifier.create("a");
 link.first = castRef[a.obj, Node];
 Console.print("%s\n", castRef[link.first, Identifier].value.value.buf);
 ```
@@ -1000,7 +1000,7 @@ Console.print("%s\n", castRef[link.first, Identifier].value.value.buf);
 ```
 
 ```
-  func create (value: ptr[array[Char]]): SrdRef[TheType];
+  func create (value: ptr[array[Char]]): SRef[TheType];
 ```
 
 تنشئ كائنًا من هذا الصنف بالقيمة المعطاة وترجع سندًا مشتركًا له.

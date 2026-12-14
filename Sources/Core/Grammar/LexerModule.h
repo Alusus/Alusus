@@ -65,7 +65,7 @@ class LexerModule : public Module, public CacheHaving
     std::initializer_list<Argument<TiObject>> const &attrs, std::initializer_list<Argument<ContentType>> const &elements,
     Bool useIndex
   ) {
-    return newSrdObj<LexerModule>(attrs, elements, useIndex);
+    return newSObj<LexerModule>(attrs, elements, useIndex);
   }
 
 

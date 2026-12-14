@@ -761,7 +761,7 @@ Clear all content and starts with an empty Map.
 
 Returns the index of the given key, or -1 if the key does not exist.
 
-## SrdRef Class
+## SRef Class
 
 Shared reference template that manages releasing the object automatically when the need for it ends. This reference keeps a count of the number
 of shared references that point to the same object. Every time one of the reference is terminated, the count decremented by 1. When the count
@@ -769,18 +769,18 @@ reaches zero, the object is terminated and its memory is released.
 
 ```
 func main {
-  var x: SrdRef[MyType] = SrdRef[MyType].construct();
-  var y: SrdRef[MyType] = x; // Both refs point to same object. Counter is now 2.
+  var x: SRef[MyType] = SRef[MyType].construct();
+  var y: SRef[MyType] = x; // Both refs point to same object. Counter is now 2.
   x.release(); // Counter is now 1 and the object is not freed yet.
   y.release(); // Now the object is destructed and its memory is released.
 }
 ```
 
-`SrdRef` Class contains the following members:
+`SRef` Class contains the following members:
 
 #### obj
 The object pointed to by this reference. In some cases, one could need to access the object itself, like when a regular pointer of reference to
-an object is needed, or in case of accessing one of object's methods with the same name as one of `SrdRef` methods.
+an object is needed, or in case of accessing one of object's methods with the same name as one of `SRef` methods.
 
 #### refCounter
 The record that holds the number of references that point to the same object and the necessary information to terminate and release the object.
@@ -789,7 +789,7 @@ The record that holds the number of references that point to the same object and
 
 ```
   handler this.alloc (): ref[ObjType];
-  func alloc (): SrdRef[ObjType];
+  func alloc (): SRef[ObjType];
 ```
 
 This function allocates memory for the object, but does not initialize the object and leaves that to the user who can use `~init`.
@@ -798,7 +798,7 @@ This function allocates memory for the object, but does not initialize the objec
 
 ```
   handler this.construct ();
-  func construct (): SrdRef[ObjType];
+  func construct (): SRef[ObjType];
 ```
 
 This function allocates memory for the object and initialize it also. Initializing the object is done without any arguments, so to use this
@@ -809,7 +809,7 @@ then `~init`.
 
 ```
   handler this.own (obj: ref[ObType]);
-  func own (obj: ref[ObjType]): SrdRef[ObjType];
+  func own (obj: ref[ObjType]): SRef[ObjType];
 ```
 
 This function assigns the object of this reference with a given object. After calling this function the reference takes the responsibility of
@@ -827,21 +827,21 @@ Release this reference, and if this reference is the last to point to the object
 #### assign
 
 ```
-  handler this.assign (r: ref[SrdRef[ObjType]]);
-  handler this.assign (r: ref[WkRef[ObjType]]);
+  handler this.assign (r: ref[SRef[ObjType]]);
+  handler this.assign (r: ref[WRef[ObjType]]);
   handler this.assign (c: ref[RefCounter], o: ref[ObjType]);
 ```
 
 Set a new value to the reference, it changes the reference to point to the given object. The first two functions takes the value of the reference
-from types `SrdRef` and `WkRef` respectively with the same object type. On the other hand, the third function is used to make the reference points to
+from types `SRef` and `WRef` respectively with the same object type. On the other hand, the third function is used to make the reference points to
 an object with the same type of this reference, but belongs to a reference with another type. This function is used in casting while ensuring
 that releasing the object when terminating the reference will leads to releasing the original object with its original type that is created with.
 The next example explains the difference:
 
 ```
-  var x: SrdRef[MyType];
+  var x: SRef[MyType];
   x.construct();
-  var y: SrdRef[SubType];
+  var y: SRef[SubType];
   y.assign(x.refCounter, x.subObj);
   
   x.release(); // Nothing will be released as y still holds the object.
@@ -856,22 +856,22 @@ The next example explains the difference:
 
 Returns true if the reference is null.
 
-## WkRef
+## WRef
 
 Reference template that points to a shared object but it does not participate in owning the object, which means it does not update the reference
-count of the object. If all `SrdRef` instances pointing to a specific object are terminated then that object
-will be released even if some `WkRef` instances are still pointing to it. This type of references is useful to avoid circular references which lead to memory leaks.
-So if you have an object that owns another object through `SrdRef` reference, and the inner object needs a reference to the outer object, then using
-`SrdRef` in the inner object will lead to a circular reference, whereas using `WkRef` in the inner object won't lead to that because releasing the outer object
+count of the object. If all `SRef` instances pointing to a specific object are terminated then that object
+will be released even if some `WRef` instances are still pointing to it. This type of references is useful to avoid circular references which lead to memory leaks.
+So if you have an object that owns another object through `SRef` reference, and the inner object needs a reference to the outer object, then using
+`SRef` in the inner object will lead to a circular reference, whereas using `WRef` in the inner object won't lead to that because releasing the outer object
 in this case will cause both objects to be released.
-The difference between using `WkRef` and using `ref`, is that the first holds references count's information even if it does not use it, whereas the later
-does not hold this information, so it is possible to get `SrdRef` from `WkRef` but we could not get `SrdRef` from `ref` because the later does not
-holds the count information that `SrdRef` needs.
-The way to use `WkRef` is the same as `SrdRef`. `WkRef` class has the following items:
+The difference between using `WRef` and using `ref`, is that the first holds references count's information even if it does not use it, whereas the later
+does not hold this information, so it is possible to get `SRef` from `WRef` but we could not get `SRef` from `ref` because the later does not
+holds the count information that `SRef` needs.
+The way to use `WRef` is the same as `SRef`. `WRef` class has the following items:
 
 #### obj
 The object that this reference points to. In some cases you will need to access the object itself like when you need a pointer or a regular reference
-to the object, or in case you want to access one of object's methods that has the same name as one of `WkRef` methods.
+to the object, or in case you want to access one of object's methods that has the same name as one of `WRef` methods.
 
 #### refCounter
 The record that holds the number of references that point to the same object and the necessary information to terminate and release the object.
@@ -887,23 +887,23 @@ Release this reference without changing references count.
 #### assign
 
 ```
-  handler this.assign (r: ref[SrdRef[ObjType]]);
-  handler this.assign (r: ref[WkRef[ObjType]]);
+  handler this.assign (r: ref[SRef[ObjType]]);
+  handler this.assign (r: ref[WRef[ObjType]]);
   handler this.assign (c: ref[RefCounter], o: ref[ObjType]);
 ```
 
 Sets a new value to the reference, it changes the reference to point to the given object. The first two functions takes the value of the reference
-from types `SrdRef` and `WkRef` respectively with the same object type. On the other hand, the third function is used to make the reference points to
+from types `SRef` and `WRef` respectively with the same object type. On the other hand, the third function is used to make the reference points to
 an object with the same type of this reference, but belongs to a reference with another type. This function is used in casting while ensuring
 that releasing the object when terminating the reference will leads to releasing the original object with its original type that is created with.
 The next example explains the difference:
 
 ```
-  var x: SrdRef[MyType];
+  var x: SRef[MyType];
   x.construct();
-  var y: WkRef[SubType];
+  var y: WRef[SubType];
   y.assign(x.refCounter, x.subObj);
-  var z: SrdRef[SubType];
+  var z: SRef[SubType];
   z = y;
   
   x.release(); // Nothing is released here.
@@ -918,16 +918,16 @@ The next example explains the difference:
 
 Returns true if the reference is null.
 
-## UnqRef Class
+## URef Class
 
 The simplest type of smart references. This reference is not shared and does not use a reference count. When terminating this reference it will
 release the object that it owns directly. For example:
 
 ```
-  var x: UnqRef[MyType];
+  var x: URef[MyType];
   x.construct();
   
-  var y: UnqRef[MyType];
+  var y: URef[MyType];
   y = x; // Error.
   
   x.release(); // Object will be released here.
@@ -937,7 +937,7 @@ This class contains the following items:
 
 #### obj
 The object that this reference points to. In some cases you will need to access the object itself like when you need a pointer or a regular reference
-to the object, or in case you want to access one of object's methods that has the same name as one of `UnqRef` methods.
+to the object, or in case you want to access one of object's methods that has the same name as one of `URef` methods.
 
 #### construct
 
@@ -1006,7 +1006,7 @@ The information held by this object. `DataType` class refer to template argument
 A reference to the error if exists. If this error is set then operation was failed and the information in `value` is not valid.
 
 ```
-  var error: SrdRef[Error];
+  var error: SRef[Error];
 ```
 
 #### casting operations
@@ -1030,7 +1030,7 @@ A function to ease the creation of an object holding valid value.
 A function to ease the creation of error object.
 
 ```
-  func failure (err: SrdRef[Error]): Possible[DataType];
+  func failure (err: SRef[Error]): Possible[DataType];
 ```
 
 ## Nullable Class
@@ -1980,15 +1980,15 @@ This is the same as `clock` function for POSIX.
 #### getThisSourceDirectory
   A macro that returns a string containing the full path to the directory containing the current source code file. This macro does not take any arguments.
 
-#### castSrdRef
-  A macro that casts a `SrdRef` into a `SrdRef` of another type, in a similar fashion to `castRef` but for shared references. The first argument is the
-  `SrdRef` variable to cast, and the second is the target object type. The resulting `SrdRef` shares the same reference counter as the original, so
+#### castSRef
+  A macro that casts a `SRef` into a `SRef` of another type, in a similar fashion to `castRef` but for shared references. The first argument is the
+  `SRef` variable to cast, and the second is the target object type. The resulting `SRef` shares the same reference counter as the original, so
   releasing either one behaves correctly regardless of which one is released first, and the original object is only released once the last of them is
   released.
 
   ```
-  var x: SrdRef[MyType] = SrdRef[MyType].construct();
-  var y: SrdRef[SubType] = castSrdRef[x, SubType];
+  var x: SRef[MyType] = SRef[MyType].construct();
+  var y: SRef[SubType] = castSRef[x, SubType];
   ```
 
 #### allocObj

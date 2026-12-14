@@ -53,7 +53,7 @@ class Passage : public Node
 
   public: static SharedPtr<Passage> create(Node *t)
   {
-    return newSrdObj<Passage>(t);
+    return newSObj<Passage>(t);
   }
 
   public: virtual ~Passage()

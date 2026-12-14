@@ -44,7 +44,7 @@ class StatementParsingHandler : public GenericParsingHandler
 
   public: static SharedPtr<StatementParsingHandler> create()
   {
-    return newSrdObj<StatementParsingHandler>();
+    return newSObj<StatementParsingHandler>();
   }
 
 

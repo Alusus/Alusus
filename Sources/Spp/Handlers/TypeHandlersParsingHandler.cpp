@@ -35,13 +35,13 @@ void TypeHandlersParsingHandler::onProdEnd(Processing::Parser *parser, Processin
   }
 
   if (data->getCount() < 2) {
-    state->addNotice(newSrdObj<Spp::Notices::InvalidHandlerStatementNotice>(Core::Ast::findSourceLocation(data)));
+    state->addNotice(newSObj<Spp::Notices::InvalidHandlerStatementNotice>(Core::Ast::findSourceLocation(data)));
     state->setData(SharedPtr<Core::Ast::Node>(0));
     return;
   }
   for (Int i = 1; i < data->getCount(); ++i) {
     if (data->get(i) == 0) {
-      state->addNotice(newSrdObj<Spp::Notices::InvalidForStatementNotice>(Core::Ast::findSourceLocation(data)));
+      state->addNotice(newSObj<Spp::Notices::InvalidForStatementNotice>(Core::Ast::findSourceLocation(data)));
       state->setData(SharedPtr<Core::Ast::Node>(0));
       return;
     }
@@ -66,7 +66,7 @@ void TypeHandlersParsingHandler::onProdEnd(Processing::Parser *parser, Processin
 
   if (tmpltArgs != 0 && mode != Mode::FUNCTION) {
     state->addNotice(
-      newSrdObj<Spp::Notices::InvalidTemplateHandlerStatementNotice>(Core::Ast::findSourceLocation(data))
+      newSObj<Spp::Notices::InvalidTemplateHandlerStatementNotice>(Core::Ast::findSourceLocation(data))
     );
     state->setData(SharedPtr<Core::Ast::Node>(0));
     return;
@@ -98,7 +98,7 @@ void TypeHandlersParsingHandler::onProdEnd(Processing::Parser *parser, Processin
     static_cast<Core::Ast::AssignmentOperator*>(expr)->getType() == S(":=")
   ) {
     // The `:=` operator always assigns to the reference itself, so it can't be overloaded.
-    state->addNotice(newSrdObj<Spp::Notices::InvalidHandlerStatementNotice>(Core::Ast::findSourceLocation(data)));
+    state->addNotice(newSObj<Spp::Notices::InvalidHandlerStatementNotice>(Core::Ast::findSourceLocation(data)));
     success = false;
   } else if (expr->isDerivedFrom<Core::Ast::AssignmentOperator>()) {
     success = this->createAssignmentHandler(
@@ -113,7 +113,7 @@ void TypeHandlersParsingHandler::onProdEnd(Processing::Parser *parser, Processin
     if (paramPass->getType() == Core::Ast::BracketType::ROUND) {
       success = this->createParensOpHandler(state, paramPass, body, retType, mode);
     } else {
-      state->addNotice(newSrdObj<Spp::Notices::InvalidHandlerStatementNotice>(Core::Ast::findSourceLocation(data)));
+      state->addNotice(newSObj<Spp::Notices::InvalidHandlerStatementNotice>(Core::Ast::findSourceLocation(data)));
       success = false;
     }
   } else if (expr->isDerivedFrom<Core::Ast::LinkOperator>()) {
@@ -126,7 +126,7 @@ void TypeHandlersParsingHandler::onProdEnd(Processing::Parser *parser, Processin
     if (mode == Mode::FUNCTION) {
       success = this->createInitOpHandler(state, static_cast<Spp::Ast::InitOp*>(expr), body);
     } else {
-      state->addNotice(newSrdObj<Spp::Notices::PtrBasedInitOpNotice>(Core::Ast::findSourceLocation(data)));
+      state->addNotice(newSObj<Spp::Notices::PtrBasedInitOpNotice>(Core::Ast::findSourceLocation(data)));
       success = false;
     }
   } else if (expr->isDerivedFrom<Spp::Ast::TerminateOp>()) {
@@ -134,7 +134,7 @@ void TypeHandlersParsingHandler::onProdEnd(Processing::Parser *parser, Processin
   } else if (expr->isDerivedFrom<Spp::Ast::CastOp>()) {
     success = this->createCastHandler(state, static_cast<Spp::Ast::CastOp*>(expr), body, mode);
   } else {
-    state->addNotice(newSrdObj<Spp::Notices::InvalidHandlerStatementNotice>(Core::Ast::findSourceLocation(data)));
+    state->addNotice(newSObj<Spp::Notices::InvalidHandlerStatementNotice>(Core::Ast::findSourceLocation(data)));
     success = false;
   }
 
@@ -289,7 +289,7 @@ Bool TypeHandlersParsingHandler::createReadHandler(
   SharedPtr<Spp::Ast::Block> const &body, SharedPtr<Core::Ast::Node> const &retType, Mode mode
 ) {
   if (linkOp->getType() != S(".")) {
-    state->addNotice(newSrdObj<Spp::Notices::InvalidHandlerStatementNotice>(Core::Ast::findSourceLocation(linkOp)));
+    state->addNotice(newSObj<Spp::Notices::InvalidHandlerStatementNotice>(Core::Ast::findSourceLocation(linkOp)));
     return false;
   }
   Core::Ast::Identifier *thisIdentifier;
@@ -301,7 +301,7 @@ Bool TypeHandlersParsingHandler::createReadHandler(
   }
 
   if (retType == 0) {
-    state->addNotice(newSrdObj<Spp::Notices::PropGetterMissingRetTypeNotice>(Core::Ast::findSourceLocation(linkOp)));
+    state->addNotice(newSObj<Spp::Notices::PropGetterMissingRetTypeNotice>(Core::Ast::findSourceLocation(linkOp)));
     return false;
   }
 
@@ -327,7 +327,7 @@ Bool TypeHandlersParsingHandler::createInitOpHandler(
   // Verify operand.
   auto operand = initOp->getOperand().ti_cast_get<Core::Ast::Identifier>();
   if (operand == 0 || operand->getValue() != S("this")) {
-    state->addNotice(newSrdObj<Spp::Notices::OpTargetNotThisNotice>(Core::Ast::findSourceLocation(initOp)));
+    state->addNotice(newSObj<Spp::Notices::OpTargetNotThisNotice>(Core::Ast::findSourceLocation(initOp)));
     return false;
   }
 
@@ -348,7 +348,7 @@ Bool TypeHandlersParsingHandler::createInitOpHandler(
     auto inputDef = params->get(i);
     if (!this->prepareInputArg(state, inputDef, inputName, inputType)) return false;
     if (argTypes->findIndex(inputName) != -1) {
-      state->addNotice(newSrdObj<Spp::Notices::InvalidFunctionArgNameNotice>(
+      state->addNotice(newSObj<Spp::Notices::InvalidFunctionArgNameNotice>(
         Core::Ast::findSourceLocation(inputDef.get())
       ));
       return false;
@@ -401,7 +401,7 @@ Bool TypeHandlersParsingHandler::createCastHandler(
   // Prepare return type.
   auto retType = castOp->getTargetType();
   if (retType == 0) {
-    state->addNotice(newSrdObj<Spp::Notices::CastOpMissingTypeNotice>(Core::Ast::findSourceLocation(castOp)));
+    state->addNotice(newSObj<Spp::Notices::CastOpMissingTypeNotice>(Core::Ast::findSourceLocation(castOp)));
     return false;
   }
 
@@ -455,7 +455,7 @@ Bool TypeHandlersParsingHandler::createParensOpHandler(
       inputName = S("__");
       inputName += (LongInt)i;
     } else if (argTypes->findIndex(inputName) != -1) {
-      state->addNotice(newSrdObj<Spp::Notices::InvalidFunctionArgNameNotice>(
+      state->addNotice(newSObj<Spp::Notices::InvalidFunctionArgNameNotice>(
         Core::Ast::findSourceLocation(inputDef.get())
       ));
       return false;
@@ -493,7 +493,7 @@ SharedPtr<Core::Ast::Node> TypeHandlersParsingHandler::createFunction(
 ) {
   // A member path, as in `this.base.prop`, is only valid when setting a function pointer defined in that member.
   if (memberPath != 0 && mode != Mode::PTR_SET) {
-    state->addNotice(newSrdObj<Spp::Notices::InvalidHandlerStatementNotice>(sourceLocation));
+    state->addNotice(newSObj<Spp::Notices::InvalidHandlerStatementNotice>(sourceLocation));
     return SharedPtr<Core::Ast::Node>::null;
   }
 
@@ -624,7 +624,7 @@ Bool TypeHandlersParsingHandler::prepareInputArg(
     if (bracket->getType() == Core::Ast::BracketType::ROUND) {
       input = bracket->getOperand();
     } else {
-      state->addNotice(newSrdObj<Spp::Notices::InvalidUseOfSquareBracketNotice>(
+      state->addNotice(newSObj<Spp::Notices::InvalidUseOfSquareBracketNotice>(
         Core::Ast::findSourceLocation(input.get())
       ));
       return false;
@@ -634,7 +634,7 @@ Bool TypeHandlersParsingHandler::prepareInputArg(
     auto linkOperator = input.s_cast_get<Core::Ast::LinkOperator>();
     auto inputNameId = linkOperator->getFirst().ti_cast<Core::Ast::Identifier>();
     if (inputNameId == 0 || inputNameId->getValue() == S("this")) {
-      state->addNotice(newSrdObj<Spp::Notices::InvalidHandlerStatementNotice>(
+      state->addNotice(newSObj<Spp::Notices::InvalidHandlerStatementNotice>(
         Core::Ast::findSourceLocation(input.get())
       ));
       return false;
@@ -665,7 +665,7 @@ Bool TypeHandlersParsingHandler::getThisAndPropIdentifiers(
         memberPath = this->removeThisFromMemberPath(firstLinkOp);
         if (memberPath == 0) {
           state->addNotice(
-            newSrdObj<Spp::Notices::OpTargetNotThisNotice>(Core::Ast::findSourceLocation(astNode))
+            newSObj<Spp::Notices::OpTargetNotThisNotice>(Core::Ast::findSourceLocation(astNode))
           );
           return false;
         }
@@ -693,7 +693,7 @@ Bool TypeHandlersParsingHandler::getThisAndPropIdentifiers(
       propIdentifier = linkOp->getSecond().ti_cast_get<Core::Ast::Identifier>();
       if (propIdentifier == 0) {
         state->addNotice(
-          newSrdObj<Spp::Notices::InvalidPropIdentifierNotice>(Core::Ast::findSourceLocation(astNode))
+          newSObj<Spp::Notices::InvalidPropIdentifierNotice>(Core::Ast::findSourceLocation(astNode))
         );
         return false;
       }
@@ -735,7 +735,7 @@ Bool TypeHandlersParsingHandler::getThisIdentifierAndType(
     thisIdentifier = static_cast<Core::Ast::Identifier*>(astNode);
     if (thisIdentifier->getValue() != S("this")) {
       state->addNotice(
-        newSrdObj<Spp::Notices::OpTargetNotThisNotice>(Core::Ast::findSourceLocation(astNode))
+        newSObj<Spp::Notices::OpTargetNotThisNotice>(Core::Ast::findSourceLocation(astNode))
       );
       state->setData(SharedPtr<Core::Ast::Node>(0));
       return false;
@@ -748,7 +748,7 @@ Bool TypeHandlersParsingHandler::getThisIdentifierAndType(
       thisIdentifier = linkOp->getFirst().ti_cast_get<Core::Ast::Identifier>();
       if (thisIdentifier == 0 || thisIdentifier->getValue() != S("this")) {
         state->addNotice(
-          newSrdObj<Spp::Notices::OpTargetNotThisNotice>(Core::Ast::findSourceLocation(astNode))
+          newSObj<Spp::Notices::OpTargetNotThisNotice>(Core::Ast::findSourceLocation(astNode))
         );
         return false;
       }
@@ -764,7 +764,7 @@ Bool TypeHandlersParsingHandler::getThisIdentifierAndType(
       });
     } else {
       state->addNotice(
-        newSrdObj<Spp::Notices::InvalidHandlerStatementNotice>(Core::Ast::findSourceLocation(astNode))
+        newSObj<Spp::Notices::InvalidHandlerStatementNotice>(Core::Ast::findSourceLocation(astNode))
       );
       return false;
     }
@@ -773,7 +773,7 @@ Bool TypeHandlersParsingHandler::getThisIdentifierAndType(
     thisType.reset();
   } else {
       state->addNotice(
-        newSrdObj<Spp::Notices::InvalidHandlerStatementNotice>(Core::Ast::findSourceLocation(astNode))
+        newSObj<Spp::Notices::InvalidHandlerStatementNotice>(Core::Ast::findSourceLocation(astNode))
       );
       return false;
   }
@@ -892,7 +892,7 @@ Bool TypeHandlersParsingHandler::processNoBindModifier(
   auto def = this->findHandlerDefinition(state);
   Char const *op = def == 0 ? 0 : Spp::Ast::findOperationModifier(def);
   if (op == 0 || (SBSTR(op) != S("") && (SBSTR(op) != S("()") || def->getName() == S("()")))) {
-    state->addNotice(newSrdObj<Spp::Notices::InvalidNoBindHandlerNotice>(
+    state->addNotice(newSObj<Spp::Notices::InvalidNoBindHandlerNotice>(
       Core::Ast::findSourceLocation(modifierData.get())
     ));
     return true;
@@ -921,7 +921,7 @@ Bool TypeHandlersParsingHandler::processInjectionModifier(
   Char const *op = def == 0 ? 0 : Spp::Ast::findOperationModifier(def);
   auto subject = def == 0 ? 0 : def->getSubject().get();
   if (op == 0 || SBSTR(op) != S("") || subject == 0 || subject->isDerivedFrom<Spp::Ast::Template>()) {
-    state->addNotice(newSrdObj<Spp::Notices::InvalidInjectionHandlerNotice>(
+    state->addNotice(newSObj<Spp::Notices::InvalidInjectionHandlerNotice>(
       Core::Ast::findSourceLocation(modifierData.get())
     ));
     return true;
@@ -970,7 +970,7 @@ Bool TypeHandlersParsingHandler::processInlineModifier(
   }
   auto function = ti_cast<Spp::Ast::Function>(subject);
   if (function == 0 || function->getBody() == 0) {
-    state->addNotice(newSrdObj<Spp::Notices::InvalidInlineFunctionNotice>(
+    state->addNotice(newSObj<Spp::Notices::InvalidInlineFunctionNotice>(
       Core::Ast::findSourceLocation(modifierData.get())
     ));
     return true;

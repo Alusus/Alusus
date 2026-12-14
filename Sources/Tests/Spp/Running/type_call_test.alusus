@@ -103,7 +103,7 @@ Console.print("\n");
 class Text {
     def kind: Int;
 
-    handler this~init(t: ptr[array[Word[8]]], n: Int) {
+    handler this~init(t: ptr[array[word[8]]], n: Int) {
         this.kind = 1;
     }
 
@@ -117,7 +117,7 @@ class Text {
     }
 }
 
-within ptr[array[Word[8]]] handler this~cast[Text] {
+within ptr[array[word[8]]] handler this~cast[Text] {
     return Text(this, 1);
 }
 
@@ -127,7 +127,7 @@ func autoCast(v: ref[Text]) {
 
 func testCaster {
     Console.print("testCaster\n");
-    var p: ptr[array[Word[8]]] = "abc";
+    var p: ptr[array[word[8]]] = "abc";
     Console.print("%d\n", Text(p, 3).kind);
     def t: Text(p, 3);
     Console.print("%d\n", Text(t, 3));

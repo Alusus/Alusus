@@ -44,7 +44,7 @@ template<class CTYPE> class PlainList : public PlainListBase<CTYPE, TiObject>
 
   public: static SharedPtr<PlainList> create(std::initializer_list<CTYPE*> const &args)
   {
-    return newSrdObj<PlainList>(args);
+    return newSObj<PlainList>(args);
   }
 
 

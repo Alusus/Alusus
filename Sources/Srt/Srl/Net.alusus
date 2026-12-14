@@ -286,7 +286,7 @@ import "curl";
       func setOpt(curl: ptr[Curl], option: Int, parameter: ...any): Int;
 
       @expname[curl_easy_escape]
-      func escape(curl: ptr[Curl], url: ptr[array[Char]], urlSize: Int): ptr[array[Char]];
+      func escape(curl: ptr[Curl], url: CharsPtr, urlSize: Int): CharsPtr;
 
       @expname[curl_easy_perform]
       func perform(curl: ptr[Curl]): Int;
@@ -300,10 +300,10 @@ import "curl";
 
     class CurlSlist {
       @expname[curl_slist_append]
-      func append(curlSlist: ptr[CurlSlist], string: ptr[array[Char]]): ptr[CurlSlist];
+      func append(curlSlist: ptr[CurlSlist], string: CharsPtr): ptr[CurlSlist];
 
       @expname[Curl_slist_append_nodup]
-      func appendNodup(curlSlist: ptr[CurlSlist], string: ptr[array[Char]]): ptr[CurlSlist];
+      func appendNodup(curlSlist: ptr[CurlSlist], string: CharsPtr): ptr[CurlSlist];
 
       @expname[slist_get_last]
       func getLast(curlSlist: ptr[CurlSlist]): ptr[CurlSlist];
@@ -316,7 +316,7 @@ import "curl";
     };
 
     class ResponseContent {
-      def data: ptr[array[Word[8]]];
+      def data: CharsPtr;
       def size: Int;
     };
 
@@ -380,16 +380,16 @@ import "curl";
       def newSize: Int;
       newSize = (content~cnt.size + size * count)~cast[Int];
       if content~cnt.data == 0 {
-        content~cnt.data = Srl.Memory.alloc(newSize)~cast[ptr[array[Word[8]]]];
+        content~cnt.data = Srl.Memory.alloc(newSize)~cast[CharsPtr];
       } else {
-        content~cnt.data = Srl.Memory.realloc(content~cnt.data, newSize)~cast[ptr[array[Word[8]]]];
+        content~cnt.data = Srl.Memory.realloc(content~cnt.data, newSize)~cast[CharsPtr];
       };
       Srl.Memory.copy(content~cnt.data~cnt(content~cnt.size)~ptr, chunk, size * count);
       content~cnt.size = newSize;
       return (size * count)~cast[Int];
     };
 
-    func get(url: ptr[array[Char]], result: ptr[ptr], resultCount: ptr[Int]): Bool {
+    func get(url: CharsPtr, result: ptr[ptr], resultCount: ptr[Int]): Bool {
       def curlHandle: ptr[Curl];
       def resultCode: Int;
 
@@ -415,7 +415,7 @@ import "curl";
       if resultCode == CurlCode.OK {
         // Zero terminate the data.
         result~cnt = Srl.Memory.realloc(content.data, content.size + 1);
-        result~cnt~cast[ptr[array[Word[8]]]]~cnt(content.size) = 0;
+        result~cnt~cast[CharsPtr]~cnt(content.size) = 0;
         resultCount~cnt = content.size;
         return true;
       } else {
@@ -423,7 +423,7 @@ import "curl";
       };
     };
 
-    func get(url: ptr[array[Char]], filename: ptr[array[Char]]): Bool {
+    func get(url: CharsPtr, filename: CharsPtr): Bool {
       def curlHandle: ptr[Curl];
       def resultCode: Int;
 

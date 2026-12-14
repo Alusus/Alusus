@@ -70,7 +70,7 @@ template<class FT> class TiFunction : public TiCallee
 
   public: static SharedPtr<TiFunction<FT>> create(Fn const &f)
   {
-    return newSrdObj<TiFunction<FT>>(f);
+    return newSObj<TiFunction<FT>>(f);
   }
 
 }; // class
@@ -111,12 +111,12 @@ template<class FT> class TiFunctionOverride : public TiFunction<FT>
 
   public: static SharedPtr<TiFunctionOverride<FT>> create(Fn const &f)
   {
-    return newSrdObj<TiFunctionOverride<FT>>(f);
+    return newSObj<TiFunctionOverride<FT>>(f);
   }
 
   public: static SharedPtr<TiFunctionOverride<FT>> create(Fn const &f, SharedPtr<TiCallee> const &super)
   {
-    return newSrdObj<TiFunctionOverride<FT>>(f, super);
+    return newSObj<TiFunctionOverride<FT>>(f, super);
   }
 
 
@@ -175,7 +175,7 @@ template<class RT, class ...ARGS> class TiMethod<RT(ARGS...)> : public TiCallee
 
   public: static SharedPtr<TiMethod<RT(ARGS...)>> create(Fn f)
   {
-    return newSrdObj<TiMethod<RT(ARGS...)>>(f);
+    return newSObj<TiMethod<RT(ARGS...)>>(f);
   }
 
 }; // class
@@ -218,12 +218,12 @@ template<class RT, class ...ARGS> class TiMethodOverride<RT(ARGS...)> : public T
 
   public: static SharedPtr<TiMethodOverride<RT(ARGS...)>> create(Fn f)
   {
-    return newSrdObj<TiMethodOverride<RT(ARGS...)>>(f);
+    return newSObj<TiMethodOverride<RT(ARGS...)>>(f);
   }
 
   public: static SharedPtr<TiMethodOverride<RT(ARGS...)>> create(Fn f, SharedPtr<TiCallee> const &super)
   {
-    return newSrdObj<TiMethodOverride<RT(ARGS...)>>(f, super);
+    return newSObj<TiMethodOverride<RT(ARGS...)>>(f, super);
   }
 
 

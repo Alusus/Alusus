@@ -32,7 +32,7 @@ define void @__entry__2() {
   ret void
 }
 
-define void @"Main.start()=>(Void)"() {
+define void @"Main.start()=>(void)"() {
 "#block1":
   store i32 4, ptr @"!Main.MyType.y", align 4
   store i32 23, ptr @"!Main.MyType.t", align 4

@@ -36,7 +36,7 @@ define void @__entry__2() {
   ret void
 }
 
-define void @"Main.start()=>(Void)"() {
+define void @"Main.start()=>(void)"() {
 "#block1":
   %0 = call i64 (ptr, ...) @printf(ptr @"#anonymous0", ptr @"#anonymous1", ptr @"#anonymous2")
   %1 = call i64 (ptr, ...) @printf(ptr @"#anonymous3", i8 7, i8 30)

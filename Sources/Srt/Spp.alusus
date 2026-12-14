@@ -29,13 +29,13 @@
 
         @expname[Spp_GrammarMgr_addCustomCommand]
         handler this.addCustomCommand (
-            qualifier: ptr[array[Char]], grammarAst: ref[Node],
-            handler: ptr[func (Srl.SrdRef[Node]): Srl.SrdRef[Node]]
+            qualifier: CharsPtr, grammarAst: ref[Node],
+            handler: ptr[func (Srl.SRef[Node]): Srl.SRef[Node]]
         );
 
         @expname[Spp_GrammarMgr_addCustomGrammar]
         handler this.addCustomGrammar (
-            qualifier: ptr[array[Char]], baseQualifier: ptr[array[Char]], grammarAst: ref[Node]
+            qualifier: CharsPtr, baseQualifier: CharsPtr, grammarAst: ref[Node]
         );
     };
     def grammarMgr: ref[GrammarMgr];
@@ -83,17 +83,17 @@
 
         @expname[Spp_AstMgr_findModifier]
         handler this.findModifier(
-            modifiers: ref[Containing[Node]], kwd: ptr[array[Char]]
+            modifiers: ref[Containing[Node]], kwd: CharsPtr
         ): ref[Node];
 
         @expname[Spp_AstMgr_findModifierForElement]
         handler this.findModifierForElement(
-            element: ref[Node], kwd: ptr[array[Char]]
+            element: ref[Node], kwd: CharsPtr
         ): ref[Node];
 
         handler this.findModifierForElement (
             element: ref[Node],
-            kwd: ptr[array[Char]],
+            kwd: CharsPtr,
             kwdTranslations: ref[Map[String, String]]
         ): ref[Node] {
             def modifiers: ref[Containing[Node]](this.getModifiers(element));
@@ -242,27 +242,27 @@
         @expname[Spp_AstMgr_insertAst_shared]
         handler this.insertAst(
             element: ref[Node],
-            interpolations: ref[Map[String, SrdRef[Node]]]
+            interpolations: ref[Map[String, SRef[Node]]]
         ) => Word[1];
 
         @expname[Spp_AstMgr_buildAst_plain]
         handler this.buildAst(
             element: ref[Node],
             interpolations: ref[Map[String, ref[Node]]],
-            result: ref[SrdRef[Node]]
+            result: ref[SRef[Node]]
         ) => Word[1];
 
         @expname[Spp_AstMgr_buildAst_shared]
         handler this.buildAst(
             element: ref[Node],
-            interpolations: ref[Map[String, SrdRef[Node]]],
-            result: ref[SrdRef[Node]]
+            interpolations: ref[Map[String, SRef[Node]]],
+            result: ref[SRef[Node]]
         ) => Word[1];
 
         handler this.buildAst(
             tree: ref[Node], args: ref[Map[String, ref[Node]]]
-        ): SrdRef[Node] {
-            def result: SrdRef[Node];
+        ): SRef[Node] {
+            def result: SRef[Node];
             this.buildAst(tree, args, result);
             return result;
         }
@@ -290,7 +290,7 @@
 
         @expname[Spp_AstMgr_matchTemplateInstance]
         handler this.matchTemplateInstance(
-            template: ref[Spp.Ast.Template], templateInput: ref[Node], result: ref[SrdRef[Node]]
+            template: ref[Spp.Ast.Template], templateInput: ref[Node], result: ref[SRef[Node]]
         ) => Bool;
 
         @expname[Spp_AstMgr_isCastableTo]
@@ -304,8 +304,8 @@
         @expname[Spp_AstMgr_cloneAst]
         handler this.cloneAst(
             element: ref[Node], sourceLocationNode: ref[Node]
-        ): SrdRef[Node];
-        handler this.cloneAst(element: ref[Node]): SrdRef[Node] {
+        ): SRef[Node];
+        handler this.cloneAst(element: ref[Node]): SRef[Node] {
             return this.cloneAst(element, nullRef[Node]);
         }
 
@@ -323,13 +323,13 @@
 
         handler this.insertCopyHandlers(obj: ref[Node]) {
             var varNames: Array[String] = this.getClassVarNames(obj);
-            var assignments: SrdRef[Within] = newSrdObj[Within];
-            var assignmentsList: SrdRef[Core.Ast.List] = newSrdObj[Core.Ast.List];
+            var assignments: SRef[Within] = newSObj[Within];
+            var assignmentsList: SRef[Core.Ast.List] = newSObj[Core.Ast.List];
             MapContainerOf[assignments.obj, Node].setElement("subject", assignmentsList.obj);
             var assignContainer := DynContainerOf[assignmentsList.obj, Node];
             var i: Int;
             for i = 0, i < varNames.getLength(), ++i {
-                var payloadAssignment: SrdRef[Node] = Spp.astMgr.buildAst(
+                var payloadAssignment: SRef[Node] = Spp.astMgr.buildAst(
                     (ast this.varName~no_deref = value.varName),
                     AstTemplateMap().set(String("varName"), Identifier(varNames(i)))
                 );
@@ -395,11 +395,11 @@
 
         @expname[Spp_BuildMgr_buildObjectFileForElement]
         handler this.buildObjectFileForElement (
-            element: ref[Core.Ast.Node], filename: ptr[array[Word[8]]], targetTriple: ptr[array[Word[8]]],
+            element: ref[Core.Ast.Node], filename: CharsPtr, targetTriple: CharsPtr,
             optimize: Word[1]
         ) => Word[1];
         handler this.buildObjectFileForElement (
-            element: ref[Core.Ast.Node], filename: ptr[array[Word[8]]], targetTriple: ptr[array[Word[8]]]
+            element: ref[Core.Ast.Node], filename: CharsPtr, targetTriple: CharsPtr
         ) => Word[1] {
             return this.buildObjectFileForElement(element, filename, targetTriple, 0);
         }
@@ -411,7 +411,7 @@
 
         @expname[Spp_BuildMgr_raiseBuildNotice]
         handler this.raiseBuildNotice (
-            code: ptr[array[Word[8]]], severity: Int, astNode: ref[Node]
+            code: CharsPtr, severity: Int, astNode: ref[Node]
         );
     };
     def buildMgr: ref[BuildMgr];

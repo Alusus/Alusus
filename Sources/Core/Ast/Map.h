@@ -50,7 +50,7 @@ class Map : public SharedMapBase<Node, Node>
     std::initializer_list<Argument<ContentType>> const &elements,
     Bool useIndex
   ) {
-    return newSrdObj<Map>(attrs, elements, useIndex);
+    return newSObj<Map>(attrs, elements, useIndex);
   }
 
   public: virtual ~Map()

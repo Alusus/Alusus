@@ -1555,7 +1555,7 @@ variable are not affected by this limitation and are available regardless of the
 
 The `injection` modifier can also be used with read handlers (`handler this.prop: T`), including `as_ptr` ones, in which
 case the members of the value returned by the handler become available in the enclosing type. The handler can return
-any user type, whether by reference or by value (as in returning a `SrdRef`):
+any user type, whether by reference or by value (as in returning a `SRef`):
 
 ```
   class Outer {
@@ -1839,33 +1839,33 @@ For example, if we add 1 to a pointer to `Int`, the value of the pointer will in
 
 ### Literal Pointers
 
-String literals are of type `lptr[array[Word[8]]]` (a literal pointer), which is a pointer type that
+String literals are of type `lptr[array[word[8]]]` (a literal pointer), which is a pointer type that
 differs from `ptr` in one aspect: a literal pointer can be implicitly cast to a regular pointer, but a regular
 pointer can only be cast to a literal pointer explicitly. This allows distinguishing pointers to literal
 strings from other pointers, which makes it possible to automatically cast string literals to other types like
 `String` by defining custom casters on the literal pointer type (see `within` command).
 
 ```
-  func f1 (p: ptr[array[Word[8]]]) { ... }
-  func f2 (p: lptr[array[Word[8]]]) { ... }
+  func f1 (p: ptr[array[word[8]]]) { ... }
+  func f2 (p: lptr[array[word[8]]]) { ... }
 
-  var p: ptr[array[Word[8]]] = "abc"; // OK, literal pointers are implicitly cast to regular pointers.
+  var p: ptr[array[word[8]]] = "abc"; // OK, literal pointers are implicitly cast to regular pointers.
   f1("abc");                          // OK.
   f2("abc");                          // OK.
   f2(p);                              // Error, regular pointers are not implicitly cast to literal pointers.
-  f2(p~cast[lptr[array[Word[8]]]]);   // OK.
+  f2(p~cast[lptr[array[word[8]]]]);   // OK.
 ```
 
 Custom casters can be defined directly on the literal pointer type using `within`:
 
 ```
-  within lptr[array[Word[8]]] handler this~cast[String] return String(1, this);
+  within lptr[array[word[8]]] handler this~cast[String] return String(1, this);
   func printStr (s: String) { ... }
   printStr("Hello"); // The literal is automatically cast to String.
 ```
 
-The `Srl` library defines the aliases `CharsPtr` for `ptr[array[Word[8]]]` and `CharsLptr` for
-`lptr[array[Word[8]]]`. See the `String` class in the Srl reference for how string literals and `CharsPtr`
+The `Srl` library defines the aliases `CharsPtr` for `ptr[array[word[8]]]` and `CharsLptr` for
+`lptr[array[word[8]]]`. See the `String` class in the Srl reference for how string literals and `CharsPtr`
 differ when cast to `String`.
 
 ## References
@@ -2688,7 +2688,7 @@ the following forms:
 ```
 
 The qualifier is either a single identifier, a list of identifiers separated by dots, or a template
-instance like `lptr[array[Word[8]]]`. The statements are added
+instance like `lptr[array[word[8]]]`. The statements are added
 to the scope that the qualifier points to, as shown in the next example:
 
 ```

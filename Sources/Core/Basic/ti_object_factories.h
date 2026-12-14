@@ -140,7 +140,7 @@ template<class T> TiObjectFactory* getTiObjectFactory()
     },
     []()->SharedPtr<TiObject>
     {
-      return newSrdObj<T>();
+      return newSObj<T>();
     },
     [](TiObject *p)->void
     {
@@ -163,7 +163,7 @@ template<class T> ObjTiInterfaceFactory* getObjTiInterfaceFactory()
     },
     [](TiObject *owner)->SharedPtr<ObjTiInterface>
     {
-      return newSrdObj<T>(owner);
+      return newSObj<T>(owner);
     }
   );
 }

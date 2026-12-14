@@ -35,23 +35,23 @@ void LibraryGateway::initialize(Main::RootManager *manager)
   Ast::VarInitMode::getTypeInfo();
 
   // Create AST helpers.
-  this->nodePathResolver = newSrdObj<Ast::NodePathResolver>();
-  this->astHelper = newSrdObj<Ast::Helper>(manager, this->nodePathResolver.get());
-  this->calleeTracer = newSrdObj<Ast::CalleeTracer>(this->astHelper.get());
+  this->nodePathResolver = newSObj<Ast::NodePathResolver>();
+  this->astHelper = newSObj<Ast::Helper>(manager, this->nodePathResolver.get());
+  this->calleeTracer = newSObj<Ast::CalleeTracer>(this->astHelper.get());
 
   // Create global repos.
-  this->astNodeRepo = newSrdObj<SharedList<Core::Ast::Node>>();
-  this->globalItemRepo = newSrdObj<CodeGen::GlobalItemRepo>();
+  this->astNodeRepo = newSObj<SharedList<Core::Ast::Node>>();
+  this->globalItemRepo = newSObj<CodeGen::GlobalItemRepo>();
 
   // Create the generator.
-  this->typeGenerator = newSrdObj<CodeGen::TypeGenerator>(this->astHelper.get());
-  this->expressionGenerator = newSrdObj<CodeGen::ExpressionGenerator>(
+  this->typeGenerator = newSObj<CodeGen::TypeGenerator>(this->astHelper.get());
+  this->expressionGenerator = newSObj<CodeGen::ExpressionGenerator>(
     this->astHelper.get(),
     this->calleeTracer.get(),
     this->astNodeRepo.get()
   );
-  this->commandGenerator = newSrdObj<CodeGen::CommandGenerator>(this->astHelper.get());
-  this->generator = newSrdObj<CodeGen::Generator>(
+  this->commandGenerator = newSObj<CodeGen::CommandGenerator>(this->astHelper.get());
+  this->generator = newSObj<CodeGen::Generator>(
     manager,
     this->astHelper.get(),
     this->calleeTracer.get(),
@@ -67,7 +67,7 @@ void LibraryGateway::initialize(Main::RootManager *manager)
   llvm::InitializeAllAsmPrinters();
   llvm::InitializeAllAsmParsers();
 
-  this->buildManager = newSrdObj<BuildManager>(
+  this->buildManager = newSObj<BuildManager>(
     manager,
     this->astHelper.get(),
     this->generator.get(),
@@ -76,7 +76,7 @@ void LibraryGateway::initialize(Main::RootManager *manager)
 
   this->astHelper->setExpressionComputation(this->buildManager.ti_cast_get<ExpressionComputation>());
 
-  this->astProcessor = newSrdObj<CodeGen::AstProcessor>(
+  this->astProcessor = newSObj<CodeGen::AstProcessor>(
     this->astHelper.get(),
     this->calleeTracer.get(),
     this->buildManager.ti_cast_get<Executing>(),
@@ -87,18 +87,18 @@ void LibraryGateway::initialize(Main::RootManager *manager)
   this->typeGenerator->setAstProcessor(this->astProcessor.get());
 
   // Add the grammar.
-  this->grammarFactory = newSrdObj<Grammar::SppFactory>();
+  this->grammarFactory = newSObj<Grammar::SppFactory>();
   this->grammarFactory->setRootManager(manager);
   this->grammarFactory->createGrammar();
 
   // Prepare run-time objects.
-  this->rtGrammarMgr = newSrdObj<Rt::GrammarMgr>(manager, this->grammarFactory.get());
-  this->rtAstMgr = newSrdObj<Rt::AstMgr>();
+  this->rtGrammarMgr = newSObj<Rt::GrammarMgr>(manager, this->grammarFactory.get());
+  this->rtAstMgr = newSObj<Rt::AstMgr>();
   this->rtAstMgr->setAstHelper(this->astHelper.get());
   this->rtAstMgr->setExpressionComputation(this->buildManager.ti_cast_get<ExpressionComputation>());
   this->rtAstMgr->setRootManager(manager);
   this->rtAstMgr->setAstProcessor(this->astProcessor.get());
-  this->rtBuildMgr = newSrdObj<Rt::BuildMgr>(manager, this->buildManager.get());
+  this->rtBuildMgr = newSObj<Rt::BuildMgr>(manager, this->buildManager.get());
 
   // Extend Core singletons.
   SeekerExtension::extend(manager->getSeeker(), this->astHelper);
@@ -150,11 +150,11 @@ void LibraryGateway::createBuiltInTypes(Core::Main::RootManager *manager)
   SharedPtr<Ast::Template> tmplt;
 
   // Void
-  identifier.setValue(S("Void"));
+  identifier.setValue(S("void"));
   manager->getSeeker()->doSet(&identifier, root, Ast::VoidType::create().get());
 
   // Null
-  identifier.setValue(S("Null"));
+  identifier.setValue(S("null_type")); // named null_type so that it doesn't conflict with `null` value.
   manager->getSeeker()->doSet(
     &identifier, root,
     Ast::IntegerType::create({
@@ -167,37 +167,37 @@ void LibraryGateway::createBuiltInTypes(Core::Main::RootManager *manager)
   auto defaultIntBitCount = Core::Ast::IntegerLiteral::create({{ S("value"), TiStr(S("32")) }});
   tmplt = Ast::Template::create();
   tmplt->setVarDefs(Core::Ast::List::create({}, {
-    newSrdObj<Ast::TemplateVarDef>(S("bitCount"), Ast::TemplateVarType::INTEGER, defaultIntBitCount)
+    newSObj<Ast::TemplateVarDef>(S("bitCount"), Ast::TemplateVarType::INTEGER, defaultIntBitCount)
   }));
   tmplt->setBody(Ast::IntegerType::create({ { S("withSign"), TiBool(true) } }));
-  identifier.setValue(S("Int"));
+  identifier.setValue(S("int"));
   manager->getSeeker()->doSet(&identifier, root, tmplt.get());
 
   // Word
   auto defaultWordBitCount = Core::Ast::IntegerLiteral::create({{ S("value"), TiStr(S("32")) }});
   tmplt = Ast::Template::create();
   tmplt->setVarDefs(Core::Ast::List::create({}, {
-    newSrdObj<Ast::TemplateVarDef>(S("bitCount"), Ast::TemplateVarType::INTEGER, defaultWordBitCount)
+    newSObj<Ast::TemplateVarDef>(S("bitCount"), Ast::TemplateVarType::INTEGER, defaultWordBitCount)
   }));
   tmplt->setBody(Ast::IntegerType::create({ { S("withSign"), TiBool(false) } }));
-  identifier.setValue(S("Word"));
+  identifier.setValue(S("word"));
   manager->getSeeker()->doSet(&identifier, root, tmplt.get());
 
   // Float
   auto defaultFloatBitCount = Core::Ast::IntegerLiteral::create({{ S("value"), TiStr(S("32")) }});
   tmplt = Ast::Template::create();
   tmplt->setVarDefs(Core::Ast::List::create({}, {
-    newSrdObj<Ast::TemplateVarDef>(S("bitCount"), Ast::TemplateVarType::INTEGER, defaultFloatBitCount)
+    newSObj<Ast::TemplateVarDef>(S("bitCount"), Ast::TemplateVarType::INTEGER, defaultFloatBitCount)
   }));
   tmplt->setBody(Ast::FloatType::create());
-  identifier.setValue(S("Float"));
+  identifier.setValue(S("float"));
   manager->getSeeker()->doSet(&identifier, root, tmplt.get());
 
   // ptr
   tmplt = Ast::Template::create();
   auto defaultPtrType = Core::Ast::Identifier::create({{ S("value"), TiStr(S("Void")) }});
   tmplt->setVarDefs(Core::Ast::List::create({}, {
-    newSrdObj<Ast::TemplateVarDef>(S("type"), Ast::TemplateVarType::TYPE, defaultPtrType)
+    newSObj<Ast::TemplateVarDef>(S("type"), Ast::TemplateVarType::TYPE, defaultPtrType)
   }));
   tmplt->setBody(Ast::PointerType::create());
   identifier.setValue(S("ptr"));
@@ -206,7 +206,7 @@ void LibraryGateway::createBuiltInTypes(Core::Main::RootManager *manager)
   // lptr
   tmplt = Ast::Template::create();
   tmplt->setVarDefs(Core::Ast::List::create({}, {
-    newSrdObj<Ast::TemplateVarDef>(S("type"), Ast::TemplateVarType::TYPE, defaultPtrType)
+    newSObj<Ast::TemplateVarDef>(S("type"), Ast::TemplateVarType::TYPE, defaultPtrType)
   }));
   tmplt->setBody(Ast::PointerType::create({ { S("mode"), Ast::PointerMode(Ast::PointerMode::LITERAL) } }));
   identifier.setValue(S("lptr"));
@@ -215,7 +215,7 @@ void LibraryGateway::createBuiltInTypes(Core::Main::RootManager *manager)
   // ref
   tmplt = Ast::Template::create();
   tmplt->setVarDefs(Core::Ast::List::create({}, {
-    newSrdObj<Ast::TemplateVarDef>(S("type"), Ast::TemplateVarType::TYPE)
+    newSObj<Ast::TemplateVarDef>(S("type"), Ast::TemplateVarType::TYPE)
   }));
   tmplt->setBody(Ast::ReferenceType::create({ { S("mode"), Ast::ReferenceMode(Ast::ReferenceMode::EXPLICIT) } }));
   identifier.setValue(S("ref"));
@@ -224,7 +224,7 @@ void LibraryGateway::createBuiltInTypes(Core::Main::RootManager *manager)
   // temp_ref
   tmplt = Ast::Template::create();
   tmplt->setVarDefs(Core::Ast::List::create({}, {
-    newSrdObj<Ast::TemplateVarDef>(S("type"), Ast::TemplateVarType::TYPE)
+    newSObj<Ast::TemplateVarDef>(S("type"), Ast::TemplateVarType::TYPE)
   }));
   tmplt->setBody(Ast::ReferenceType::create({ { S("mode"), Ast::ReferenceMode(Ast::ReferenceMode::TEMP_EXPLICIT) } }));
   identifier.setValue(S("temp_ref"));
@@ -233,7 +233,7 @@ void LibraryGateway::createBuiltInTypes(Core::Main::RootManager *manager)
   // iref
   tmplt = Ast::Template::create();
   tmplt->setVarDefs(Core::Ast::List::create({}, {
-    newSrdObj<Ast::TemplateVarDef>(S("type"), Ast::TemplateVarType::TYPE)
+    newSObj<Ast::TemplateVarDef>(S("type"), Ast::TemplateVarType::TYPE)
   }));
   tmplt->setBody(Ast::ReferenceType::create({ { S("mode"), Ast::ReferenceMode(Ast::ReferenceMode::IMPLICIT) } }));
   identifier.setValue(S("iref"));
@@ -242,7 +242,7 @@ void LibraryGateway::createBuiltInTypes(Core::Main::RootManager *manager)
   // ndref
   tmplt = Ast::Template::create();
   tmplt->setVarDefs(Core::Ast::List::create({}, {
-    newSrdObj<Ast::TemplateVarDef>(S("type"), Ast::TemplateVarType::TYPE)
+    newSObj<Ast::TemplateVarDef>(S("type"), Ast::TemplateVarType::TYPE)
   }));
   tmplt->setBody(Ast::ReferenceType::create({ { S("mode"), Ast::ReferenceMode(Ast::ReferenceMode::NO_DEREF) } }));
   identifier.setValue(S("ndref"));
@@ -252,8 +252,8 @@ void LibraryGateway::createBuiltInTypes(Core::Main::RootManager *manager)
   auto defaultArraySize = Core::Ast::IntegerLiteral::create({{ S("value"), TiStr(S("1")) }});
   tmplt = Ast::Template::create();
   tmplt->setVarDefs(Core::Ast::List::create({}, {
-    newSrdObj<Ast::TemplateVarDef>(S("type"), Ast::TemplateVarType::TYPE),
-    newSrdObj<Ast::TemplateVarDef>(S("size"), Ast::TemplateVarType::INTEGER, defaultArraySize)
+    newSObj<Ast::TemplateVarDef>(S("type"), Ast::TemplateVarType::TYPE),
+    newSObj<Ast::TemplateVarDef>(S("size"), Ast::TemplateVarType::INTEGER, defaultArraySize)
   }));
   tmplt->setBody(Ast::ArrayType::create());
   identifier.setValue(S("array"));
@@ -266,19 +266,19 @@ void LibraryGateway::removeBuiltInTypes(Core::Main::RootManager *manager)
   Core::Ast::Identifier identifier;
   auto root = manager->getRootScope().get();
 
-  identifier.setValue(S("Void"));
+  identifier.setValue(S("void"));
   manager->getSeeker()->tryRemove(&identifier, root);
 
-  identifier.setValue(S("Null"));
+  identifier.setValue(S("null_type"));
   manager->getSeeker()->tryRemove(&identifier, root);
 
-  identifier.setValue(S("Int"));
+  identifier.setValue(S("int"));
   manager->getSeeker()->tryRemove(&identifier, root);
 
-  identifier.setValue(S("Word"));
+  identifier.setValue(S("word"));
   manager->getSeeker()->tryRemove(&identifier, root);
 
-  identifier.setValue(S("Float"));
+  identifier.setValue(S("float"));
   manager->getSeeker()->tryRemove(&identifier, root);
 
   identifier.setValue(S("ptr"));
@@ -319,10 +319,10 @@ void LibraryGateway::createGlobalDefs(Core::Main::RootManager *manager)
 
   Str src = S(R"SRC(
     module Process {
-      def argCount: Int;
-      def args: lptr[array[lptr[array[Word[8]]]]];
-      def optionCount: Int;
-      def options: lptr[array[lptr[array[Word[8]]]]];
+      def argCount: int;
+      def args: lptr[array[lptr[array[word[8]]]]];
+      def optionCount: int;
+      def options: lptr[array[lptr[array[word[8]]]]];
       def language: ")SRC");
   src += language;
   src += S(R"SRC(";

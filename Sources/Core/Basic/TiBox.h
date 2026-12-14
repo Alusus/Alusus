@@ -47,7 +47,7 @@ template<class CTYPE, class PTYPE=TiObject> class TiBox : public PTYPE
 
   public: static SharedPtr<TiBox<CTYPE, PTYPE>> create(CTYPE const &o)
   {
-    return newSrdObj<TiBox<CTYPE, PTYPE>>(o);
+    return newSObj<TiBox<CTYPE, PTYPE>>(o);
   }
 
 

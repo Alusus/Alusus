@@ -25,8 +25,8 @@ target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:
 define void @"test()"() {
 "#block0":
   %a = alloca %A, align 4
-  call void @"A.setI(ref[A],Int[32])"(ptr %a, i32 10)
-  call void @"A.setI2(ref[A],Int[32])"(ptr %a, i32 10)
+  call void @"A.setI(ref[A],int[32])"(ptr %a, i32 10)
+  call void @"A.setI2(ref[A],int[32])"(ptr %a, i32 10)
   call void @"A.print(ref[A])"(ptr %a)
   %b = alloca %B, align 8
   call void @"B.~init(ref[B])"(ptr %b)
@@ -59,11 +59,11 @@ define void @"test()"() {
   %11 = load %A, ptr %10, align 4
   %12 = call ptr @"getARef()=>(ref[A])"()
   %c = alloca %C, align 4
-  call void @"C.setI(ref[C],Int[32])"(ptr %c, i32 10)
+  call void @"C.setI(ref[C],int[32])"(ptr %c, i32 10)
   ret void
 }
 
-define void @"A.setI(ref[A],Int[32])"(ptr %this, i32 %i) {
+define void @"A.setI(ref[A],int[32])"(ptr %this, i32 %i) {
 "#block1":
   %this1 = alloca ptr, align 8
   store ptr %this, ptr %this1, align 8
@@ -76,7 +76,7 @@ define void @"A.setI(ref[A],Int[32])"(ptr %this, i32 %i) {
   ret void
 }
 
-define void @"A.setI2(ref[A],Int[32])"(ptr %this, i32 %i) {
+define void @"A.setI2(ref[A],int[32])"(ptr %this, i32 %i) {
 "#block2":
   %this1 = alloca ptr, align 8
   store ptr %this, ptr %this1, align 8
@@ -172,7 +172,7 @@ define ptr @"getBRef()=>(ref[B])"() {
   ret ptr @"!getBRef()=>(ref[B]).b"
 }
 
-define void @"C.setI(ref[C],Int[32])"(ptr %this, i32 %i) {
+define void @"C.setI(ref[C],int[32])"(ptr %this, i32 %i) {
 "#block14":
   %this1 = alloca ptr, align 8
   store ptr %this, ptr %this1, align 8

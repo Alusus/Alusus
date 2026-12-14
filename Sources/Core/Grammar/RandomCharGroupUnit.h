@@ -55,7 +55,7 @@ class RandomCharGroupUnit : public CharGroupUnit
 
   public: static SharedPtr<RandomCharGroupUnit> create(Char const *list=0)
   {
-    return newSrdObj<RandomCharGroupUnit>(list);
+    return newSObj<RandomCharGroupUnit>(list);
   }
 
 

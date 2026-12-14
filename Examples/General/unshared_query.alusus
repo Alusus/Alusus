@@ -16,7 +16,7 @@ import "compiler";
 use Srl;
 use Core.Basic;
 use Core.Ast;
-def AstNodeSrdRef: alias SrdRef[Core.Ast.Node];
+def AstNodeSRef: alias SRef[Core.Ast.Node];
 
 // Returns the text of an identifier or a literal.
 func getNodeText (obj: ref[Core.Ast.Node]): String {
@@ -72,7 +72,7 @@ func storeCondition (clause: String) {
     }
 
     // Build the definition.
-    def definition: AstNodeSrdRef;
+    def definition: AstNodeSRef;
     if !Spp.astMgr.buildAst(
         ast { def condition: sql },
         Map[String, ref[Core.Ast.Node]]().set(String("sql"), StringLiteral(clause.buf)),

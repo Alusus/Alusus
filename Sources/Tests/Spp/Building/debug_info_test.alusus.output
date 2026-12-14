@@ -5,7 +5,7 @@ target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:
 
 %LlvmGlobalCtorDtor = type { i32, ptr, ptr }
 %Main_Point = type { i32, i32, ptr }
-%Main_Box_Int_32__ = type { i32 }
+%Main_Box_int_32__ = type { i32 }
 
 @"!Main.fromMain" = global i32 0, !dbg !0
 @"!fromLib" = global i32 0, !dbg !5
@@ -20,12 +20,12 @@ define void @__entry__2() {
 
 declare i64 @printf(ptr, ...)
 
-define i32 @"Main.mainInit()=>(Int[32])"() !dbg !12 {
+define i32 @"Main.mainInit()=>(int[32])"() !dbg !12 {
 "#block1":
   ret i32 7, !dbg !15
 }
 
-define i32 @"Main.add(Int[32],Int[32])=>(Int[32])"(i32 %a, i32 %b) !dbg !17 {
+define i32 @"Main.add(int[32],int[32])=>(int[32])"(i32 %a, i32 %b) !dbg !17 {
 "#block2":
   %a1 = alloca i32, align 4, !dbg !23
   call void @llvm.dbg.declare(metadata ptr %a1, metadata !21, metadata !DIExpression()), !dbg !24
@@ -42,7 +42,7 @@ define i32 @"Main.add(Int[32],Int[32])=>(Int[32])"(i32 %a, i32 %b) !dbg !17 {
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
 declare void @llvm.dbg.declare(metadata, metadata, metadata) #0
 
-define i32 @"Main.scopes(Int[32],ref[Main.Point])=>(Int[32])"(i32 %n, ptr %p) !dbg !28 {
+define i32 @"Main.scopes(int[32],ref[Main.Point])=>(int[32])"(i32 %n, ptr %p) !dbg !28 {
 "#block3":
   %n1 = alloca i32, align 4, !dbg !50
   call void @llvm.dbg.declare(metadata ptr %n1, metadata !38, metadata !DIExpression()), !dbg !51
@@ -98,9 +98,9 @@ define i32 @"Main.scopes(Int[32],ref[Main.Point])=>(Int[32])"(i32 %n, ptr %p) !d
   store i32 %19, ptr %result, align 4, !dbg !68
   %20 = load i32, ptr @"!fromLib", align 4, !dbg !69
   %21 = load i32, ptr @"!Main.fromMain", align 4, !dbg !69
-  %22 = call i32 @"Main.add(Int[32],Int[32])=>(Int[32])"(i32 %20, i32 %21), !dbg !70
+  %22 = call i32 @"Main.add(int[32],int[32])=>(int[32])"(i32 %20, i32 %21), !dbg !70
   %23 = load i32, ptr %result, align 4, !dbg !70
-  %24 = call i32 @"Main.add(Int[32],Int[32])=>(Int[32])"(i32 %23, i32 %22), !dbg !71
+  %24 = call i32 @"Main.add(int[32],int[32])=>(int[32])"(i32 %23, i32 %22), !dbg !71
   store i32 %24, ptr %result, align 4, !dbg !71
   %25 = load i32, ptr %result, align 4, !dbg !72
   ret i32 %25, !dbg !72
@@ -108,33 +108,33 @@ define i32 @"Main.scopes(Int[32],ref[Main.Point])=>(Int[32])"(i32 %n, ptr %p) !d
 
 define void @__constructor__1() !dbg !73 {
 "#block7":
-  %0 = call i32 @"libInit()=>(Int[32])"(), !dbg !76
+  %0 = call i32 @"libInit()=>(int[32])"(), !dbg !76
   store i32 %0, ptr @"!fromLib", align 4, !dbg !76
-  %1 = call i32 @"Main.mainInit()=>(Int[32])"(), !dbg !77
+  %1 = call i32 @"Main.mainInit()=>(int[32])"(), !dbg !77
   store i32 %1, ptr @"!Main.fromMain", align 4, !dbg !77
   ret void, !dbg !77
 }
 
-define i32 @"libInit()=>(Int[32])"() !dbg !79 {
+define i32 @"libInit()=>(int[32])"() !dbg !79 {
 "#block8":
   ret i32 5, !dbg !80
 }
 
-define void @"Main.start()=>(Void)"() !dbg !82 {
+define void @"Main.start()=>(void)"() !dbg !82 {
 "#block9":
   %pt = alloca %Main_Point, align 8, !dbg !90
   call void @llvm.dbg.declare(metadata ptr %pt, metadata !84, metadata !DIExpression()), !dbg !90
-  %box = alloca %Main_Box_Int_32__, align 4, !dbg !91
+  %box = alloca %Main_Box_int_32__, align 4, !dbg !91
   call void @llvm.dbg.declare(metadata ptr %box, metadata !86, metadata !DIExpression()), !dbg !91
-  %0 = getelementptr %Main_Box_Int_32__, ptr %box, i32 0, i32 0, !dbg !92
+  %0 = getelementptr %Main_Box_int_32__, ptr %box, i32 0, i32 0, !dbg !92
   store i32 4, ptr %0, align 4, !dbg !92
-  %1 = call i32 @"Main.scopes(Int[32],ref[Main.Point])=>(Int[32])"(i32 5, ptr %pt), !dbg !93
-  %2 = call i32 @"Main.Box[Int[32]].twice(ref[Main.Box[Int[32]]])=>(Int[32])"(ptr %box), !dbg !94
+  %1 = call i32 @"Main.scopes(int[32],ref[Main.Point])=>(int[32])"(i32 5, ptr %pt), !dbg !93
+  %2 = call i32 @"Main.Box[int[32]].twice(ref[Main.Box[int[32]]])=>(int[32])"(ptr %box), !dbg !94
   %3 = call i64 (ptr, ...) @printf(ptr @"#anonymous0", i32 %1, i32 %2), !dbg !95
   ret void, !dbg !95
 }
 
-define i32 @"Main.Box[Int[32]].twice(ref[Main.Box[Int[32]]])=>(Int[32])"(ptr %this) !dbg !96 {
+define i32 @"Main.Box[int[32]].twice(ref[Main.Box[int[32]]])=>(int[32])"(ptr %this) !dbg !96 {
 "#block10":
   %this1 = alloca ptr, align 8, !dbg !104
   call void @llvm.dbg.declare(metadata ptr %this1, metadata !101, metadata !DIExpression()), !dbg !105
@@ -142,7 +142,7 @@ define i32 @"Main.Box[Int[32]].twice(ref[Main.Box[Int[32]]])=>(Int[32])"(ptr %th
   %x = alloca i32, align 4, !dbg !106
   call void @llvm.dbg.declare(metadata ptr %x, metadata !102, metadata !DIExpression()), !dbg !106
   %0 = load ptr, ptr %this1, align 8, !dbg !106
-  %1 = getelementptr %Main_Box_Int_32__, ptr %0, i32 0, i32 0, !dbg !106
+  %1 = getelementptr %Main_Box_int_32__, ptr %0, i32 0, i32 0, !dbg !106
   %2 = load i32, ptr %1, align 4, !dbg !106
   store i32 %2, ptr %x, align 4, !dbg !106
   %3 = load i32, ptr %x, align 4, !dbg !107
@@ -243,7 +243,7 @@ attributes #0 = { nocallback nofree nosync nounwind speculatable willreturn memo
 !84 = !DILocalVariable(name: "pt", scope: !85, file: !9, line: 65, type: !32)
 !85 = distinct !DILexicalBlock(scope: !82, file: !9, line: 65, column: 5)
 !86 = !DILocalVariable(name: "box", scope: !85, file: !9, line: 66, type: !87)
-!87 = !DICompositeType(tag: DW_TAG_structure_type, name: "Main_Box_Int_32__", size: 32, align: 32, elements: !88)
+!87 = !DICompositeType(tag: DW_TAG_structure_type, name: "Main_Box_int_32__", size: 32, align: 32, elements: !88)
 !88 = !{!89}
 !89 = !DIDerivedType(tag: DW_TAG_member, name: "v", scope: !87, baseType: !8, size: 32, align: 32)
 !90 = !DILocation(line: 65, column: 5, scope: !85)
@@ -252,7 +252,7 @@ attributes #0 = { nocallback nofree nosync nounwind speculatable willreturn memo
 !93 = !DILocation(line: 68, column: 22, scope: !85)
 !94 = !DILocation(line: 68, column: 37, scope: !85)
 !95 = !DILocation(line: 68, column: 5, scope: !85)
-!96 = distinct !DISubprogram(name: "Main.Box[Int[32]].twice", scope: !9, file: !9, line: 25, type: !97, scopeLine: 25, spFlags: DISPFlagDefinition, unit: !2, retainedNodes: !100)
+!96 = distinct !DISubprogram(name: "Main.Box[int[32]].twice", scope: !9, file: !9, line: 25, type: !97, scopeLine: 25, spFlags: DISPFlagDefinition, unit: !2, retainedNodes: !100)
 !97 = !DISubroutineType(types: !98)
 !98 = !{!8, !99}
 !99 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !87, size: 64)

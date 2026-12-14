@@ -36,23 +36,23 @@ void StandardFactory::createGrammar(
   this->constTokenId = ID_GENERATOR->getId(S("CONSTTOKEN"));
 
   // Instantiate handlers.
-  this->stringLiteralHandler = newSrdObj<StringLiteralTokenizingHandler>(
+  this->stringLiteralHandler = newSObj<StringLiteralTokenizingHandler>(
     StringLiteralTokenizingHandler::OuterQuoteType::DOUBLE
   );
-  this->charLiteralHandler = newSrdObj<StringLiteralTokenizingHandler>(
+  this->charLiteralHandler = newSObj<StringLiteralTokenizingHandler>(
     StringLiteralTokenizingHandler::OuterQuoteType::SINGLE
   );
-  this->constTokenHandler = newSrdObj<ConstTokenizingHandler>(this->constTokenId);
-  this->identifierTokenHandler = newSrdObj<IdentifierTokenizingHandler>();
-  this->parsingHandler = newSrdObj<GenericParsingHandler>();
-  this->statementParsingHandler = newSrdObj<StatementParsingHandler>();
-  this->importHandler = newSrdObj<ImportParsingHandler>(root);
-  this->dumpAstParsingHandler = newSrdObj<DumpAstParsingHandler>(root);
-  this->leadingModifierHandler = newSrdObj<ModifierParsingHandler>(true);
-  this->trailingModifierHandler = newSrdObj<ModifierParsingHandler>(false);
-  this->doCommandParsingHandler = newSrdObj<GenericCommandParsingHandler>(S("do"));
-  this->scopeParsingHandler = newSrdObj<ScopeParsingHandler<Ast::Scope>>(root->getSeeker());
-  this->rootScopeParsingHandler = newSrdObj<RootScopeParsingHandler>(root->getRootScopeHandler());
+  this->constTokenHandler = newSObj<ConstTokenizingHandler>(this->constTokenId);
+  this->identifierTokenHandler = newSObj<IdentifierTokenizingHandler>();
+  this->parsingHandler = newSObj<GenericParsingHandler>();
+  this->statementParsingHandler = newSObj<StatementParsingHandler>();
+  this->importHandler = newSObj<ImportParsingHandler>(root);
+  this->dumpAstParsingHandler = newSObj<DumpAstParsingHandler>(root);
+  this->leadingModifierHandler = newSObj<ModifierParsingHandler>(true);
+  this->trailingModifierHandler = newSObj<ModifierParsingHandler>(false);
+  this->doCommandParsingHandler = newSObj<GenericCommandParsingHandler>(S("do"));
+  this->scopeParsingHandler = newSObj<ScopeParsingHandler<Ast::Scope>>(root->getSeeker());
+  this->rootScopeParsingHandler = newSObj<RootScopeParsingHandler>(root->getRootScopeHandler());
 
   // Create lexer definitions.
   this->set(S("root.LexerDefs"), LexerModule::create({}));
@@ -237,7 +237,7 @@ void StandardFactory::createTokenDefinitions()
           })}
         }),
         MultiplyTerm::create({
-          {S("max"), newSrdObj<TiInt>(1)}
+          {S("max"), newSObj<TiInt>(1)}
         }, {
           {S("term"), AlternateTerm::create({}, {
             {S("terms"), List::create({}, {
@@ -248,7 +248,7 @@ void StandardFactory::createTokenDefinitions()
           })}
         }),
         MultiplyTerm::create({
-          {S("max"), newSrdObj<TiInt>(1)}
+          {S("max"), newSObj<TiInt>(1)}
           }, {
           {S("term"), ConcatTerm::create({}, {
             {S("terms"), List::create({}, {
@@ -270,7 +270,7 @@ void StandardFactory::createTokenDefinitions()
   // @inner DecIntLiteral : trule as { DecDigit*(1,endless) };
   this->set(S("root.LexerDefs.DecIntLiteral"), SymbolDefinition::create({}, {
     {S("term"), MultiplyTerm::create({
-      {S("min"), newSrdObj<TiInt>(1)}
+      {S("min"), newSObj<TiInt>(1)}
     }, {
       {S("term"), CharGroupTerm::create({{ S("charGroupReference"), PARSE_REF(S("module.DecDigit")) }})}
     })}
@@ -288,7 +288,7 @@ void StandardFactory::createTokenDefinitions()
           })}
         }),
         MultiplyTerm::create({
-          {S("min"), newSrdObj<TiInt>(1)}
+          {S("min"), newSObj<TiInt>(1)}
         }, {
           {S("term"), CharGroupTerm::create({{ S("charGroupReference"), PARSE_REF(S("module.BinDigit")) }})}
         })
@@ -308,7 +308,7 @@ void StandardFactory::createTokenDefinitions()
           })}
         }),
         MultiplyTerm::create({
-          {S("min"), newSrdObj<TiInt>(1)}
+          {S("min"), newSObj<TiInt>(1)}
         }, {
           {S("term"), CharGroupTerm::create({{ S("charGroupReference"), PARSE_REF(S("module.OctDigit")) }})}
         })
@@ -329,7 +329,7 @@ void StandardFactory::createTokenDefinitions()
           })}
         }),
         MultiplyTerm::create({
-          {S("min"), newSrdObj<TiInt>(1)}
+          {S("min"), newSObj<TiInt>(1)}
         }, {
           {S("term"), CharGroupTerm::create({{ S("charGroupReference"), PARSE_REF(S("module.HexDigit")) }})}
         })
@@ -351,7 +351,7 @@ void StandardFactory::createTokenDefinitions()
         ConcatTerm::create({}, {
           {S("terms"), List::create({}, {
             MultiplyTerm::create({
-              {S("min"), newSrdObj<TiInt>(1)}
+              {S("min"), newSObj<TiInt>(1)}
             }, {
               {S("term"), CharGroupTerm::create({{ S("charGroupReference"), PARSE_REF(S("module.DecDigit")) }})}
             }),
@@ -361,13 +361,13 @@ void StandardFactory::createTokenDefinitions()
         ConcatTerm::create({}, {
           {S("terms"), List::create({}, {
             MultiplyTerm::create({
-              {S("min"), newSrdObj<TiInt>(1)}
+              {S("min"), newSObj<TiInt>(1)}
             }, {
               {S("term"), CharGroupTerm::create({{ S("charGroupReference"), PARSE_REF(S("module.DecDigit")) }})}
             }),
             ReferenceTerm::create({{ S("reference"), PARSE_REF(S("module.FloatExponent")) }}),
             MultiplyTerm::create({
-              {S("max"), newSrdObj<TiInt>(1)}
+              {S("max"), newSObj<TiInt>(1)}
             }, {
               {S("term"), ReferenceTerm::create({{ S("reference"), PARSE_REF(S("module.FloatPostfix")) }})}
             })
@@ -380,17 +380,17 @@ void StandardFactory::createTokenDefinitions()
             }),
             ConstTerm::create({{ S("matchString"), TiWStr(S(".")) }}),
             MultiplyTerm::create({
-              {S("min"), newSrdObj<TiInt>(1)}
+              {S("min"), newSObj<TiInt>(1)}
             }, {
               {S("term"), CharGroupTerm::create({{ S("charGroupReference"), PARSE_REF(S("module.DecDigit")) }})}
             }),
             MultiplyTerm::create({
-              {S("max"), newSrdObj<TiInt>(1)}
+              {S("max"), newSObj<TiInt>(1)}
             }, {
               {S("term"), ReferenceTerm::create({{ S("reference"), PARSE_REF(S("module.FloatExponent")) }})}
             }),
             MultiplyTerm::create({
-              {S("max"), newSrdObj<TiInt>(1)}
+              {S("max"), newSObj<TiInt>(1)}
             }, {
               {S("term"), ReferenceTerm::create({{ S("reference"), PARSE_REF(S("module.FloatPostfix")) }})}
             })
@@ -411,7 +411,7 @@ void StandardFactory::createTokenDefinitions()
           })}
         }),
         MultiplyTerm::create({
-          {S("max"), newSrdObj<TiInt>(1)}
+          {S("max"), newSObj<TiInt>(1)}
         }, {
           {S("term"), AlternateTerm::create({}, {
             {S("terms"), List::create({}, {
@@ -421,7 +421,7 @@ void StandardFactory::createTokenDefinitions()
           })}
         }),
         MultiplyTerm::create({
-          {S("min"), newSrdObj<TiInt>(1)}
+          {S("min"), newSObj<TiInt>(1)}
         }, {
           {S("term"), CharGroupTerm::create({{ S("charGroupReference"), PARSE_REF(S("module.DecDigit")) }})}
         })
@@ -611,7 +611,7 @@ void StandardFactory::createTokenDefinitions()
     {S("flags"), TiInt::create(SymbolFlags::ROOT_TOKEN|SymbolFlags::IGNORED_TOKEN)}
   }, {
     {S("term"), MultiplyTerm::create({
-      {S("min"), newSrdObj<TiInt>(1)}
+      {S("min"), newSObj<TiInt>(1)}
     }, {
       {S("term"), CharGroupTerm::create({{ S("charGroupReference"), PARSE_REF(S("module.Spacing")) }})}
     })}
@@ -709,7 +709,7 @@ void StandardFactory::createTokenDataModule()
    {S("-="), 0},
    {S("*="), 0},
    {S("/="), 0},
-   {S("÷="), newSrdObj<TiStr>(("/="))},
+   {S("÷="), newSObj<TiStr>(("/="))},
    {S("%="), 0},
    {S("&="), 0},
    {S("|="), 0},
@@ -735,7 +735,7 @@ void StandardFactory::createTokenDataModule()
   this->set(S("root.TokenData.mulOpList"), Map::create({}, {
     {S("*"), 0},
     {S("/"), 0},
-    {S("÷"), newSrdObj<TiStr>(S("/"))},
+    {S("÷"), newSObj<TiStr>(S("/"))},
     {S("%"), 0}
   }, true));
   // bitwiseOpList : keywords = ("|", "$", "&", "<<", ">>");
@@ -752,17 +752,17 @@ void StandardFactory::createTokenDataModule()
     {S("$$"), 0},
     {S("&&"), 0},
     {S("or"), 0},
-    {S("أو"), newSrdObj<TiStr>(S("or"))},
+    {S("أو"), newSObj<TiStr>(S("or"))},
     {S("nor"), 0},
-    {S("وليس"), newSrdObj<TiStr>(S("nor"))},
+    {S("وليس"), newSObj<TiStr>(S("nor"))},
     {S("xor"), 0},
-    {S("أو_حصرا"), newSrdObj<TiStr>(S("xor"))},
+    {S("أو_حصرا"), newSObj<TiStr>(S("xor"))},
     {S("xnor"), 0},
-    {S("وليس_حصرا"), newSrdObj<TiStr>(S("xnor"))},
+    {S("وليس_حصرا"), newSObj<TiStr>(S("xnor"))},
     {S("and"), 0},
-    {S("و"), newSrdObj<TiStr>(S("and"))},
+    {S("و"), newSObj<TiStr>(S("and"))},
     {S("nand"), 0},
-    {S("أو_ليس"), newSrdObj<TiStr>(S("nand"))}
+    {S("أو_ليس"), newSObj<TiStr>(S("nand"))}
   }, true));
   // prefixOpList : keywords = ("++", "--", "+", "-", "!", "!!", "not");
   this->set(S("root.TokenData.prefixOpList"), Map::create({}, {
@@ -773,7 +773,7 @@ void StandardFactory::createTokenDataModule()
     {S("!"), 0},
     {S("!!"), 0},
     {S("not"), 0},
-    {S("ليس"), newSrdObj<TiStr>(S("not"))},
+    {S("ليس"), newSObj<TiStr>(S("not"))},
     {S("..."), 0}
   }, true));
   // postfixOpList : keywords = ("++", "--");
@@ -807,7 +807,7 @@ void StandardFactory::createTokenDataModule()
     {S("::>"), 0},
     {S("<::"), 0},
     {S("in"), 0},
-    {S("في"), newSrdObj<TiStr>(S("in"))}
+    {S("في"), newSObj<TiStr>(S("in"))}
   }, true));
 
   this->generateConstTokensForStrings(this->get(S("root.TokenData")));
@@ -834,17 +834,17 @@ void StandardFactory::createStatementsProductionModule()
         {S("terms"), List::create({}, {
           MultiplyTerm::create({
             {S("flags"), TiInt::create(ParsingFlags::PASS_ITEMS_UP)},
-            {S("max"), newSrdObj<TiInt>(1)}
+            {S("max"), newSObj<TiInt>(1)}
           }, {
             {S("term"), ReferenceTerm::create({{ S("reference"), PARSE_REF(S("module.Stmt")) }})}
           }),
           MultiplyTerm::create({
             {S("flags"), TiInt::create(ParsingFlags::PASS_ITEMS_UP)},
-            {S("max"), newSrdObj<TiInt>(1)}
+            {S("max"), newSObj<TiInt>(1)}
           }, {
             {S("term"), TokenTerm::create({
               {S("flags"), TiInt::create(ParsingFlags::ENFORCE_TOKEN_OMIT)},
-              {S("tokenId"), newSrdObj<TiInt>(this->constTokenId)},
+              {S("tokenId"), newSObj<TiInt>(this->constTokenId)},
               {S("tokenText"), Map::create({}, {{S(";"),0},{S("؛"),0}})}
             })}
           })
@@ -878,7 +878,7 @@ void StandardFactory::createExpressionProductionModule()
         ReferenceTerm::create({{ S("reference"), PARSE_REF(S("module.LowestLinkExp")) }}),
         MultiplyTerm::create({
           {S("flags"), TiInt::create(ParsingFlags::PASS_ITEMS_UP)},
-          {S("max"), newSrdObj<TiInt>(1)},
+          {S("max"), newSObj<TiInt>(1)},
         }, {
           {S("term"), TokenTerm::create({
             {S("tokenId"), TiInt::create(this->constTokenId)},
@@ -904,7 +904,7 @@ void StandardFactory::createExpressionProductionModule()
           {S("term"), ConcatTerm::create({}, {
             {S("terms"), List::create({}, {
               TokenTerm::create({
-                {S("tokenId"), newSrdObj<TiInt>(this->constTokenId)},
+                {S("tokenId"), newSObj<TiInt>(this->constTokenId)},
                 {S("tokenText"), PARSE_REF(S("root.TokenData.lowestLinkOpList"))}
               }),
               ReferenceTerm::create({{ S("reference"), PARSE_REF(S("module.ConditionalExp")) }})
@@ -914,7 +914,7 @@ void StandardFactory::createExpressionProductionModule()
       })}
     })},
     {S("vars"), Map::create({}, {{S("enable"), 0}})},
-    {S("handler"), newSrdObj<InfixParsingHandler<Ast::LinkOperator>>(false)}
+    {S("handler"), newSObj<InfixParsingHandler<Ast::LinkOperator>>(false)}
   }));
 
   // ConditionalExp : @single @prefix(heap.Modifiers.ConditionalModifierCmd)
@@ -931,7 +931,7 @@ void StandardFactory::createExpressionProductionModule()
           {S("term"), ConcatTerm::create({}, {
             {S("terms"), List::create({}, {
               TokenTerm::create({
-                {S("tokenId"), newSrdObj<TiInt>(this->constTokenId)},
+                {S("tokenId"), newSObj<TiInt>(this->constTokenId)},
                 {S("tokenText"), Map::create({}, {{S("?"), 0}, {S("؟"), 0}})}
               }),
               ReferenceTerm::create({{ S("reference"), PARSE_REF(S("module.ListExp")) }})
@@ -940,8 +940,8 @@ void StandardFactory::createExpressionProductionModule()
         })
       })}
     })},
-    {S("vars"), Map::create({}, {{S("enable"), newSrdObj<TiInt>(1)}})},
-    {S("handler"), newSrdObj<InfixParsingHandler<Ast::ConditionalOperator>>(false)}
+    {S("vars"), Map::create({}, {{S("enable"), newSObj<TiInt>(1)}})},
+    {S("handler"), newSObj<InfixParsingHandler<Ast::ConditionalOperator>>(false)}
   }));
 
   // ListExp : @single @prefix(heap.Modifiers.ListModifierCmd)
@@ -965,12 +965,12 @@ void StandardFactory::createExpressionProductionModule()
                   {S("terms"), List::create({}, {
                     TokenTerm::create({
                       {S("flags"), TiInt::create(ParsingFlags::ENFORCE_TOKEN_OMIT)},
-                      {S("tokenId"), newSrdObj<TiInt>(this->constTokenId)},
+                      {S("tokenId"), newSObj<TiInt>(this->constTokenId)},
                       {S("tokenText"), Map::create({}, {{S(","), 0}, {S("،"), 0}})}
                     }),
                     MultiplyTerm::create({
                       {S("flags"), TiInt::create(ParsingFlags::PASS_ITEMS_UP)},
-                      {S("max"), newSrdObj<TiInt>(1)},
+                      {S("max"), newSObj<TiInt>(1)},
                     }, {
                       {S("term"), ReferenceTerm::create({{ S("reference"), PARSE_REF(S("module.LowerLinkExp")) }})}
                     })
@@ -987,12 +987,12 @@ void StandardFactory::createExpressionProductionModule()
                 {S("terms"), List::create({}, {
                   TokenTerm::create({
                     {S("flags"), TiInt::create(ParsingFlags::ENFORCE_TOKEN_OMIT)},
-                    {S("tokenId"), newSrdObj<TiInt>(this->constTokenId)},
+                    {S("tokenId"), newSObj<TiInt>(this->constTokenId)},
                     {S("tokenText"), Map::create({}, {{S(","), 0}, {S("،"), 0}})}
                   }),
                   MultiplyTerm::create({
                     {S("flags"), TiInt::create(ParsingFlags::PASS_ITEMS_UP)},
-                    {S("max"), newSrdObj<TiInt>(1)}
+                    {S("max"), newSObj<TiInt>(1)}
                   }, {
                     {S("term"), ReferenceTerm::create({{ S("reference"), PARSE_REF(S("module.LowerLinkExp")) }})}
                   })
@@ -1003,8 +1003,8 @@ void StandardFactory::createExpressionProductionModule()
         })
       })}
     })},
-    {S("vars"), Map::create({}, {{S("enable"), newSrdObj<TiInt>(1)}})},
-    {S("handler"), newSrdObj<ListExpParsingHandler<Ast::List>>()}
+    {S("vars"), Map::create({}, {{S("enable"), newSObj<TiInt>(1)}})},
+    {S("handler"), newSObj<ListExpParsingHandler<Ast::List>>()}
   }));
 
   // LowerLinkExp : @single @prefix(heap.Modifiers.LowerLinkModifierCmd)
@@ -1021,7 +1021,7 @@ void StandardFactory::createExpressionProductionModule()
           {S("term"), ConcatTerm::create({}, {
             {S("terms"), List::create({}, {
               TokenTerm::create({
-                {S("tokenId"), newSrdObj<TiInt>(this->constTokenId)},
+                {S("tokenId"), newSObj<TiInt>(this->constTokenId)},
                 {S("tokenText"), PARSE_REF(S("root.TokenData.lowerLinkOpList"))}
               }),
               ReferenceTerm::create({{ S("reference"), PARSE_REF(S("module.AssignmentExp")) }})
@@ -1031,7 +1031,7 @@ void StandardFactory::createExpressionProductionModule()
       })}
     })},
     {S("vars"), Map::create({}, {{S("enable"), 0}})},
-    {S("handler"), newSrdObj<InfixParsingHandler<Ast::LinkOperator>>(false)}
+    {S("handler"), newSObj<InfixParsingHandler<Ast::LinkOperator>>(false)}
   }));
 
   // AssignmentExp : @single @prefix(heap.Modifiers.AssignmentModifierCmd)
@@ -1048,7 +1048,7 @@ void StandardFactory::createExpressionProductionModule()
           {S("term"), ConcatTerm::create({}, {
             {S("terms"), List::create({}, {
               TokenTerm::create({
-                {S("tokenId"), newSrdObj<TiInt>(this->constTokenId)},
+                {S("tokenId"), newSObj<TiInt>(this->constTokenId)},
                 {S("tokenText"), PARSE_REF(S("root.TokenData.assignmentOpList"))}
               }),
               ReferenceTerm::create({{ S("reference"), PARSE_REF(S("module.LogExp")) }})
@@ -1058,7 +1058,7 @@ void StandardFactory::createExpressionProductionModule()
       })}
     })},
     {S("vars"), Map::create({}, {{S("enable"), 0}})},
-    {S("handler"), newSrdObj<InfixParsingHandler<Ast::AssignmentOperator>>(true)}
+    {S("handler"), newSObj<InfixParsingHandler<Ast::AssignmentOperator>>(true)}
   }));
 
   // LogExp : @single @prefix(heap.Modifiers.LogModifierCmd)
@@ -1075,7 +1075,7 @@ void StandardFactory::createExpressionProductionModule()
           {S("term"), ConcatTerm::create({}, {
             {S("terms"), List::create({}, {
               TokenTerm::create({
-                {S("tokenId"), newSrdObj<TiInt>(this->constTokenId)},
+                {S("tokenId"), newSObj<TiInt>(this->constTokenId)},
                 {S("tokenText"), PARSE_REF(S("root.TokenData.logOpList"))}
               }),
               ReferenceTerm::create({{ S("reference"), PARSE_REF(S("module.ComparisonExp")) }})
@@ -1085,7 +1085,7 @@ void StandardFactory::createExpressionProductionModule()
       })}
     })},
     {S("vars"), Map::create({}, {{S("enable"), 0}})},
-    {S("handler"), newSrdObj<InfixParsingHandler<Ast::LogOperator>>(false)}
+    {S("handler"), newSObj<InfixParsingHandler<Ast::LogOperator>>(false)}
   }));
 
   // ComparisonExp : @single @prefix(heap.Modifiers.ComparisonModifierCmd)
@@ -1102,7 +1102,7 @@ void StandardFactory::createExpressionProductionModule()
           {S("term"), ConcatTerm::create({}, {
             {S("terms"), List::create({}, {
               TokenTerm::create({
-                {S("tokenId"), newSrdObj<TiInt>(this->constTokenId)},
+                {S("tokenId"), newSObj<TiInt>(this->constTokenId)},
                 {S("tokenText"), PARSE_REF(S("root.TokenData.comparisonOpList"))}
               }),
               ReferenceTerm::create({{ S("reference"), PARSE_REF(S("module.LowLinkExp")) }})
@@ -1112,7 +1112,7 @@ void StandardFactory::createExpressionProductionModule()
       })}
     })},
     {S("vars"), Map::create({}, {{S("enable"), 0}})},
-    {S("handler"), newSrdObj<InfixParsingHandler<Ast::ComparisonOperator>>(false)}
+    {S("handler"), newSObj<InfixParsingHandler<Ast::ComparisonOperator>>(false)}
   }));
 
   // LowLinkExp : @single @prefix(heap.Modifiers.LowLinkModifierCmd)
@@ -1129,7 +1129,7 @@ void StandardFactory::createExpressionProductionModule()
           {S("term"), ConcatTerm::create({}, {
             {S("terms"), List::create({}, {
               TokenTerm::create({
-                {S("tokenId"), newSrdObj<TiInt>(this->constTokenId)},
+                {S("tokenId"), newSObj<TiInt>(this->constTokenId)},
                 {S("tokenText"), PARSE_REF(S("root.TokenData.lowLinkOpList"))}
               }),
               ReferenceTerm::create({{ S("reference"), PARSE_REF(S("module.AddExp")) }})
@@ -1139,7 +1139,7 @@ void StandardFactory::createExpressionProductionModule()
       })}
     })},
     {S("vars"), Map::create({}, {{S("enable"), 0}})},
-    {S("handler"), newSrdObj<InfixParsingHandler<Ast::LinkOperator>>(false)}
+    {S("handler"), newSObj<InfixParsingHandler<Ast::LinkOperator>>(false)}
   }));
 
   // AddExp : @single @prefix(heap.Modifiers.AddModifierCmd)
@@ -1156,7 +1156,7 @@ void StandardFactory::createExpressionProductionModule()
           {S("term"), ConcatTerm::create({}, {
             {S("terms"), List::create({}, {
               TokenTerm::create({
-                {S("tokenId"), newSrdObj<TiInt>(this->constTokenId)},
+                {S("tokenId"), newSObj<TiInt>(this->constTokenId)},
                 {S("tokenText"), PARSE_REF(S("root.TokenData.addOpList"))}
               }),
               ReferenceTerm::create({{ S("reference"), PARSE_REF(S("module.MulExp")) }})
@@ -1166,7 +1166,7 @@ void StandardFactory::createExpressionProductionModule()
       })}
     })},
     {S("vars"), Map::create({}, {{S("enable"), 0}})},
-    {S("handler"), newSrdObj<InfixParsingHandler<Ast::AdditionOperator>>(false)}
+    {S("handler"), newSObj<InfixParsingHandler<Ast::AdditionOperator>>(false)}
   }));
 
   // MulExp : @single @prefix(heap.Modifiers.MulModifierCmd)
@@ -1183,7 +1183,7 @@ void StandardFactory::createExpressionProductionModule()
           {S("term"), ConcatTerm::create({}, {
             {S("terms"), List::create({}, {
               TokenTerm::create({
-                {S("tokenId"), newSrdObj<TiInt>(this->constTokenId)},
+                {S("tokenId"), newSObj<TiInt>(this->constTokenId)},
                 {S("tokenText"), PARSE_REF(S("root.TokenData.mulOpList"))}
               }),
               ReferenceTerm::create({{ S("reference"), PARSE_REF(S("module.BitwiseExp")) }})
@@ -1193,7 +1193,7 @@ void StandardFactory::createExpressionProductionModule()
       })}
     })},
     {S("vars"), Map::create({}, {{S("enable"), 0}})},
-    {S("handler"), newSrdObj<InfixParsingHandler<Ast::MultiplicationOperator>>(false)}
+    {S("handler"), newSObj<InfixParsingHandler<Ast::MultiplicationOperator>>(false)}
   }));
 
   // BitwiseExp : @single @prefix(heap.Modifiers.BitwiseModifierCmd)
@@ -1210,7 +1210,7 @@ void StandardFactory::createExpressionProductionModule()
           {S("term"), ConcatTerm::create({}, {
             {S("terms"), List::create({}, {
               TokenTerm::create({
-                {S("tokenId"), newSrdObj<TiInt>(this->constTokenId)},
+                {S("tokenId"), newSObj<TiInt>(this->constTokenId)},
                 {S("tokenText"), PARSE_REF(S("root.TokenData.bitwiseOpList"))}
               }),
               ReferenceTerm::create({{ S("reference"), PARSE_REF(S("module.UnaryExp")) }})
@@ -1220,7 +1220,7 @@ void StandardFactory::createExpressionProductionModule()
       })}
     })},
     {S("vars"), Map::create({}, {{S("enable"), 0}})},
-    {S("handler"), newSrdObj<InfixParsingHandler<Ast::BitwiseOperator>>(false)}
+    {S("handler"), newSObj<InfixParsingHandler<Ast::BitwiseOperator>>(false)}
   }));
 
   // UnaryExp : @single @prefix(heap.Modifiers.UnaryModifierCmd)
@@ -1245,10 +1245,10 @@ void StandardFactory::createExpressionProductionModule()
       })}
     })},
     {S("vars"), Map::create({}, {
-      {S("enable1"), newSrdObj<TiInt>(1)},
-      {S("enable2"), newSrdObj<TiInt>(1)}
+      {S("enable1"), newSObj<TiInt>(1)},
+      {S("enable2"), newSObj<TiInt>(1)}
     })},
-    {S("handler"), newSrdObj<OutfixParsingHandler<Ast::PrefixOperator, Ast::PostfixOperator>>()}
+    {S("handler"), newSObj<OutfixParsingHandler<Ast::PrefixOperator, Ast::PostfixOperator>>()}
   }));
 
   // FunctionalExp : @single @prefix(heap.Modifiers.FunctionalModifierCmd)
@@ -1281,7 +1281,7 @@ void StandardFactory::createExpressionProductionModule()
       {S("dup"), 0},
       {S("fltr2"), 0}
     })},
-    {S("handler"), newSrdObj<ChainOpParsingHandler>()}
+    {S("handler"), newSObj<ChainOpParsingHandler>()}
   }));
 
   // LinkExp : @single prod (operand:production[heap.Subject]=heap.Subject) as LinkOp + operand;
@@ -1289,13 +1289,13 @@ void StandardFactory::createExpressionProductionModule()
     {S("term"), ConcatTerm::create({}, {
        {S("terms"), List::create({}, {
           TokenTerm::create({
-            {S("tokenId"), newSrdObj<TiInt>(this->constTokenId)},
+            {S("tokenId"), newSObj<TiInt>(this->constTokenId)},
             {S("tokenText"), PARSE_REF(S("root.TokenData.linkOpList"))}
           }),
           ReferenceTerm::create({{ S("reference"), PARSE_REF(S("module.subject")) }})
         })}
      })},
-    {S("handler"), newSrdObj<CustomParsingHandler>([](Parser *parser, ParserState *state) {
+    {S("handler"), newSObj<CustomParsingHandler>([](Parser *parser, ParserState *state) {
       auto node = state->getData().get();
       auto currentList = ti_cast<Containing<Ast::Node>>(node);
       auto token = ti_cast<Ast::Token>(currentList->getElement(0));
@@ -1329,7 +1329,7 @@ void StandardFactory::createExpressionProductionModule()
             }),
             MultiplyTerm::create({
               {S("flags"), TiInt::create(ParsingFlags::PASS_ITEMS_UP)},
-              {S("max"), newSrdObj<TiInt>(1)},
+              {S("max"), newSObj<TiInt>(1)},
             }, {
               {S("term"), ReferenceTerm::create({{ S("reference"), PARSE_REF(S("module.paramPassExpr")) }})}
             }),
@@ -1349,7 +1349,7 @@ void StandardFactory::createExpressionProductionModule()
             }),
             MultiplyTerm::create({
               {S("flags"), TiInt::create(ParsingFlags::PASS_ITEMS_UP)},
-              {S("max"), newSrdObj<TiInt>(1)}
+              {S("max"), newSObj<TiInt>(1)}
             }, {
               {S("term"), ReferenceTerm::create({{ S("reference"), PARSE_REF(S("module.paramPassExpr")) }})}
             }),
@@ -1362,7 +1362,7 @@ void StandardFactory::createExpressionProductionModule()
       })}
     })},
     {S("vars"), Map::create({}, {{S("fltr"), 0}})},
-    {S("handler"), newSrdObj<CustomParsingHandler>([](Parser *parser, ParserState *state) {
+    {S("handler"), newSObj<CustomParsingHandler>([](Parser *parser, ParserState *state) {
       auto currentRoute = state->getData().ti_cast_get<Ast::Route>();
       auto paramPass = Ast::ParamPass::create({
         { "prodId", currentRoute->getProdId() },
@@ -1409,7 +1409,7 @@ void StandardFactory::createExpressionProductionModule()
         })
       })}
     })},
-    {S("handler"), newSrdObj<CustomParsingHandler>(
+    {S("handler"), newSObj<CustomParsingHandler>(
       [](Parser *parser, ParserState *state)
       {
         auto data = state->getData();
@@ -1428,7 +1428,7 @@ void StandardFactory::createExpressionProductionModule()
   // PrefixOp : prod ref heap.ConstantKeywordGroup(heap.TokenData.prefixOpList);
   this->set(S("root.Expression.PrefixOp"), SymbolDefinition::create({}, {
     {S("term"), TokenTerm::create({
-      {S("tokenId"), newSrdObj<TiInt>(this->constTokenId)},
+      {S("tokenId"), newSObj<TiInt>(this->constTokenId)},
       {S("tokenText"), PARSE_REF(S("root.TokenData.prefixOpList"))}
     })},
     {S("handler"), this->parsingHandler}
@@ -1436,7 +1436,7 @@ void StandardFactory::createExpressionProductionModule()
   // PostfixOp : prod ref heap.ConstantKeywordGroup(heap.TokenData.postfixOpList);
   this->set(S("root.Expression.PostfixOp"), SymbolDefinition::create({}, {
     {S("term"), TokenTerm::create({
-      {S("tokenId"), newSrdObj<TiInt>(this->constTokenId)},
+      {S("tokenId"), newSObj<TiInt>(this->constTokenId)},
       {S("tokenText"), PARSE_REF(S("root.TokenData.postfixOpList"))}
     })},
     {S("handler"), this->parsingHandler}
@@ -1482,7 +1482,7 @@ void StandardFactory::createSubjectProductionModule()
             }),
             MultiplyTerm::create({
               {S("min"), PARSE_REF(S("args.frc2"))},
-              {S("max"), newSrdObj<TiInt>(1)}
+              {S("max"), newSObj<TiInt>(1)}
             }, {
               {S("term"), ReferenceTerm::create({{ S("reference"), PARSE_REF(S("args.sbj2")) }})}
             }),
@@ -1502,7 +1502,7 @@ void StandardFactory::createSubjectProductionModule()
             }),
             MultiplyTerm::create({
               {S("min"), PARSE_REF(S("args.frc3"))},
-              {S("max"), newSrdObj<TiInt>(1)}
+              {S("max"), newSObj<TiInt>(1)}
             }, {
               {S("term"), ReferenceTerm::create({{ S("reference"), PARSE_REF(S("args.sbj3")) }})}
             }),
@@ -1522,7 +1522,7 @@ void StandardFactory::createSubjectProductionModule()
       {S("frc3"), 0},
       {S("fltr"), 0}
     })},
-    {S("handler"), newSrdObj<SubjectParsingHandler>(this->constTokenId)}
+    {S("handler"), newSObj<SubjectParsingHandler>(this->constTokenId)}
   }));
 
   // SbjGroup: (cmdGrp || Parameter || set)
@@ -1551,11 +1551,11 @@ void StandardFactory::createSubjectProductionModule()
   // Identifier: lexer.Identifier
   this->set(S("root.Subject.Identifier"), SymbolDefinition::create({}, {
     {S("term"), TokenTerm::create({
-      {S("tokenId"), newSrdObj<TiInt>(ID_GENERATOR->getId(S("LexerDefs.Identifier")))}
+      {S("tokenId"), newSObj<TiInt>(ID_GENERATOR->getId(S("LexerDefs.Identifier")))}
     })},
-    {S("handler"), newSrdObj<CustomParsingHandler>([](Parser *parser, ParserState *state) {
+    {S("handler"), newSObj<CustomParsingHandler>([](Parser *parser, ParserState *state) {
       auto current = state->getData().ti_cast_get<Ast::Token>();
-      SharedPtr<Ast::Text> newObj = newSrdObj<Ast::Identifier>();
+      SharedPtr<Ast::Text> newObj = newSObj<Ast::Identifier>();
       newObj->setValue(current->getText());
       newObj->setProdId(current->getProdId());
       newObj->setSourceLocation(Core::Ast::findSourceLocation(current));
@@ -1578,17 +1578,17 @@ void StandardFactory::createSubjectProductionModule()
       })}
     })},
     {S("vars"), Map::create({}, {{ S("fltr"), 0 }} )},
-    {S("handler"), newSrdObj<CustomParsingHandler>([](Parser *parser, ParserState *state) {
+    {S("handler"), newSObj<CustomParsingHandler>([](Parser *parser, ParserState *state) {
       auto current = state->getData().ti_cast_get<Ast::Token>();
       SharedPtr<Ast::Text> newObj;
       if (current->getId() == ID_GENERATOR->getId(S("LexerDefs.IntLiteral"))) {
-        newObj = newSrdObj<Ast::IntegerLiteral>();
+        newObj = newSObj<Ast::IntegerLiteral>();
       } else if (current->getId() == ID_GENERATOR->getId(S("LexerDefs.FloatLiteral"))) {
-        newObj = newSrdObj<Ast::FloatLiteral>();
+        newObj = newSObj<Ast::FloatLiteral>();
       } else if (current->getId() == ID_GENERATOR->getId(S("LexerDefs.CharLiteral"))) {
-        newObj = newSrdObj<Ast::CharLiteral>();
+        newObj = newSObj<Ast::CharLiteral>();
       } else if (current->getId() == ID_GENERATOR->getId(S("LexerDefs.StringLiteral"))) {
-        newObj = newSrdObj<Ast::StringLiteral>();
+        newObj = newSObj<Ast::StringLiteral>();
       }
       newObj->setValue(current->getText());
       newObj->setProdId(current->getProdId());
@@ -1708,11 +1708,11 @@ void StandardFactory::createModifierProductionDefinitions()
 
   // Modifiers parsing dimensions.
   this->set(S("root.LeadingModifierDim"), ParsingDimension::create({
-    {S("entryTokenText"), newSrdObj<TiStr>(S("@"))},
+    {S("entryTokenText"), newSObj<TiStr>(S("@"))},
     {S("startRef"), PARSE_REF(S("root.Modifier.LeadingModifier"))}
   }));
   this->set(S("root.TrailingModifierDim"), ParsingDimension::create({
-    {S("entryTokenText"), newSrdObj<TiStr>(S("@<"))},
+    {S("entryTokenText"), newSObj<TiStr>(S("@<"))},
     {S("startRef"), PARSE_REF(S("root.Modifier.TrailingModifier"))}
   }));
 }
@@ -1865,9 +1865,9 @@ void StandardFactory::createMainProductionModule(Bool exprOnly)
         TiInt::create(1),
         TiInt::create(ParsingFlags::PASS_ITEMS_UP)
       }}
-    }}, newSrdObj<DefParsingHandler>());
+    }}, newSObj<DefParsingHandler>());
     this->set(S("root.Main.Def.modifierActions"), Map::create({}, {
-      {S("دمج"), newSrdObj<TranslateModifierAction>(S("merge"))}
+      {S("دمج"), newSObj<TranslateModifierAction>(S("merge"))}
     }));
 
     //// use = "use" + Expression
@@ -1879,7 +1879,7 @@ void StandardFactory::createMainProductionModule(Bool exprOnly)
         TiInt::create(1),
         TiInt::create(ParsingFlags::PASS_ITEMS_UP)
       }}
-    }}, newSrdObj<CustomParsingHandler>([](Parser *parser, ParserState *state) {
+    }}, newSObj<CustomParsingHandler>([](Parser *parser, ParserState *state) {
       auto node = state->getData().get();
       auto currentList = ti_cast<Containing<Ast::Node>>(node);
       auto bridge = Ast::Bridge::create({
@@ -1918,7 +1918,7 @@ void StandardFactory::createMainProductionModule(Bool exprOnly)
           TiInt::create(ParsingFlags::PASS_ITEMS_UP)
         }
       }
-    }}, newSrdObj<CustomParsingHandler>(
+    }}, newSObj<CustomParsingHandler>(
       [](Parser *parser, ParserState *state)
       {
         auto node = state->getData().get();
@@ -1965,8 +1965,8 @@ void StandardFactory::createMainProductionModule(Bool exprOnly)
       }
     ));
     this->set(S("root.Main.Within.modifierActions"), Map::create({}, {
-      {S("فوري"), newSrdObj<TranslateModifierAction>(S("immediate"))},
-      {S("مؤجل"), newSrdObj<TranslateModifierAction>(S("delayed"))}
+      {S("فوري"), newSObj<TranslateModifierAction>(S("immediate"))},
+      {S("مؤجل"), newSObj<TranslateModifierAction>(S("delayed"))}
     }));
 
     //// Alias = "alias" + Subject
@@ -1978,7 +1978,7 @@ void StandardFactory::createMainProductionModule(Bool exprOnly)
         TiInt::create(1),
         TiInt::create(ParsingFlags::PASS_ITEMS_UP)
       }}
-    }}, newSrdObj<CustomParsingHandler>(
+    }}, newSObj<CustomParsingHandler>(
       [](Parser *parser, ParserState *state)
       {
         auto node = state->getData().get();
@@ -2009,7 +2009,7 @@ void StandardFactory::createMainProductionModule(Bool exprOnly)
           TiInt::create(ParsingFlags::PASS_ITEMS_UP)
         }
       }
-    }}, newSrdObj<CustomParsingHandler>(
+    }}, newSObj<CustomParsingHandler>(
       [](Parser *parser, ParserState *state)
       {
         auto node = state->getData().get();
@@ -2029,7 +2029,7 @@ void StandardFactory::createMainProductionModule(Bool exprOnly)
           target = link->getSecond().ti_cast_get<Ast::Identifier>();
         }
         if (lang == 0 || name == 0 || target == 0) {
-          state->addNotice(newSrdObj<Notices::InvalidLocalizationCommandNotice>(sl));
+          state->addNotice(newSObj<Notices::InvalidLocalizationCommandNotice>(sl));
           state->setData(SharedPtr<Ast::Node>(0));
           return;
         }

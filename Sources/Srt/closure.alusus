@@ -21,14 +21,14 @@ module Closures {
     var captureModeTranslations: Map[String, String];
 
     def AstNode: alias Core.Ast.Node;
-    def AstNodeSrdRef: alias SrdRef[AstNode];
+    def AstNodeSRef: alias SRef[AstNode];
     def AstTemplateMap: alias Map[String, ref[AstNode]];
 
     class Closure [FnType:type] {
         preprocess {
             fillClosureBody(FnType~ast);
         }
-        var data: SrdRef[void];
+        var data: SRef[void];
 
         handler this~init() {}
         handler this~init(value: ref[this_type]) {
@@ -49,9 +49,9 @@ module Closures {
 
     func fillClosureBody (rawFnType: ref[AstNode]) {
         var fnType = generateFuncType(rawFnType, nullRef[AstNode], (ast ref[Srl.RefCounter]), true);
-        var argList: AstNodeSrdRef = generateFuncArgListFromType(fnType.obj);
+        var argList: AstNodeSRef = generateFuncArgListFromType(fnType.obj);
 
-        var call: AstNodeSrdRef;
+        var call: AstNodeSRef;
         if argList.obj~ptr != 0 {
             call = Spp.astMgr.buildAst(
                 (ast this.fp(args)),
@@ -60,7 +60,7 @@ module Closures {
         } else {
             call = Spp.astMgr.buildAst((ast this.fp()), AstTemplateMap());
         }
-        var statement: AstNodeSrdRef;
+        var statement: AstNodeSRef;
         if isVoidRetType(fnType.obj) {
             statement = call;
         } else {
@@ -69,7 +69,7 @@ module Closures {
                 AstTemplateMap().set("call", call)
             );
         }
-        var fn: AstNodeSrdRef = Spp.astMgr.buildAst(
+        var fn: AstNodeSRef = Spp.astMgr.buildAst(
             (ast func { statement }),
             AstTemplateMap().set("statement", statement),
         );
@@ -89,9 +89,9 @@ module Closures {
 
     func generateClosureInstance (
         rawFnTypeSpec: ref[AstNode], statements: ref[AstNode], owner: ref[AstNode]
-    ): AstNodeSrdRef {
+    ): AstNodeSRef {
         // Generate the function.
-        var fn: AstNodeSrdRef = Spp.astMgr.buildAst(
+        var fn: AstNodeSRef = Spp.astMgr.buildAst(
             (ast function {
                 @injection var __data: ref[Data];
                 __data~ptr = __payload.managedObj~cast[ptr[Data]];
@@ -102,7 +102,7 @@ module Closures {
         );
         // Extract payload mode defs.
         var payloadModeDefs: Core.Ast.Map;
-        var fnTypeSpec: AstNodeSrdRef;
+        var fnTypeSpec: AstNodeSRef;
         extractPayloadVarDefs(rawFnTypeSpec, fnTypeSpec, payloadModeDefs);
         var payloadModeDefsMap := MapContainerOf[payloadModeDefs, AstNode];
         // Assign the function type.
@@ -113,18 +113,18 @@ module Closures {
         var varDefs: AstTemplateMap;
         findExternalVariables(castRef[fn.obj, Spp.Ast.Function].body, owner, varDefs);
         // Generate member var definitions and assignments.
-        var payloadDefs: SrdRef[Within] = newSrdObj[Within];
-        var payloadDefsList: SrdRef[Core.Ast.List] = newSrdObj[Core.Ast.List];
+        var payloadDefs: SRef[Within] = newSObj[Within];
+        var payloadDefsList: SRef[Core.Ast.List] = newSObj[Core.Ast.List];
         payloadDefs.subject = payloadDefsList;
         var defsContainer := DynContainerOf[payloadDefsList.obj, AstNode];
-        var payloadAssignments: SrdRef[Within] = newSrdObj[Within];
-        var payloadAssignmentsList: SrdRef[Core.Ast.List] = newSrdObj[Core.Ast.List];
+        var payloadAssignments: SRef[Within] = newSObj[Within];
+        var payloadAssignmentsList: SRef[Core.Ast.List] = newSObj[Core.Ast.List];
         payloadAssignments.subject = payloadAssignmentsList;
         var assignContainer := DynContainerOf[payloadAssignmentsList.obj, AstNode];
         var i: Int;
         for i = 0, i < varDefs.getLength(), ++i {
             var useNoDeref: Bool;
-            var payloadDef: AstNodeSrdRef = Spp.astMgr.buildAst(
+            var payloadDef: AstNodeSRef = Spp.astMgr.buildAst(
                 (ast var varName: varType),
                 AstTemplateMap()
                     .set("varName", StringLiteral(varDefs.keys(i).buf))
@@ -139,7 +139,7 @@ module Closures {
                     ).obj)
             );
             defsContainer.addElement(payloadDef.obj);
-            var payloadAssignment: AstNodeSrdRef;
+            var payloadAssignment: AstNodeSRef;
             if useNoDeref {
                 payloadAssignment = Spp.astMgr.buildAst(
                     (ast __d.varName~no_deref = varName),
@@ -160,7 +160,7 @@ module Closures {
                     class Data {
                         payloadDefs
                     }
-                    var __d: Srl.SrdRef[Data];
+                    var __d: Srl.SRef[Data];
                     __d.construct();
 
                     payloadAssignments;
@@ -179,13 +179,13 @@ module Closures {
     }
 
     func extractPayloadVarDefs (
-        fnTypeSpec: ref[AstNode], fnTypeSpecResult: ref[AstNodeSrdRef], payloadSpec: ref[Core.Ast.Map]
+        fnTypeSpec: ref[AstNode], fnTypeSpecResult: ref[AstNodeSRef], payloadSpec: ref[Core.Ast.Map]
     ) {
         var linkOp: ref[LinkOperator](dynCastRef[fnTypeSpec, LinkOperator]);
         if linkOp~ptr != 0 {
-            var recursiveRes: AstNodeSrdRef;
+            var recursiveRes: AstNodeSRef;
             extractPayloadVarDefs(linkOp.first, recursiveRes, payloadSpec);
-            fnTypeSpecResult = newSrdObj[LinkOperator].{
+            fnTypeSpecResult = newSObj[LinkOperator].{
                 this.type = TiStr(":");
                 this.first = recursiveRes;
                 this.second = linkOp.second;
@@ -197,16 +197,16 @@ module Closures {
         if bitwiseOp~ptr != 0 {
             var rawPayloadDefs := bitwiseOp.first;
             addFuncArgs(rawPayloadDefs, 0, DynMapContainerOf[payloadSpec, AstNode], false);
-            fnTypeSpecResult = castSrdRef[bitwiseOp.second.wkThis, AstNode];
+            fnTypeSpecResult = castSRef[bitwiseOp.second.wkThis, AstNode];
             return;
         }
 
-        fnTypeSpecResult = castSrdRef[fnTypeSpec.wkThis, AstNode];
+        fnTypeSpecResult = castSRef[fnTypeSpec.wkThis, AstNode];
     }
 
     func createPayloadVarType (
         varTypeRef: ref[AstNode], captureMode: ref[AstNode], useNoDeref: ref[Bool]
-    ): AstNodeSrdRef {
+    ): AstNodeSRef {
         var varType := Spp.astMgr.traceType(varTypeRef);
         var identifier := dynCastRef[captureMode, Identifier];
         if identifier~ptr != 0 {
@@ -231,12 +231,12 @@ module Closures {
         } else {
             // Automatic determination of capture mode.
             // We'll use capture-by-value mode if the content type is basic data types or one of the following
-            // types: SrdRef, String, Array, Map.
+            // types: SRef, String, Array, Map.
             // We'll use exact mode otherwise, i.e. if the content type is a user type that isn't one of the
             // types mentioned above.
             var contentType: ref[Spp.Ast.Type](Spp.astMgr.tryGetDeepReferenceContentType(varType));
             if isDerivedFrom[contentType, Spp.Ast.UserType]
-            and !contentType.isOwnedBy(SrdRef~ast) 
+            and !contentType.isOwnedBy(SRef~ast) 
             and !contentType.isOwnedBy(Array~ast)
             and !contentType.isOwnedBy(Map~ast)
             and !contentType.isOwnedBy(StringBase~ast) {
@@ -246,12 +246,12 @@ module Closures {
                 useNoDeref = false;
             }
         }
-        return newSrdObj[Spp.Ast.Variable].{ this.type = varType };
+        return newSObj[Spp.Ast.Variable].{ this.type = varType };
     }
 
     func generateFuncType (
         t: ref[AstNode], thisType: ref[AstNode], payloadType: ref[AstNode], useBox: Bool
-    ): SrdRef[Spp.Ast.FunctionType] {
+    ): SRef[Spp.Ast.FunctionType] {
         var args: ref[AstNode];
         var retVal: ref[AstNode];
         if isDerivedFrom[t, Spp.Ast.FunctionType] or isDerivedFrom[t, LinkOperator] {
@@ -263,22 +263,22 @@ module Closures {
             args := t;
             retVal~ptr = 0;
         }
-        var inputs = newSrdObj[Core.Ast.Map];
+        var inputs = newSObj[Core.Ast.Map];
         DynMapContainerOf[inputs.obj, AstNode].{
             if thisType~ptr != 0 this.addElement("this", thisType);
             addFuncArgs(args, 0, this, useBox);
             if payloadType~ptr != 0 this.addElement("__payload", payloadType);
         };
-        var retTypeVariable: SrdRef[Spp.Ast.Variable];
+        var retTypeVariable: SRef[Spp.Ast.Variable];
         if useBox and retVal~ptr != 0 {
             var targetType: ref[Spp.Ast.Type](Spp.astMgr.traceType(retVal));
             if targetType~ptr == 0 retVal~ptr = 0
             else {
-                retTypeVariable = newSrdObj[Spp.Ast.Variable].{ this.type = targetType };
+                retTypeVariable = newSObj[Spp.Ast.Variable].{ this.type = targetType };
                 retVal~no_deref = retTypeVariable.obj;
             }
         }
-        var fnType = castSrdRef[AstNodeSrdRef().{
+        var fnType = castSRef[AstNodeSRef().{
             if thisType~ptr != 0 this = Spp.astMgr.cloneAst(ast @member func)
             else this = Spp.astMgr.cloneAst(ast func);
         }, Spp.Ast.FunctionType];
@@ -302,7 +302,7 @@ module Closures {
                     if useBox {
                         var targetType := Spp.astMgr.traceType(inputObj);
                         if targetType~ptr == 0 continue;
-                        map.addElement(this.getElementKey(i), newSrdObj[Spp.Ast.Variable].{
+                        map.addElement(this.getElementKey(i), newSObj[Spp.Ast.Variable].{
                             this.type = targetType;
                         });
                     } else {
@@ -325,7 +325,7 @@ module Closures {
                 if useBox {
                     var targetType := Spp.astMgr.traceType(castRef[input, LinkOperator].second);
                     if targetType~ptr != 0 {
-                        map.addElement(this.value.value, newSrdObj[Spp.Ast.Variable].{
+                        map.addElement(this.value.value, newSObj[Spp.Ast.Variable].{
                             this.type = targetType;
                         });
                     }
@@ -337,7 +337,7 @@ module Closures {
             if useBox {
                 var targetType := Spp.astMgr.traceType(input);
                 if targetType~ptr != 0 {
-                    map.addElement(String("__") + index, newSrdObj[Spp.Ast.Variable].{
+                    map.addElement(String("__") + index, newSObj[Spp.Ast.Variable].{
                         this.type = targetType;
                     });
                 }
@@ -347,15 +347,15 @@ module Closures {
         }
     }
 
-    func generateFuncArgListFromType (fnType: ref[Spp.Ast.FunctionType]): AstNodeSrdRef {
+    func generateFuncArgListFromType (fnType: ref[Spp.Ast.FunctionType]): AstNodeSRef {
         var args := fnType.argTypes;
-        if args~ptr == 0 return AstNodeSrdRef();
+        if args~ptr == 0 return AstNodeSRef();
         var argsMap := MapContainerOf[args, AstNode];
-        var list: SrdRef[Core.Ast.List] = newSrdObj[Core.Ast.List];
+        var list: SRef[Core.Ast.List] = newSObj[Core.Ast.List];
         var listContainer := DynContainerOf[list.obj, AstNode];
         var i: Word;
         for i = 0, i < argsMap.getElementCount() - 1, ++i {
-            var arg: SrdRef[Identifier] = newSrdObj[Identifier];
+            var arg: SRef[Identifier] = newSObj[Identifier];
             arg.value.value = String(argsMap.getElementKey(i).buf);
             listContainer.addElement(arg.obj);
         }
@@ -454,11 +454,11 @@ preprocess {
             keywords: "closure" | "مغلفة";
             args: "module".ClosureSigExp*(1,1) + "module".BlockSet*(0,1);
         }),
-        func (data: AstNodeSrdRef): AstNodeSrdRef {
+        func (data: AstNodeSRef): AstNodeSRef {
             var container := ContainerOf[data.obj, AstNode];
             if container.getElementCount() == 2u {
                 // Generate closure type reference.
-                var closureArgFnType: AstNodeSrdRef = generateFuncType(
+                var closureArgFnType: AstNodeSRef = generateFuncType(
                     container.getElement(1), nullRef[AstNode], nullRef[AstNode], false
                 );
                 return Spp.astMgr.buildAst(
@@ -467,11 +467,11 @@ preprocess {
                 );
             } else {
                 // Generate closure instance.
-                var transformStatement: SrdRef[Spp.Ast.PreGenTransformStatement];
+                var transformStatement: SRef[Spp.Ast.PreGenTransformStatement];
                 transformStatement.{
                     construct();
                     body = data;
-                    transform = TiPtr(function (data: ref[AstNode]): AstNodeSrdRef {
+                    transform = TiPtr(function (data: ref[AstNode]): AstNodeSRef {
                         var container := ContainerOf[data, AstNode];
                         return Closures.generateClosureInstance(
                             container.getElement(1), container.getElement(2), castRef[data, AstNode].owner

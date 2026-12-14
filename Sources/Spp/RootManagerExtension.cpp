@@ -26,7 +26,7 @@ void RootManagerExtension::extend(
   SharedPtr<Rt::AstMgr> const &astM,
   SharedPtr<Rt::BuildMgr> const &buildM
 ) {
-  auto extension = newSrdObj<RootManagerExtension>(rootManager);
+  auto extension = newSObj<RootManagerExtension>(rootManager);
   rootManager->addDynamicInterface(extension);
 
   extension->buildManager = buildManager;
@@ -157,30 +157,30 @@ void RootManagerExtension::_insertClassPadding(TiObject *self, ArchInt definedSi
   }
   ArchInt paddingSize = typeInfo->getObjectSize() - definedSize;
 
-  // Build the AST of `def _data: array[Word[8], paddingSize]`.
-  auto wordType = newSrdObj<Core::Ast::ParamPass>();
+  // Build the AST of `def _data: array[word[8], paddingSize]`.
+  auto wordType = newSObj<Core::Ast::ParamPass>();
   wordType->setType(Core::Ast::BracketType::SQUARE);
-  auto wordIdentifier = newSrdObj<Core::Ast::Identifier>();
+  auto wordIdentifier = newSObj<Core::Ast::Identifier>();
   wordIdentifier->setValue(S("Word"));
   wordType->setOperand(wordIdentifier);
-  auto wordSize = newSrdObj<Core::Ast::IntegerLiteral>();
+  auto wordSize = newSObj<Core::Ast::IntegerLiteral>();
   wordSize->setValue(S("8"));
   wordType->setParam(wordSize);
 
-  auto sizeLiteral = newSrdObj<Core::Ast::IntegerLiteral>();
+  auto sizeLiteral = newSObj<Core::Ast::IntegerLiteral>();
   sizeLiteral->setValue(std::to_string(paddingSize).c_str());
-  auto params = newSrdObj<Core::Ast::List>();
+  auto params = newSObj<Core::Ast::List>();
   params->add(wordType);
   params->add(sizeLiteral);
 
-  auto arrayType = newSrdObj<Core::Ast::ParamPass>();
+  auto arrayType = newSObj<Core::Ast::ParamPass>();
   arrayType->setType(Core::Ast::BracketType::SQUARE);
-  auto arrayIdentifier = newSrdObj<Core::Ast::Identifier>();
+  auto arrayIdentifier = newSObj<Core::Ast::Identifier>();
   arrayIdentifier->setValue(S("array"));
   arrayType->setOperand(arrayIdentifier);
   arrayType->setParam(params);
 
-  auto def = newSrdObj<Core::Ast::Definition>();
+  auto def = newSObj<Core::Ast::Definition>();
   def->setName(S("_data"));
   def->setSubject(arrayType);
 

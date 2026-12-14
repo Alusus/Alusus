@@ -12,11 +12,11 @@
 هات_أسماء_الدالات
 
 أسماء الأصناف:
-Void
-Null
-Int
-Word
-Float
+void
+null_type
+int
+word
+float
 ptr
 lptr
 ref

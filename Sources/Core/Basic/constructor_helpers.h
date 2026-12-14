@@ -52,7 +52,7 @@
   } \
   public: static SharedPtr<type> create() \
   { \
-    return newSrdObj<type>(); \
+    return newSObj<type>(); \
   }
 
 
@@ -64,7 +64,7 @@
   } \
   public: static SharedPtr<type> create(std::initializer_list<Argument<TiObject>> const &attrs) \
   { \
-    return newSrdObj<type>(attrs); \
+    return newSObj<type>(attrs); \
   }
 
 
@@ -76,7 +76,7 @@
   } \
   public: static SharedPtr<type> create(std::initializer_list<SharedPtr<ContentType>> const &args) \
   { \
-    return newSrdObj<type>(args); \
+    return newSObj<type>(args); \
   }
 
 
@@ -88,7 +88,7 @@
   } \
   public: static SharedPtr<type> create(std::initializer_list<Argument<ContentType>> const &elements) \
   { \
-    return newSrdObj<type>(elements); \
+    return newSObj<type>(elements); \
   }
 
 
@@ -103,7 +103,7 @@
   public: static SharedPtr<type> create(std::initializer_list<Argument<TiObject>> const &attrs, \
                                         std::initializer_list<SharedPtr<ContentType>> const &elements) \
   { \
-    return newSrdObj<type>(attrs, elements); \
+    return newSObj<type>(attrs, elements); \
   }
 
 
@@ -118,7 +118,7 @@
   public: static SharedPtr<type> create(std::initializer_list<Argument<TiObject>> const &attrs, \
                                         std::initializer_list<Argument<ContentType>> const &elements) \
   { \
-    return newSrdObj<type>(attrs, elements); \
+    return newSObj<type>(attrs, elements); \
   }
 
 #endif

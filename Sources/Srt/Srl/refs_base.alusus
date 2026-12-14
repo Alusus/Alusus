@@ -67,7 +67,7 @@ import "String";
     //==========================================================================
     // SharedRef
     // Shared Reference
-    class SrdRef [T: type] {
+    class SRef [T: type] {
         //=================
         // Member Variables
 
@@ -79,12 +79,12 @@ import "String";
 
         handler this~init() this._init();
 
-        handler this~init(r: temp_ref[SrdRef[T]]) {
+        handler this~init(r: temp_ref[SRef[T]]) {
             this._init();
             this.assign(r);
         };
 
-        handler this~init(r: temp_ref[WkRef[T]]) {
+        handler this~init(r: temp_ref[WRef[T]]) {
             this._init();
             this.assign(r);
         };
@@ -112,8 +112,8 @@ import "String";
             return this.obj;
         };
 
-        func alloc ():SrdRef[T] {
-            def r: SrdRef[T];
+        func alloc ():SRef[T] {
+            def r: SRef[T];
             r.alloc()
             return r;
         };
@@ -122,8 +122,8 @@ import "String";
             this.alloc()~init();
         };
 
-        func construct ():SrdRef[T] {
-            def r: SrdRef[T];
+        func construct ():SRef[T] {
+            def r: SRef[T];
             r.construct();
             return r;
         };
@@ -138,8 +138,8 @@ import "String";
             }
         };
 
-        func own (existingObj: ref[T]): SrdRef[T] {
-            def r: SrdRef[T];
+        func own (existingObj: ref[T]): SRef[T] {
+            def r: SRef[T];
             r.own(existingObj);
             return r;
         }
@@ -151,11 +151,11 @@ import "String";
             };
         };
 
-        handler this.assign (sr: ref[SrdRef[T]]) {
+        handler this.assign (sr: ref[SRef[T]]) {
             this.assign(sr.refCounter, sr.obj);
         };
 
-        handler this.assign (wr: ref[WkRef[T]]) {
+        handler this.assign (wr: ref[WRef[T]]) {
             this.assign(wr.refCounter, wr.obj);
         };
 
@@ -179,18 +179,18 @@ import "String";
         //==========
         // Operators
 
-        handler this = temp_ref[SrdRef[T]] this.assign(value);
+        handler this = temp_ref[SRef[T]] this.assign(value);
 
-        handler this = temp_ref[WkRef[T]] this.assign(value);
+        handler this = temp_ref[WRef[T]] this.assign(value);
 
         handler this~cast[ref[T]] return this.obj;
     };
 
 
     //==========================================================================
-    // WkRef
+    // WRef
     // Weak Reference
-    class WkRef [T: type] {
+    class WRef [T: type] {
         //=================
         // Member Variables
 
@@ -202,12 +202,12 @@ import "String";
 
         handler this~init() this._init();
 
-        handler this~init(r: temp_ref[SrdRef[T]]) {
+        handler this~init(r: temp_ref[SRef[T]]) {
             this._init();
             this.assign(r);
         };
 
-        handler this~init(r: temp_ref[WkRef[T]]) {
+        handler this~init(r: temp_ref[WRef[T]]) {
             this._init();
             this.assign(r);
         };
@@ -229,12 +229,12 @@ import "String";
             this._init();
         };
 
-        handler this.assign (r: ref[WkRef[T]]) {
+        handler this.assign (r: ref[WRef[T]]) {
             this.refCounter~ptr = r.refCounter~ptr;
             this.obj~ptr = r.obj~ptr;
         };
 
-        handler this.assign (r: ref[SrdRef[T]]) {
+        handler this.assign (r: ref[SRef[T]]) {
             this.refCounter~ptr = r.refCounter~ptr;
             this.obj~ptr = r.obj~ptr;
         };
@@ -249,18 +249,18 @@ import "String";
         //==========
         // Operators
 
-        handler this = temp_ref[SrdRef[T]] this.assign(value);
+        handler this = temp_ref[SRef[T]] this.assign(value);
 
-        handler this = temp_ref[WkRef[T]] this.assign(value);
+        handler this = temp_ref[WRef[T]] this.assign(value);
 
         handler this~cast[ref[T]] return this.obj;
     };
 
 
     //==========================================================================
-    // UnqRef
+    // URef
     // Unique Reference
-    class UnqRef [T: type] {
+    class URef [T: type] {
         //=================
         // Member Variables
 
@@ -306,7 +306,7 @@ import "String";
     //==========================================================================
     // Macros
 
-    macro castSrdRef [r, T] Srl.SrdRef[T]()~use_in(__self) no_injection {
+    macro castSRef [r, T] Srl.SRef[T]()~use_in(__self) no_injection {
         r.{
             __self.assign(this.refCounter, castRef[this.obj, T]);
         }

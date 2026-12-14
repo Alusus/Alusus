@@ -69,8 +69,8 @@ class BuildManager : public TiObject, public DynamicBinding, public DynamicInter
     generator(gen),
     globalItemRepo(globalItemRepo)
   {
-    this->addDynamicInterface(newSrdObj<Executing>(this));
-    this->addDynamicInterface(newSrdObj<ExpressionComputation>(this));
+    this->addDynamicInterface(newSObj<Executing>(this));
+    this->addDynamicInterface(newSObj<ExpressionComputation>(this));
     this->initBindingCaches();
     this->initBindings();
 

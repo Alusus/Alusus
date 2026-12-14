@@ -37,7 +37,7 @@ define void @__entry__2() {
 
 declare i64 @printf(ptr, ...)
 
-define [5 x i32] @"Main.getArray(Int[32])=>(array[Int[32],5])"(i32 %m) {
+define [5 x i32] @"Main.getArray(int[32])=>(array[int[32],5])"(i32 %m) {
 "#block1":
   %m1 = alloca i32, align 4
   store i32 %m, ptr %m1, align 4
@@ -70,7 +70,7 @@ define [5 x i32] @"Main.getArray(Int[32])=>(array[Int[32],5])"(i32 %m) {
   ret [5 x i32] %11
 }
 
-define void @"Main.printArray(array[Int[32],5])=>(Void)"([5 x i32] %a) {
+define void @"Main.printArray(array[int[32],5])=>(void)"([5 x i32] %a) {
 "#block5":
   %a1 = alloca [5 x i32], align 4
   store [5 x i32] %a, ptr %a1, align 4
@@ -99,7 +99,7 @@ define void @"Main.printArray(array[Int[32],5])=>(Void)"([5 x i32] %a) {
   ret void
 }
 
-define void @"Main.start()=>(Void)"() {
+define void @"Main.start()=>(void)"() {
 "#block9":
   %ai = alloca [5 x i32], align 4
   %aai = alloca [3 x [5 x i32]], align 4
@@ -149,20 +149,20 @@ define void @"Main.start()=>(Void)"() {
   %31 = call i64 (ptr, ...) @printf(ptr @"#anonymous7", i32 %30)
   %32 = getelementptr [5 x i32], ptr %ai, i32 0, i64 2
   %33 = getelementptr [3 x [5 x i32]], ptr %aai, i32 0, i64 0
-  %34 = call [5 x i32] @"Main.getArray(Int[32])=>(array[Int[32],5])"(i32 2)
+  %34 = call [5 x i32] @"Main.getArray(int[32])=>(array[int[32],5])"(i32 2)
   %35 = alloca [5 x i32], align 4
   store [5 x i32] %34, ptr %35, align 4
   %36 = getelementptr [5 x i32], ptr %35, i32 0, i64 3
   %37 = load i32, ptr %36, align 4
   %38 = call i64 (ptr, ...) @printf(ptr @"#anonymous8", i32 %37)
   %39 = call i64 (ptr, ...) @printf(ptr @"#anonymous9")
-  %40 = call [5 x i32] @"Main.getArray(Int[32])=>(array[Int[32],5])"(i32 3)
-  call void @"Main.printArray(array[Int[32],5])=>(Void)"([5 x i32] %40)
+  %40 = call [5 x i32] @"Main.getArray(int[32])=>(array[int[32],5])"(i32 3)
+  call void @"Main.printArray(array[int[32],5])=>(void)"([5 x i32] %40)
   %41 = call i64 (ptr, ...) @printf(ptr @"#anonymous10")
-  %42 = call [5 x i32] @"Main.getArray(Int[32])=>(array[Int[32],5])"(i32 4)
+  %42 = call [5 x i32] @"Main.getArray(int[32])=>(array[int[32],5])"(i32 4)
   store [5 x i32] %42, ptr %ai, align 4
   %43 = load [5 x i32], ptr %ai, align 4
-  call void @"Main.printArray(array[Int[32],5])=>(Void)"([5 x i32] %43)
+  call void @"Main.printArray(array[int[32],5])=>(void)"([5 x i32] %43)
   ret void
 }
 ------------------------------------------------------------

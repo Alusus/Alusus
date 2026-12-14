@@ -349,11 +349,11 @@ Type* Helper::__traceType(TiObject *self, Core::Ast::Node *ref, Bool skipErrors)
       helper->rootManager->getNoticeStore()->add(notice);
     } else if (foundObj == 0) {
       helper->rootManager->getNoticeStore()->add(
-        newSrdObj<Spp::Notices::InvalidTypeNotice>(Core::Ast::findSourceLocation(ref))
+        newSObj<Spp::Notices::InvalidTypeNotice>(Core::Ast::findSourceLocation(ref))
       );
     } else {
       helper->rootManager->getNoticeStore()->add(
-        newSrdObj<Spp::Notices::IdentifierIsNotTypeNotice>(Core::Ast::findSourceLocation(ref))
+        newSObj<Spp::Notices::IdentifierIsNotTypeNotice>(Core::Ast::findSourceLocation(ref))
       );
     }
   }
@@ -374,7 +374,7 @@ Bool Helper::resolveVarProps(Variable *var, Bool skipErrors)
         // Constructor args in the type ref, as in `var name: type(args) = value`, can't be combined with init args.
         if (!skipErrors) {
           this->getNoticeStore()->add(
-            newSrdObj<Spp::Notices::VarCtorArgsWithValueNotice>(Core::Ast::findSourceLocation(var))
+            newSObj<Spp::Notices::VarCtorArgsWithValueNotice>(Core::Ast::findSourceLocation(var))
           );
           var->setTypeDeductionState(VarTypeDeductionState::FAILED);
         }
@@ -395,7 +395,7 @@ Bool Helper::deduceVarType(Variable *var)
   if (var->getTypeDeductionState() == VarTypeDeductionState::FAILED) return 0;
   if (var->getTypeDeductionState() == VarTypeDeductionState::DEDUCING) {
     this->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::CircularVarTypeDeductionNotice>(Core::Ast::findSourceLocation(var))
+      newSObj<Spp::Notices::CircularVarTypeDeductionNotice>(Core::Ast::findSourceLocation(var))
     );
     return false;
   }
@@ -414,7 +414,7 @@ Bool Helper::deduceVarType(Variable *var)
     astExpr = list->getElement(0);
   } else {
     this->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::MultiArgVarTypeDeductionNotice>(Core::Ast::findSourceLocation(var))
+      newSObj<Spp::Notices::MultiArgVarTypeDeductionNotice>(Core::Ast::findSourceLocation(var))
     );
     var->setTypeDeductionState(VarTypeDeductionState::FAILED);
     return false;
@@ -452,7 +452,7 @@ Bool Helper::deduceVarType(Variable *var)
       }
       if (type == 0) {
         this->getNoticeStore()->add(
-          newSrdObj<Spp::Notices::VarTypeDeductionFailedNotice>(Core::Ast::findSourceLocation(astExpr))
+          newSObj<Spp::Notices::VarTypeDeductionFailedNotice>(Core::Ast::findSourceLocation(astExpr))
         );
       }
     }
@@ -892,7 +892,7 @@ IntegerType* Helper::_getNullType(TiObject *self)
   // Prepare the reference.
   if (helper->nullType == 0) {
     // Create a new reference.
-    auto typeRef = helper->rootManager->parseExpression(S("Null")).s_cast<Core::Ast::Identifier>();
+    auto typeRef = helper->rootManager->parseExpression(S("null_type")).s_cast<Core::Ast::Identifier>();
     typeRef->setOwner(helper->rootManager->getRootScope().get());
 
     helper->nullType = ti_cast<Ast::IntegerType>(
@@ -934,7 +934,7 @@ ArrayType* Helper::_getCharArrayType(TiObject *self, Word size)
   if (helper->charArrayTypeRef == 0) {
     // Create a new reference.
     StrStream stream;
-    stream << S("array[Word[8],") << size << S("]");
+    stream << S("array[word[8],") << size << S("]");
     helper->charArrayTypeRef = helper->rootManager->parseExpression(stream.str().c_str())
       .s_cast<Core::Ast::ParamPass>();
     helper->charArrayTypeRef->setOwner(helper->rootManager->getRootScope().get());
@@ -976,7 +976,7 @@ IntegerType* Helper::_getIntType(TiObject *self, Word size)
   if (helper->integerTypeRef == 0) {
     // Create a new reference.
     StrStream stream;
-    stream << S("Int[") << size << S("]");
+    stream << S("int[") << size << S("]");
     helper->integerTypeRef = helper->rootManager->parseExpression(stream.str().c_str())
       .s_cast<Core::Ast::ParamPass>();
     helper->integerTypeRef->setOwner(helper->rootManager->getRootScope().get());
@@ -1016,7 +1016,7 @@ IntegerType* Helper::_getWordType(TiObject *self, Word size)
   if (helper->wordTypeRef == 0) {
     // Create a new reference.
     StrStream stream;
-    stream << S("Word[") << size << S("]");
+    stream << S("word[") << size << S("]");
     helper->wordTypeRef = helper->rootManager->parseExpression(stream.str().c_str())
       .s_cast<Core::Ast::ParamPass>();
     helper->wordTypeRef->setOwner(helper->rootManager->getRootScope().get());
@@ -1046,7 +1046,7 @@ FloatType* Helper::_getFloatType(TiObject *self, Word size)
   if (helper->floatTypeRef == 0) {
     // Create a new reference.
     StrStream stream;
-    stream << S("Float[") << size << S("]");
+    stream << S("float[") << size << S("]");
     helper->floatTypeRef = helper->rootManager->parseExpression(stream.str().c_str())
       .s_cast<Core::Ast::ParamPass>();
     helper->floatTypeRef->setOwner(helper->rootManager->getRootScope().get());
@@ -1073,7 +1073,7 @@ VoidType* Helper::_getVoidType(TiObject *self)
 {
   PREPARE_SELF(helper, Helper);
   if (helper->voidType == 0) {
-    auto typeRef = helper->rootManager->parseExpression(S("Void")).s_cast<Core::Ast::Identifier>();
+    auto typeRef = helper->rootManager->parseExpression(S("void")).s_cast<Core::Ast::Identifier>();
     typeRef->setOwner(helper->rootManager->getRootScope().get());
 
     helper->voidType = ti_cast<VoidType>(helper->getSeeker()->doGet(
@@ -1252,7 +1252,7 @@ Bool Helper::_validateUseStatement(TiObject *self, Core::Ast::Bridge *bridge)
   );
   if (!found) {
     helper->rootManager->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::InvalidUseStatementNotice>(Core::Ast::findSourceLocation(bridge))
+      newSObj<Spp::Notices::InvalidUseStatementNotice>(Core::Ast::findSourceLocation(bridge))
     );
   }
   return found;

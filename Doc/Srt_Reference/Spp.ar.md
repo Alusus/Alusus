@@ -236,7 +236,7 @@ def AstNode: alias Core.Ast.Node;
 handler this.addCustomCommand (
     identifier: ptr[array[Char]],
     grammarAst: ref[AstNode],
-    handler: ptr[func (SrdRef[AstNode]): SrdRef[AstNode]]
+    handler: ptr[func (SRef[AstNode]): SRef[AstNode]]
 );
 ```
 
@@ -287,7 +287,7 @@ Spp.grammarMgr.addCustomCommand(
         keywords: "test_cmd";
         args: "module".Expression(0, 2) + "module".Set*(1,1);
     },
-    func (args: SrdRef[Core.Ast.Node]): SrdRef[Core.Ast.Node] { ... }
+    func (args: SRef[Core.Ast.Node]): SRef[Core.Ast.Node] { ... }
 );
 ```
 
@@ -857,7 +857,7 @@ handler this.insertAst(
 ) => Bool;
 handler this.insertAst(
     element: ref[Core.Ast.Node],
-    interpolations: ref[Map[String, SrdRef[Core.Ast.Node]]]
+    interpolations: ref[Map[String, SRef[Core.Ast.Node]]]
 ) => Bool;
 ```
 
@@ -911,17 +911,17 @@ handler this.insertAst(
 handler this.buildAst(
     element: ref[Core.Ast.Node],
     interpolations: ref[Map[String, ref[Core.Ast.Node]]],
-    result: ref[SrdRef[Core.Ast.Node]]
+    result: ref[SRef[Core.Ast.Node]]
 ) => Bool;
 handler this.buildAst(
     element: ref[Core.Ast.Node],
-    interpolations: ref[Map[String, SrdRef[Core.Ast.Node]]],
-    result: ref[SrdRef[Core.Ast.Node]]
+    interpolations: ref[Map[String, SRef[Core.Ast.Node]]],
+    result: ref[SRef[Core.Ast.Node]]
 ) => Bool;
 handler this.buildAst(
     element: ref[Core.Ast.Node],
     interpolations: ref[Map[String, ref[Core.Ast.Node]]]
-): SrdRef[Core.Ast.Node];
+): SRef[Core.Ast.Node];
 ```
 
 هذه الدالة مشابهة لدالة `احشر_شبم` غير أنها تنشئ شجرة البنية المجردة وترجعها للمستدعي بدل أن تحشرها
@@ -956,7 +956,7 @@ handler this.buildAst(
   var i: Int;
   for i = 0, i < 10, ++i {
       var counter: Core.Ast.StringLiteral(String.format("%i", i));
-      var result: SrdRef[Core.Ast.Node];
+      var result: SRef[Core.Ast.Node];
       Spp.astMgr.buildAst(
           ast { var n__counter__: Int },
           Map[String, ref[Core.Ast.Node]]().set(String("counter"), counter),
@@ -1182,7 +1182,7 @@ handler this.traceType(element: ref[Core.Ast.Node]) => ref[Spp.Ast.Type];
 handler this.matchTemplateInstance(
     template: ref[Spp.Ast.Template],
     templateInput: ref[Core.Ast.Node],
-    result: ref[SrdRef[Core.Ast.Node]]
+    result: ref[SRef[Core.Ast.Node]]
 ) => Bool;
 ```
 
@@ -1245,12 +1245,12 @@ handler this.computeResultType(
 ```
 
 ```
-handler this.cloneAst(element: ref[Core.Ast.Node]): Srl.SrdRef[Core.Ast.Node] {
+handler this.cloneAst(element: ref[Core.Ast.Node]): Srl.SRef[Core.Ast.Node] {
     return this.cloneAst(element, nullRef[Core.Ast.Node]);
 }
 handler this.cloneAst(
     element: ref[Core.Ast.Node], sourceLocationNode: ref[Core.Ast.Node]
-): Srl.SrdRef[Core.Ast.Node];
+): Srl.SRef[Core.Ast.Node];
 ```
 
 تنسخ هذه الدالة شجرة الكائنات المعطاة. النسخة الثانية من هذه الدالة تتيح لك إضافة موقع في الشفرة

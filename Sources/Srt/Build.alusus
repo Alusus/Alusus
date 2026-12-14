@@ -40,7 +40,7 @@ if Srl.String.compare(Process.language, "ar") == 0 {
     // metadata on the modified definition for Unit.addDependency to read later.
     func deps (node: ref[Core.Ast.Node], params: ref[Core.Ast.Node]) {
         if params~ptr == 0 return;
-        node.setMetadata("deps", castSrdRef[params.wkThis, Core.Ast.Node]);
+        node.setMetadata("deps", castSRef[params.wkThis, Core.Ast.Node]);
     }
 
     class Unit {

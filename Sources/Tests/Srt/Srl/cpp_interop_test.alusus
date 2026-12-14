@@ -16,9 +16,9 @@ class Test {
     }
 }
 
-@expname[getTestSrdRef] function getTestSrdRef (): SrdRef[Test];
-@expname[setTestSrdRef] function setTestSrdRef (SrdRef[Test]);
-@expname[setAndGetTestSrdRef] function setAndGetTestSrdRef (SrdRef[Test]): SrdRef[Test];
+@expname[getTestSRef] function getTestSRef (): SRef[Test];
+@expname[setTestSRef] function setTestSRef (SRef[Test]);
+@expname[setAndGetTestSRef] function setAndGetTestSRef (SRef[Test]): SRef[Test];
 
 @expname[getTestArray] function getTestArray (): Array[Int];
 @expname[printTestArray] function printTestArray (Array[Int]);
@@ -29,33 +29,33 @@ class Test {
 @expname[getTestMap] function getTestMap (): Map[String, String];
 @expname[printTestMap] function printTestMap (Map[String, String]);
 
-function testSrdRef1 {
-    var r: SrdRef[Test] = getTestSrdRef();
-    Console.print("testSrdRef1() %d\n", r.i);
+function testSRef1 {
+    var r: SRef[Test] = getTestSRef();
+    Console.print("testSRef1() %d\n", r.i);
 }
 
-function testSrdRef2 {
-    def r: SrdRef[Test];
+function testSRef2 {
+    def r: SRef[Test];
     r.construct();
     r.i = 62;
-    setTestSrdRef(r);
+    setTestSRef(r);
     r.construct();
     r.i = 63;
-    Console.print("testSrdRef2-1\n");
-    setTestSrdRef(r);
+    Console.print("testSRef2-1\n");
+    setTestSRef(r);
     r.release();
-    Console.print("testSrdRef2-2\n");
-    setTestSrdRef(r);
+    Console.print("testSRef2-2\n");
+    setTestSRef(r);
 }
 
-function testSrdRef3 {
-    def r: SrdRef[Test];
+function testSRef3 {
+    def r: SRef[Test];
     r.construct();
     r.i = 64;
-    var r2: SrdRef[Test] = setAndGetTestSrdRef(r);
-    Console.print("testSrdRef3-1, %d %d\n", r.refCounter.count, r2.i);
+    var r2: SRef[Test] = setAndGetTestSRef(r);
+    Console.print("testSRef3-1, %d %d\n", r.refCounter.count, r2.i);
     r2.release();
-    Console.print("testSrdRef3-2, %d\n", r.refCounter.count);
+    Console.print("testSRef3-2, %d\n", r.refCounter.count);
 }
 
 function testArray {
@@ -94,11 +94,11 @@ function testMap {
     }
 }
 
-testSrdRef1();
+testSRef1();
 Console.print("\n\n");
-testSrdRef2();
+testSRef2();
 Console.print("\n\n");
-testSrdRef3();
+testSRef3();
 Console.print("\n\n");
 testArray();
 Console.print("\n\n");

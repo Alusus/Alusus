@@ -53,7 +53,7 @@ class TargetGenerator : public TiObject, public DynamicBinding, public DynamicIn
   public: TargetGenerator(Core::Main::RootManager *rm, BuildTarget *bt, Bool perFnMods)
     : rootManager(rm), buildTarget(bt), perFunctionModules(perFnMods)
   {
-    this->addDynamicInterface(newSrdObj<Spp::CodeGen::TargetGeneration>(this));
+    this->addDynamicInterface(newSObj<Spp::CodeGen::TargetGeneration>(this));
     this->initBindings();
   }
 

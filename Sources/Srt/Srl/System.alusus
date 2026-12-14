@@ -27,7 +27,7 @@ import "Console";
         func sleep(d: Word): Int;
 
         @expname[nanosleep] 
-        func sleep(req: ptr[TimeSpec], rem: ptr[TimeSpec]): Int[32];
+        func sleep(req: ptr[TimeSpec], rem: ptr[TimeSpec]): Int;
 
         @expname[setenv]
         func setEnv(name: CharsPtr, value: CharsPtr, overwrite: Int): Int;

@@ -37,17 +37,17 @@ func preprocessTest1 {
                 .set(String("v2"), Passage(var2~ast))
         )
         // Call a function template.
-        var list: SrdRef[Core.Ast.List] = newSrdObj[Core.Ast.List];
+        var list: SRef[Core.Ast.List] = newSObj[Core.Ast.List];
         def listContainer: DynContainerOf[list.obj, Core.Ast.Node];
         listContainer.addElement(StringLiteral.create("Hello from a template\n"));
-        def instance: SrdRef[Core.Ast.Node];
+        def instance: SRef[Core.Ast.Node];
         Spp.astMgr.matchTemplateInstance(printSomething~ast~cast[ref[Spp.Ast.Template]], list.obj, instance);
         Spp.astMgr.insertAst(
             (ast fn()),
             AstTemplateMap().set(String("fn"), Passage(instance.obj))
         )
         // Call a function template receiving a funciton param.
-        list = newSrdObj[Core.Ast.List];
+        list = newSObj[Core.Ast.List];
         listContainer~no_deref = DynContainerOf[list.obj, Core.Ast.Node];
         listContainer.addElement(Passage.create(printHello~ast));
         Spp.astMgr.matchTemplateInstance(callSomething~ast~cast[ref[Spp.Ast.Template]], list.obj, instance);

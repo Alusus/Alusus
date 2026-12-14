@@ -67,7 +67,7 @@ class BuildSession : public TiObject
     BuildSession *globalCtorSess
   ) : buildId(bId)
     , buildType(bType)
-    , customDataAccessor(newSrdObj<CodeGen::CustomDataAccessor>())
+    , customDataAccessor(newSObj<CodeGen::CustomDataAccessor>())
     , targetGenerator(tg)
     , buildTarget(bt)
     , globalCtors(gCtors)

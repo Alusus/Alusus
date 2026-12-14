@@ -136,33 +136,33 @@ void BuildManager::initNonOfflineBuildSessions()
 {
   // Prepare build targets and target generators.
 
-  auto jitBuildTarget = newSrdObj<LlvmCodeGen::JitBuildTarget>(this->globalItemRepo);
+  auto jitBuildTarget = newSObj<LlvmCodeGen::JitBuildTarget>(this->globalItemRepo);
   jitBuildTarget->setOptimize(this->getOptimizeOverride(false));
   jitBuildTarget->setDebugInfo(this->getDebugInfoOption());
-  auto jitTargetGenerator = newSrdObj<LlvmCodeGen::TargetGenerator>(
+  auto jitTargetGenerator = newSObj<LlvmCodeGen::TargetGenerator>(
     this->rootManager, jitBuildTarget.get(), false
   );
   jitTargetGenerator->setupBuild();
 
-  auto preprocessBuildTarget = newSrdObj<LlvmCodeGen::LazyJitBuildTarget>(this->globalItemRepo);
+  auto preprocessBuildTarget = newSObj<LlvmCodeGen::LazyJitBuildTarget>(this->globalItemRepo);
   preprocessBuildTarget->setDebugInfo(this->getDebugInfoOption());
   preprocessBuildTarget->setCompileThreadEnabled(this->getJitCompileThreadOption());
-  auto preprocessTargetGenerator = newSrdObj<LlvmCodeGen::TargetGenerator>(
+  auto preprocessTargetGenerator = newSObj<LlvmCodeGen::TargetGenerator>(
     jitTargetGenerator.get(), preprocessBuildTarget.get(), true
   );
   preprocessTargetGenerator->setupBuild();
 
   // Prepare sessions.
 
-  this->preprocessBuildSession = newSrdObj<BuildSession>(
+  this->preprocessBuildSession = newSObj<BuildSession>(
     ++this->buildIdCounter, BuildManager::BuildType::PREPROCESS, false,
     preprocessTargetGenerator, preprocessBuildTarget,
-    newSrdObj<Array<CodeGen::GlobalCtorDtorInfo>>(), newSrdObj<Array<CodeGen::GlobalCtorDtorInfo>>(),
+    newSObj<Array<CodeGen::GlobalCtorDtorInfo>>(), newSObj<Array<CodeGen::GlobalCtorDtorInfo>>(),
     (BuildSession*)0
   );
   this->preprocessBuildSession->getExtraDataAccessor()->setIdPrefix("preprc", "jit");
 
-  this->jitBuildSession = newSrdObj<BuildSession>(
+  this->jitBuildSession = newSObj<BuildSession>(
     ++this->buildIdCounter, BuildManager::BuildType::JIT, false, jitTargetGenerator, jitBuildTarget,
     this->preprocessBuildSession->getGlobalCtors(),
     this->preprocessBuildSession->getGlobalDtors(),
@@ -176,16 +176,16 @@ SharedPtr<BuildSession> BuildManager::createOfflineBuildSession(Char const *targ
 {
   static LongInt idPrefixCounter(0);
   ++idPrefixCounter;
-  auto buildTarget = newSrdObj<LlvmCodeGen::OfflineBuildTarget>();
+  auto buildTarget = newSObj<LlvmCodeGen::OfflineBuildTarget>();
   buildTarget->setTargetTriple(targetTriple);
   buildTarget->setDebugInfo(this->getDebugInfoOption());
-  auto targetGenerator = newSrdObj<LlvmCodeGen::TargetGenerator>(
+  auto targetGenerator = newSObj<LlvmCodeGen::TargetGenerator>(
     this->jitBuildSession->getTargetGenerator().get(), buildTarget.get(), false
   );
   targetGenerator->setupBuild();
-  auto buildSession = newSrdObj<BuildSession>(
+  auto buildSession = newSObj<BuildSession>(
     ++this->buildIdCounter, BuildManager::BuildType::OFFLINE, true, targetGenerator, buildTarget,
-    newSrdObj<Array<CodeGen::GlobalCtorDtorInfo>>(), newSrdObj<Array<CodeGen::GlobalCtorDtorInfo>>(),
+    newSObj<Array<CodeGen::GlobalCtorDtorInfo>>(), newSObj<Array<CodeGen::GlobalCtorDtorInfo>>(),
     (BuildSession*)0
   );
   buildSession->getExtraDataAccessor()->setIdPrefix(Str("ofln") + idPrefixCounter);
@@ -203,9 +203,9 @@ SharedPtr<BuildSession> BuildManager::_prepareBuild(TiObject *self, Int buildTyp
   // Create the session.
   SharedPtr<BuildSession> buildSession;
   if (buildType == BuildManager::BuildType::JIT) {
-    buildSession = newSrdObj<BuildSession>(++buildMgr->buildIdCounter, buildMgr->jitBuildSession.get());
+    buildSession = newSObj<BuildSession>(++buildMgr->buildIdCounter, buildMgr->jitBuildSession.get());
   } else if (buildType == BuildManager::BuildType::PREPROCESS) {
-    buildSession = newSrdObj<BuildSession>(++buildMgr->buildIdCounter, buildMgr->preprocessBuildSession.get());
+    buildSession = newSObj<BuildSession>(++buildMgr->buildIdCounter, buildMgr->preprocessBuildSession.get());
   } else if (buildType == BuildManager::BuildType::OFFLINE) {
     buildSession = buildMgr->createOfflineBuildSession(targetTriple);
   } else {
@@ -593,7 +593,7 @@ Bool BuildManager::_computeResultType(
   // touch the target nor reset any build state. An AST computation only session guarantees the former.
   CodeGen::Session session(
     buildMgr->preprocessBuildSession->getCodeGenSession(), 0, 0,
-    newSrdObj<CodeGen::DestructionStack>(), newSrdObj<CodeGen::DependencyInfo>()
+    newSObj<CodeGen::DestructionStack>(), newSObj<CodeGen::DependencyInfo>()
   );
   session.setAstComputationOnly(true);
 

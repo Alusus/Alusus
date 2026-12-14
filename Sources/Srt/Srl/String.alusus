@@ -519,17 +519,17 @@ import "Array";
         @expname[sscanf]
         func scan(source: ptr[Char], format: ptr[Char], args: ...any): Int[32];
 
-        func toUpper(c: int): int {
+        func toUpper(c: Int): Int {
             if c >= 'a' && c <= 'z' return c - 'a' + 'A'
             else return c;
         }
 
-        func toLower(c: int): int {
+        func toLower(c: Int): Int {
             if c >= 'A' && c <= 'Z' return c - 'A' + 'a'
             else return c;
         }
 
-        func format(format: ptr[array[Char]], args: ...any): String {
+        func format(format: CharsPtr, args: ...any): String {
             var str: String;
             while 1 {
                 var pos: ptr[Char] = find(format, '%');
@@ -539,7 +539,7 @@ import "Array";
                 } else {
                     str.append(format, pos~cast[ArchInt] - format~cast[ArchInt]);
                     var c: Char = (pos + 1)~cnt;
-                    if c == 's' str += args~next_arg[ptr[array[Char]]]
+                    if c == 's' str += args~next_arg[CharsPtr]
                     else if c == 'c' str += args~next_arg[Char]
                     else if c == 'i' str += args~next_arg[Int]
                     else if c == 'l' str += args~next_arg[Int[64]]
@@ -552,7 +552,7 @@ import "Array";
             return str;
         }
 
-        func parseInt (chars: ptr[array[Char]]): Int[64] {
+        func parseInt (chars: CharsPtr): Int[64] {
             var negative: Bool(0);
             var result: Int[64](0);
             var charPtr: ptr[Char](chars);
@@ -568,7 +568,7 @@ import "Array";
             if negative return -result else return result;
         }
 
-        func parseFloat (chars: ptr[array[Char]]): Float[64] {
+        func parseFloat (chars: CharsPtr): Float[64] {
             var negative: Bool(0);
             var result: Float[64](0);
             var charPtr: ptr[Char](chars);

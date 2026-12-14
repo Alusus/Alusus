@@ -153,7 +153,7 @@ Bool TargetGenerator::_generateVoidType(TiObject *self, TioSharedPtr &type)
 {
   PREPARE_SELF(targetGenerator, TargetGenerator);
   auto llvmType = llvm::Type::getVoidTy(*targetGenerator->buildTarget->getLlvmContext());
-  type = newSrdObj<VoidType>(llvmType);
+  type = newSObj<VoidType>(llvmType);
   return true;
 }
 
@@ -164,11 +164,11 @@ Bool TargetGenerator::_generateIntType(TiObject *self, Word bitCount, Bool withS
   if (bitCount == 0) bitCount = targetGenerator->buildTarget->getPointerBitCount();
   // TODO: Support 128 bits?
   if (bitCount != 1 && bitCount != 8 && bitCount != 16 && bitCount != 32 && bitCount != 64) {
-    targetGenerator->rootManager->getNoticeStore()->add(newSrdObj<Spp::Notices::InvalidIntegerBitCountNotice>());
+    targetGenerator->rootManager->getNoticeStore()->add(newSObj<Spp::Notices::InvalidIntegerBitCountNotice>());
     return false;
   }
   auto llvmType = llvm::Type::getIntNTy(*targetGenerator->buildTarget->getLlvmContext(), bitCount);
-  type = newSrdObj<IntegerType>(llvmType, bitCount, withSign);
+  type = newSObj<IntegerType>(llvmType, bitCount, withSign);
   return true;
 }
 
@@ -189,10 +189,10 @@ Bool TargetGenerator::_generateFloatType(TiObject *self, Word bitCount, TioShare
     //   llvmType = llvm::Type::getFP128Ty(*targetGenerator->buildTarget->getLlvmContext());
     //   break;
     default:
-      targetGenerator->rootManager->getNoticeStore()->add(newSrdObj<Spp::Notices::InvalidFloatBitCountNotice>());
+      targetGenerator->rootManager->getNoticeStore()->add(newSObj<Spp::Notices::InvalidFloatBitCountNotice>());
       return false;
   }
-  type = newSrdObj<FloatType>(llvmType, bitCount);
+  type = newSObj<FloatType>(llvmType, bitCount);
   return true;
 }
 
@@ -201,7 +201,7 @@ Bool TargetGenerator::_generatePointerType(TiObject *self, TiObject *contentType
 {
   PREPARE_ARG(contentType, contentTypeWrapper, Type);
   auto llvmType = contentTypeWrapper->getLlvmType()->getPointerTo();
-  type = newSrdObj<PointerType>(llvmType, getSharedPtr(contentTypeWrapper));
+  type = newSObj<PointerType>(llvmType, getSharedPtr(contentTypeWrapper));
   return true;
 }
 
@@ -210,7 +210,7 @@ Bool TargetGenerator::_generateArrayType(TiObject *self, TiObject *contentType, 
 {
   PREPARE_ARG(contentType, contentTypeWrapper, Type);
   auto llvmType = llvm::ArrayType::get(contentTypeWrapper->getLlvmType(), size);
-  type = newSrdObj<ArrayType>(llvmType, getSharedPtr(contentTypeWrapper), size);
+  type = newSObj<ArrayType>(llvmType, getSharedPtr(contentTypeWrapper), size);
   return true;
 }
 
@@ -220,7 +220,7 @@ Bool TargetGenerator::_generateStructTypeDecl(
 ) {
   PREPARE_SELF(targetGenerator, TargetGenerator);
   auto llvmType = llvm::StructType::create(*targetGenerator->buildTarget->getLlvmContext(), name);
-  type = newSrdObj<StructType>(llvmType, name);
+  type = newSObj<StructType>(llvmType, name);
   return true;
 }
 
@@ -247,7 +247,7 @@ Bool TargetGenerator::_generateStructTypeBody(
       tgType->addMember(membersTypes->getElementKey(i).getBuf(), getSharedPtr(contentTypeWrapper));
     }
 
-    SharedPtr<Variable> var = newSrdObj<Variable>();
+    SharedPtr<Variable> var = newSObj<Variable>();
     var->setLlvmStructIndex(i);
     members->add(var);
   }
@@ -653,7 +653,7 @@ Bool TargetGenerator::_generateFunctionType(
 
   // Create the function.
   auto llvmFuncType = llvm::FunctionType::get(llvmFuncRetType, llvmArgTypes, variadic);
-  functionType = newSrdObj<FunctionType>(
+  functionType = newSObj<FunctionType>(
     llvmFuncType, args, getSharedPtr(retTypeWrapper), variadic, retAbi, argAbis
   );
   return true;
@@ -678,7 +678,7 @@ Bool TargetGenerator::_generateFunctionDecl(
     // C ABI compatibility.
     targetGenerator->applyAbiAttributes(llvmFunc, funcTypeWrapper);
   }
-  function = newSrdObj<Function>(name, funcTypeWrapper, llvmFunc);
+  function = newSObj<Function>(name, funcTypeWrapper, llvmFunc);
   return true;
 }
 
@@ -747,9 +747,9 @@ Bool TargetGenerator::_prepareFunctionBody(
     // rebuild the value here.
     if (argType->getLlvmType()->isStructTy()) {
       auto structValue = targetGenerator->raiseStructArg(block->getIrBuilder(), argType->getLlvmType(), abi, params.data());
-      args->add(newSrdObj<Value>(structValue, false));
+      args->add(newSObj<Value>(structValue, false));
     } else {
-      args->add(newSrdObj<Value>(params[0], false));
+      args->add(newSObj<Value>(params[0], false));
     }
   }
 
@@ -775,7 +775,7 @@ Bool TargetGenerator::_prepareFunctionBody(
     vaArgs.push_back(block->getIrBuilder()->CreateBitCast(funcWrapper->llvmVaList, int8PtrType));
     block->getIrBuilder()->CreateCall(llvmVaStartFunc, vaArgs);
     // Attach the variable to the var list.
-    SharedPtr<Variable> arg = newSrdObj<Variable>();
+    SharedPtr<Variable> arg = newSObj<Variable>();
     arg->setLlvmAllocaInst(funcWrapper->llvmVaList);
     args->add(arg);
   }
@@ -1048,7 +1048,7 @@ Bool TargetGenerator::_generateGlobalVariable(
   PREPARE_ARG(type, typeWrapper, Type);
   auto valWrapper = ti_cast<Value>(defaultValue);
 
-  SharedPtr<Variable> var = newSrdObj<Variable>();
+  SharedPtr<Variable> var = newSObj<Variable>();
   var->setName(name);
   var->setType(typeWrapper);
   var->setLlvmGlobalVariable(new llvm::GlobalVariable(
@@ -1073,7 +1073,7 @@ Bool TargetGenerator::_generateLocalVariable(
   PREPARE_ARG(type, typeWrapper, Type);
   auto valWrapper = ti_cast<Value>(defaultValue);
 
-  SharedPtr<Variable> var = newSrdObj<Variable>();
+  SharedPtr<Variable> var = newSObj<Variable>();
   auto allocaInst = block->getIrBuilder()->CreateAlloca(typeWrapper->getLlvmType(), 0, name);
   allocaInst->setAlignment(targetGenerator->buildTarget->getLlvmDataLayout()->getABITypeAlign(typeWrapper->getLlvmType()));
   var->setLlvmAllocaInst(allocaInst);
@@ -1100,7 +1100,7 @@ Bool TargetGenerator::_prepareIfStatement(
   PREPARE_SELF(targetGenerator, TargetGenerator);
   PREPARE_ARG(context, block, Block);
 
-  SharedPtr<IfContext> ifContext = newSrdObj<IfContext>();
+  SharedPtr<IfContext> ifContext = newSObj<IfContext>();
 
   // Prepare condition context.
   ifContext->setConditionBlock(getSharedPtr(block));
@@ -1183,7 +1183,7 @@ Bool TargetGenerator::_prepareWhileStatement(
   PREPARE_SELF(targetGenerator, TargetGenerator);
   PREPARE_ARG(context, block, Block);
 
-  SharedPtr<LoopContext> loopContext = newSrdObj<LoopContext>();
+  SharedPtr<LoopContext> loopContext = newSObj<LoopContext>();
 
   // Prepare condition context.
   auto condBlock = targetGenerator->prepareBlock(
@@ -1255,7 +1255,7 @@ Bool TargetGenerator::_prepareForStatement(
   PREPARE_SELF(targetGenerator, TargetGenerator);
   PREPARE_ARG(context, block, Block);
 
-  SharedPtr<LoopContext> loopContext = newSrdObj<LoopContext>();
+  SharedPtr<LoopContext> loopContext = newSObj<LoopContext>();
 
   // Prepare condition context.
   auto condBlock = targetGenerator->prepareBlock(
@@ -1373,7 +1373,7 @@ Bool TargetGenerator::_generateCastIntToInt(
   auto llvmCastedValue = block->getIrBuilder()->CreateIntCast(
     cgSrcVal->getLlvmValue(), destTypeWrapper->getLlvmType(), srcTypeWrapper->isSigned()
   );
-  destVal = newSrdObj<Value>(llvmCastedValue, false);
+  destVal = newSObj<Value>(llvmCastedValue, false);
   return true;
 }
 
@@ -1391,7 +1391,7 @@ Bool TargetGenerator::_generateCastIntToFloat(
   } else {
     llvmCastedValue = block->getIrBuilder()->CreateUIToFP(cgSrcVal->getLlvmValue(), destTypeWrapper->getLlvmType());
   }
-  destVal = newSrdObj<Value>(llvmCastedValue, false);
+  destVal = newSObj<Value>(llvmCastedValue, false);
   return true;
 }
 
@@ -1408,7 +1408,7 @@ Bool TargetGenerator::_generateCastFloatToInt(
   } else {
     llvmCastedValue = block->getIrBuilder()->CreateFPToUI(cgSrcVal->getLlvmValue(), destTypeWrapper->getLlvmType());
   }
-  destVal = newSrdObj<Value>(llvmCastedValue, false);
+  destVal = newSObj<Value>(llvmCastedValue, false);
   return true;
 }
 
@@ -1427,7 +1427,7 @@ Bool TargetGenerator::_generateCastFloatToFloat(
   } else {
     llvmCastedValue = block->getIrBuilder()->CreateFPExt(cgSrcVal->getLlvmValue(), destTypeWrapper->getLlvmType());
   }
-  destVal = newSrdObj<Value>(llvmCastedValue, false);
+  destVal = newSObj<Value>(llvmCastedValue, false);
   return true;
 }
 
@@ -1439,7 +1439,7 @@ Bool TargetGenerator::_generateCastIntToPointer(
   PREPARE_ARG(srcVal, cgSrcVal, Value);
   PREPARE_ARG(destType, typeWrapper, Type);
   auto llvmCastedValue = block->getIrBuilder()->CreateIntToPtr(cgSrcVal->getLlvmValue(), typeWrapper->getLlvmType());
-  destVal = newSrdObj<Value>(llvmCastedValue, false);
+  destVal = newSObj<Value>(llvmCastedValue, false);
   return true;
 }
 
@@ -1451,7 +1451,7 @@ Bool TargetGenerator::_generateCastPointerToInt(
   PREPARE_ARG(srcVal, cgSrcVal, Value);
   PREPARE_ARG(destType, typeWrapper, Type);
   auto llvmCastedValue = block->getIrBuilder()->CreatePtrToInt(cgSrcVal->getLlvmValue(), typeWrapper->getLlvmType());
-  destVal = newSrdObj<Value>(llvmCastedValue, false);
+  destVal = newSObj<Value>(llvmCastedValue, false);
   return true;
 }
 
@@ -1463,7 +1463,7 @@ Bool TargetGenerator::_generateCastPointerToPointer(
   PREPARE_ARG(srcVal, cgSrcVal, Value);
   PREPARE_ARG(destType, typeWrapper, Type);
   auto llvmCastedValue = block->getIrBuilder()->CreateBitCast(cgSrcVal->getLlvmValue(), typeWrapper->getLlvmType());
-  destVal = newSrdObj<Value>(llvmCastedValue, false);
+  destVal = newSObj<Value>(llvmCastedValue, false);
   return true;
 }
 
@@ -1484,7 +1484,7 @@ Bool TargetGenerator::_generateVarReference(
 
   if (var != 0) {
     if (var->getLlvmAllocaInst() != 0) {
-      result = newSrdObj<Value>(var->getLlvmAllocaInst(), false);
+      result = newSObj<Value>(var->getLlvmAllocaInst(), false);
     } else if (var->getLlvmGlobalVariable() != 0) {
       llvm::Module *llvmMod = targetGenerator->perFunctionModules ?
         block->getFunction()->llvmModule.get() : targetGenerator->buildTarget->getGlobalLlvmModule();
@@ -1498,7 +1498,7 @@ Bool TargetGenerator::_generateVarReference(
         );
       }
       // Prepare the reference.
-      result = newSrdObj<Value>(llvmVar, false);
+      result = newSObj<Value>(llvmVar, false);
     } else {
       throw EXCEPTION(GenericException, S("Variable definition was not generated correctly."));
     }
@@ -1552,7 +1552,7 @@ Bool TargetGenerator::_generateMemberVarReference(
     ""
   );
 
-  result = newSrdObj<Value>(llvmResult, false);
+  result = newSObj<Value>(llvmResult, false);
   return true;
 }
 
@@ -1591,7 +1591,7 @@ Bool TargetGenerator::_generateArrayElementReference(
       { zero, tgIndex->getLlvmValue() }
     );
 
-    result = newSrdObj<Value>(elemPtr, true);
+    result = newSObj<Value>(elemPtr, true);
     return true;
   }
 
@@ -1611,7 +1611,7 @@ Bool TargetGenerator::_generateArrayElementReference(
         { zero, tgIndex->getLlvmValue() }
       );
 
-      result = newSrdObj<Value>(elemPtr, true);
+      result = newSObj<Value>(elemPtr, true);
       return true;
     }
 
@@ -1625,7 +1625,7 @@ Bool TargetGenerator::_generateArrayElementReference(
       tgIndex->getLlvmValue()
     );
 
-    result = newSrdObj<Value>(elemPtr, true);
+    result = newSObj<Value>(elemPtr, true);
     return true;
   }
 
@@ -1647,7 +1647,7 @@ Bool TargetGenerator::_generateDereference(
   );
   llvmResult->setAlignment(targetGenerator->buildTarget->getLlvmDataLayout()->getABITypeAlign(cgContentType->getLlvmType()));
 
-  result = newSrdObj<Value>(llvmResult, false);
+  result = newSObj<Value>(llvmResult, false);
   return true;
 }
 
@@ -1703,7 +1703,7 @@ Bool TargetGenerator::_generateFunctionPointer(
     functionPtrTypeWrapper->getLlvmType()
   );
 
-  result = newSrdObj<Value>(llvmResult, true);
+  result = newSObj<Value>(llvmResult, true);
   return true;
 }
 
@@ -1736,7 +1736,7 @@ Bool TargetGenerator::_generateFunctionCall(
 
   // Create the call, applying the C ABI to the arguments and result.
   auto llvmResult = targetGenerator->generateAbiCall(builder, funcWrapper->getFunctionType(), llvmFunc, arguments);
-  result = newSrdObj<Value>(llvmResult, false);
+  result = newSObj<Value>(llvmResult, false);
   return true;
 }
 
@@ -1761,7 +1761,7 @@ Bool TargetGenerator::_generateFunctionPtrCall(
 
   // Create the call, applying the C ABI to the arguments and result.
   auto llvmResult = targetGenerator->generateAbiCall(builder, llvmFuncTypeBox, llvmFuncPtrBox->getLlvmValue(), arguments);
-  result = newSrdObj<Value>(llvmResult, false);
+  result = newSObj<Value>(llvmResult, false);
   return true;
 }
 
@@ -1884,7 +1884,7 @@ Bool TargetGenerator::_finishLogicalOr(
   phi->addIncoming(val1Wrapper->getLlvmValue(), block1);
   phi->addIncoming(val2Wrapper->getLlvmValue(), block2->getLlvmBlock());
 
-  result = newSrdObj<Value>(phi);
+  result = newSObj<Value>(phi);
   return true;
 }
 
@@ -1918,7 +1918,7 @@ Bool TargetGenerator::_finishLogicalAnd(
   phi->addIncoming(val1Wrapper->getLlvmValue(), block1);
   phi->addIncoming(val2Wrapper->getLlvmValue(), block2->getLlvmBlock());
 
-  result = newSrdObj<Value>(phi);
+  result = newSObj<Value>(phi);
   return true;
 }
 
@@ -1943,11 +1943,11 @@ Bool TargetGenerator::_generateAdd(
     } else {
       llvmResult = builder->CreateAdd(srcVal1Box->getLlvmValue(), srcVal2Box->getLlvmValue());
     }
-    result = newSrdObj<Value>(llvmResult, false);
+    result = newSObj<Value>(llvmResult, false);
     return true;
   } else if (tgType->isDerivedFrom<FloatType>()) {
     auto llvmResult = builder->CreateFAdd(srcVal1Box->getLlvmValue(), srcVal2Box->getLlvmValue());
-    result = newSrdObj<Value>(llvmResult, false);
+    result = newSObj<Value>(llvmResult, false);
     return true;
   } else if (tgType->isDerivedFrom<PointerType>()) {
     auto ptrType = static_cast<PointerType*>(tgType);
@@ -1958,7 +1958,7 @@ Bool TargetGenerator::_generateAdd(
       srcVal1Box->getLlvmValue(),
       { srcVal2Box->getLlvmValue() }
     );
-    result = newSrdObj<Value>(llvmResult, false);
+    result = newSObj<Value>(llvmResult, false);
     return true;
   }
 
@@ -1983,11 +1983,11 @@ Bool TargetGenerator::_generateSub(
     } else {
       llvmResult = builder->CreateSub(srcVal1Box->getLlvmValue(), srcVal2Box->getLlvmValue());
     }
-    result = newSrdObj<Value>(llvmResult, false);
+    result = newSObj<Value>(llvmResult, false);
     return true;
   } else if (tgType->isDerivedFrom<FloatType>()) {
     auto llvmResult = builder->CreateFSub(srcVal1Box->getLlvmValue(), srcVal2Box->getLlvmValue());
-    result = newSrdObj<Value>(llvmResult, false);
+    result = newSObj<Value>(llvmResult, false);
     return true;
   } else if (tgType->isDerivedFrom<PointerType>()) {
     auto ptrType = static_cast<PointerType*>(tgType);
@@ -1999,7 +1999,7 @@ Bool TargetGenerator::_generateSub(
       srcVal1Box->getLlvmValue(),
       { negIndex }
     );
-    result = newSrdObj<Value>(llvmResult, false);
+    result = newSObj<Value>(llvmResult, false);
     return true;
   }
 
@@ -2024,11 +2024,11 @@ Bool TargetGenerator::_generateMul(
     } else {
       llvmResult = builder->CreateMul(srcVal1Box->getLlvmValue(), srcVal2Box->getLlvmValue());
     }
-    result = newSrdObj<Value>(llvmResult, false);
+    result = newSObj<Value>(llvmResult, false);
     return true;
   } else if (tgType->isDerivedFrom<FloatType>()) {
     auto llvmResult = builder->CreateFMul(srcVal1Box->getLlvmValue(), srcVal2Box->getLlvmValue());
-    result = newSrdObj<Value>(llvmResult, false);
+    result = newSObj<Value>(llvmResult, false);
     return true;
   }
 
@@ -2053,11 +2053,11 @@ Bool TargetGenerator::_generateDiv(
     } else {
       llvmResult = builder->CreateUDiv(srcVal1Box->getLlvmValue(), srcVal2Box->getLlvmValue());
     }
-    result = newSrdObj<Value>(llvmResult, false);
+    result = newSObj<Value>(llvmResult, false);
     return true;
   } else if (tgType->isDerivedFrom<FloatType>()) {
     auto llvmResult = builder->CreateFDiv(srcVal1Box->getLlvmValue(), srcVal2Box->getLlvmValue());
-    result = newSrdObj<Value>(llvmResult, false);
+    result = newSObj<Value>(llvmResult, false);
     return true;
   }
 
@@ -2082,11 +2082,11 @@ Bool TargetGenerator::_generateRem(
     } else {
       llvmResult = builder->CreateURem(srcVal1Box->getLlvmValue(), srcVal2Box->getLlvmValue());
     }
-    result = newSrdObj<Value>(llvmResult, false);
+    result = newSObj<Value>(llvmResult, false);
     return true;
   } else if (tgType->isDerivedFrom<FloatType>()) {
     auto llvmResult = builder->CreateFRem(srcVal1Box->getLlvmValue(), srcVal2Box->getLlvmValue());
-    result = newSrdObj<Value>(llvmResult, false);
+    result = newSObj<Value>(llvmResult, false);
     return true;
   }
 
@@ -2111,7 +2111,7 @@ Bool TargetGenerator::_generateShr(
     llvmResult = builder->CreateLShr(srcVal1Box->getLlvmValue(), srcVal2Box->getLlvmValue());
   }
 
-  result = newSrdObj<Value>(llvmResult, false);
+  result = newSObj<Value>(llvmResult, false);
   return true;
 }
 
@@ -2129,7 +2129,7 @@ Bool TargetGenerator::_generateShl(
     srcVal2Box->getLlvmValue()
   );
 
-  result = newSrdObj<Value>(llvmResult, false);
+  result = newSObj<Value>(llvmResult, false);
   return true;
 }
 
@@ -2147,7 +2147,7 @@ Bool TargetGenerator::_generateAnd(
     srcVal2Box->getLlvmValue()
   );
 
-  result = newSrdObj<Value>(llvmResult, false);
+  result = newSObj<Value>(llvmResult, false);
   return true;
 }
 
@@ -2165,7 +2165,7 @@ Bool TargetGenerator::_generateOr(
     srcVal2Box->getLlvmValue()
   );
 
-  result = newSrdObj<Value>(llvmResult, false);
+  result = newSObj<Value>(llvmResult, false);
   return true;
 }
 
@@ -2183,7 +2183,7 @@ Bool TargetGenerator::_generateXor(
     srcVal2Box->getLlvmValue()
   );
 
-  result = newSrdObj<Value>(llvmResult, false);
+  result = newSObj<Value>(llvmResult, false);
   return true;
 }
 
@@ -2199,7 +2199,7 @@ Bool TargetGenerator::_generateNot(
     srcValBox->getLlvmValue()
   );
 
-  result = newSrdObj<Value>(llvmResult, false);
+  result = newSObj<Value>(llvmResult, false);
   return true;
 }
 
@@ -2215,11 +2215,11 @@ Bool TargetGenerator::_generateNeg(
 
   if (tgType->isDerivedFrom<IntegerType>()) {
     auto llvmResult = builder->CreateNeg(srcValBox->getLlvmValue());
-    result = newSrdObj<Value>(llvmResult, false);
+    result = newSObj<Value>(llvmResult, false);
     return true;
   } else if (tgType->isDerivedFrom<FloatType>()) {
     auto llvmResult = builder->CreateFNeg(srcValBox->getLlvmValue());
-    result = newSrdObj<Value>(llvmResult, false);
+    result = newSObj<Value>(llvmResult, false);
     return true;
   }
 
@@ -2260,7 +2260,7 @@ Bool TargetGenerator::_generateEarlyInc(
 
   auto storeInst = builder->CreateStore(llvmResult, destVarBox->getLlvmValue());
   storeInst->setAlignment(targetGenerator->buildTarget->getLlvmDataLayout()->getABITypeAlign(tgType->getLlvmType()));
-  result = newSrdObj<Value>(llvmResult, false);
+  result = newSObj<Value>(llvmResult, false);
   return true;
 }
 
@@ -2298,7 +2298,7 @@ Bool TargetGenerator::_generateEarlyDec(
 
   auto storeInst = builder->CreateStore(llvmResult, destVarBox->getLlvmValue());
   storeInst->setAlignment(targetGenerator->buildTarget->getLlvmDataLayout()->getABITypeAlign(tgType->getLlvmType()));
-  result = newSrdObj<Value>(llvmResult, false);
+  result = newSObj<Value>(llvmResult, false);
   return true;
 }
 
@@ -2336,7 +2336,7 @@ Bool TargetGenerator::_generateLateInc(
 
   auto storeInst = builder->CreateStore(llvmResult, destVarBox->getLlvmValue());
   storeInst->setAlignment(targetGenerator->buildTarget->getLlvmDataLayout()->getABITypeAlign(tgType->getLlvmType()));
-  result = newSrdObj<Value>(llvmVal, false);
+  result = newSObj<Value>(llvmVal, false);
   return true;
 }
 
@@ -2374,7 +2374,7 @@ Bool TargetGenerator::_generateLateDec(
 
   auto storeInst = builder->CreateStore(llvmResult, destVarBox->getLlvmValue());
   storeInst->setAlignment(targetGenerator->buildTarget->getLlvmDataLayout()->getABITypeAlign(tgType->getLlvmType()));
-  result = newSrdObj<Value>(llvmVal, false);
+  result = newSObj<Value>(llvmVal, false);
   return true;
 }
 
@@ -2509,7 +2509,7 @@ Bool TargetGenerator::_generateNextArg(
     llvmResult = builder->CreateVAArg(srcValBox->getLlvmValue(), tgType->getLlvmType());
   }
 
-  result = newSrdObj<Value>(llvmResult, false);
+  result = newSObj<Value>(llvmResult, false);
   return true;
 }
 
@@ -2526,11 +2526,11 @@ Bool TargetGenerator::_generateEqual(
   PREPARE_ARG(type, tgType, Type);
   if (tgType->isDerivedFrom<IntegerType>() || tgType->isDerivedFrom<PointerType>()) {
     auto llvmResult = block->getIrBuilder()->CreateICmpEQ(srcValBox1->getLlvmValue(), srcValBox2->getLlvmValue());
-    result = newSrdObj<Value>(llvmResult, false);
+    result = newSObj<Value>(llvmResult, false);
     return true;
   } else if (tgType->isDerivedFrom<FloatType>()) {
     auto llvmResult = block->getIrBuilder()->CreateFCmpOEQ(srcValBox1->getLlvmValue(), srcValBox2->getLlvmValue());
-    result = newSrdObj<Value>(llvmResult, false);
+    result = newSObj<Value>(llvmResult, false);
     return true;
   } else {
     throw EXCEPTION(GenericException, S("Invalid operation."));
@@ -2547,11 +2547,11 @@ Bool TargetGenerator::_generateNotEqual(
   PREPARE_ARG(type, tgType, Type);
   if (tgType->isDerivedFrom<IntegerType>() || tgType->isDerivedFrom<PointerType>()) {
     auto llvmResult = block->getIrBuilder()->CreateICmpNE(srcValBox1->getLlvmValue(), srcValBox2->getLlvmValue());
-    result = newSrdObj<Value>(llvmResult, false);
+    result = newSObj<Value>(llvmResult, false);
     return true;
   } else if (tgType->isDerivedFrom<FloatType>()) {
     auto llvmResult = block->getIrBuilder()->CreateFCmpONE(srcValBox1->getLlvmValue(), srcValBox2->getLlvmValue());
-    result = newSrdObj<Value>(llvmResult, false);
+    result = newSObj<Value>(llvmResult, false);
     return true;
   } else {
     throw EXCEPTION(GenericException, S("Invalid operation."));
@@ -2573,11 +2573,11 @@ Bool TargetGenerator::_generateGreaterThan(
     } else {
       llvmResult = block->getIrBuilder()->CreateICmpUGT(srcValBox1->getLlvmValue(), srcValBox2->getLlvmValue());
     }
-    result = newSrdObj<Value>(llvmResult, false);
+    result = newSObj<Value>(llvmResult, false);
     return true;
   } else if (tgType->isDerivedFrom<FloatType>()) {
     auto llvmResult = block->getIrBuilder()->CreateFCmpOGT(srcValBox1->getLlvmValue(), srcValBox2->getLlvmValue());
-    result = newSrdObj<Value>(llvmResult, false);
+    result = newSObj<Value>(llvmResult, false);
     return true;
   } else {
     throw EXCEPTION(GenericException, S("Invalid operation."));
@@ -2599,11 +2599,11 @@ Bool TargetGenerator::_generateGreaterThanOrEqual(
     } else {
       llvmResult = block->getIrBuilder()->CreateICmpUGE(srcValBox1->getLlvmValue(), srcValBox2->getLlvmValue());
     }
-    result = newSrdObj<Value>(llvmResult, false);
+    result = newSObj<Value>(llvmResult, false);
     return true;
   } else if (tgType->isDerivedFrom<FloatType>()) {
     auto llvmResult = block->getIrBuilder()->CreateFCmpOGE(srcValBox1->getLlvmValue(), srcValBox2->getLlvmValue());
-    result = newSrdObj<Value>(llvmResult, false);
+    result = newSObj<Value>(llvmResult, false);
     return true;
   } else {
     throw EXCEPTION(GenericException, S("Invalid operation."));
@@ -2625,11 +2625,11 @@ Bool TargetGenerator::_generateLessThan(
     } else {
       llvmResult = block->getIrBuilder()->CreateICmpULT(srcValBox1->getLlvmValue(), srcValBox2->getLlvmValue());
     }
-    result = newSrdObj<Value>(llvmResult, false);
+    result = newSObj<Value>(llvmResult, false);
     return true;
   } else if (tgType->isDerivedFrom<FloatType>()) {
     auto llvmResult = block->getIrBuilder()->CreateFCmpOLT(srcValBox1->getLlvmValue(), srcValBox2->getLlvmValue());
-    result = newSrdObj<Value>(llvmResult, false);
+    result = newSObj<Value>(llvmResult, false);
     return true;
   } else {
     throw EXCEPTION(GenericException, S("Invalid operation."));
@@ -2651,11 +2651,11 @@ Bool TargetGenerator::_generateLessThanOrEqual(
     } else {
       llvmResult = block->getIrBuilder()->CreateICmpULE(srcValBox1->getLlvmValue(), srcValBox2->getLlvmValue());
     }
-    result = newSrdObj<Value>(llvmResult, false);
+    result = newSObj<Value>(llvmResult, false);
     return true;
   } else if (tgType->isDerivedFrom<FloatType>()) {
     auto llvmResult = block->getIrBuilder()->CreateFCmpOLE(srcValBox1->getLlvmValue(), srcValBox2->getLlvmValue());
-    result = newSrdObj<Value>(llvmResult, false);
+    result = newSObj<Value>(llvmResult, false);
     return true;
   } else {
     throw EXCEPTION(GenericException, S("Invalid operation."));
@@ -2674,7 +2674,7 @@ Bool TargetGenerator::_generateIntLiteral(
   auto llvmResult = llvm::ConstantInt::get(
     *targetGenerator->buildTarget->getLlvmContext(), llvm::APInt(bitCount, value, withSign)
   );
-  destVal = newSrdObj<Value>(llvmResult, true);
+  destVal = newSObj<Value>(llvmResult, true);
   return true;
 }
 
@@ -2689,7 +2689,7 @@ Bool TargetGenerator::_generateFloatLiteral(
   } else {
     llvmResult = llvm::ConstantFP::get(*targetGenerator->buildTarget->getLlvmContext(), llvm::APFloat(value));
   }
-  destVal = newSrdObj<Value>(llvmResult, true);
+  destVal = newSObj<Value>(llvmResult, true);
   return true;
 }
 
@@ -2723,7 +2723,7 @@ Bool TargetGenerator::_generateStringLiteral(
   // TODO: Do we need this setAlignment call? It's marked as deprecated in LLVM 10.0.0.
   // llvmVar->setAlignment(1);
 
-  destVal = newSrdObj<Value>(llvmVar, true);
+  destVal = newSObj<Value>(llvmVar, true);
   return true;
 }
 
@@ -2733,7 +2733,7 @@ Bool TargetGenerator::_generateNullPtrLiteral(
 ) {
   PREPARE_ARG(type, tgType, PointerType);
   auto llvmResult = llvm::ConstantPointerNull::get(static_cast<llvm::PointerType*>(tgType->getLlvmType()));
-  destVal = newSrdObj<Value>(llvmResult, true);
+  destVal = newSObj<Value>(llvmResult, true);
   return true;
 }
 
@@ -2754,7 +2754,7 @@ Bool TargetGenerator::_generateStructLiteral(
     structVals.push_back(value->getLlvmConstant());
   }
   auto llvmResult = llvm::ConstantStruct::get(static_cast<llvm::StructType*>(tgType->getLlvmType()), structVals);
-  destVal = newSrdObj<Value>(llvmResult, true);
+  destVal = newSObj<Value>(llvmResult, true);
   return true;
 }
 
@@ -2774,7 +2774,7 @@ Bool TargetGenerator::_generateArrayLiteral(
     arrayVals.push_back(value->getLlvmConstant());
   }
   auto llvmResult = llvm::ConstantArray::get(static_cast<llvm::ArrayType*>(tgType->getLlvmType()), arrayVals);
-  destVal = newSrdObj<Value>(llvmResult, true);
+  destVal = newSObj<Value>(llvmResult, true);
   return true;
 }
 
@@ -2786,7 +2786,7 @@ Bool TargetGenerator::_generatePointerLiteral(
   PREPARE_ARG(type, tgType, PointerType);
   auto llvmInt = llvm::ConstantInt::get(*targetGenerator->buildTarget->getLlvmContext(), llvm::APInt(64, (uint64_t)value, false));
   auto llvmPtr = llvm::ConstantExpr::getIntToPtr(llvmInt, tgType->getLlvmType());
-  destVal = newSrdObj<Value>(llvmPtr, true);
+  destVal = newSObj<Value>(llvmPtr, true);
   return true;
 }
 
@@ -2848,7 +2848,7 @@ SharedPtr<Block> TargetGenerator::prepareBlock(
   Function *function,
   Bool exitBlock
 ) {
-  auto block = newSrdObj<Block>();
+  auto block = newSObj<Block>();
   block->setLlvmBlock(llvmBlock);
   block->setFunction(function);
   if (!exitBlock) {

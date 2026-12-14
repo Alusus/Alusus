@@ -69,18 +69,18 @@ target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:
 @llvm.global_ctors = appending constant [0 x %LlvmGlobalCtorDtor] zeroinitializer
 @llvm.global_dtors = appending constant [0 x %LlvmGlobalCtorDtor] zeroinitializer
 
-define void @"Main.start()=>(Void)"() {
+define void @"Main.start()=>(void)"() {
 "#block0":
-  call void @"Main.testInteger()=>(Void)"()
-  call void @"Main.testFloat()=>(Void)"()
-  call void @"Main.testMixed()=>(Void)"()
-  call void @"Main.testPointers()=>(Void)"()
-  call void @"Main.testIfStatement(Int[64])=>(Void)"(i64 5)
-  call void @"Main.testIfStatement(Int[64])=>(Void)"(i64 -5)
+  call void @"Main.testInteger()=>(void)"()
+  call void @"Main.testFloat()=>(void)"()
+  call void @"Main.testMixed()=>(void)"()
+  call void @"Main.testPointers()=>(void)"()
+  call void @"Main.testIfStatement(int[64])=>(void)"(i64 5)
+  call void @"Main.testIfStatement(int[64])=>(void)"(i64 -5)
   ret void
 }
 
-define void @"Main.testInteger()=>(Void)"() {
+define void @"Main.testInteger()=>(void)"() {
 "#block1":
   %0 = call i64 (ptr, ...) @printf(ptr @"#anonymous0", i64 1)
   %1 = call i64 (ptr, ...) @printf(ptr @"#anonymous1", i64 0)
@@ -95,7 +95,7 @@ define void @"Main.testInteger()=>(Void)"() {
   ret void
 }
 
-define void @"Main.testFloat()=>(Void)"() {
+define void @"Main.testFloat()=>(void)"() {
 "#block2":
   %0 = call i64 (ptr, ...) @printf(ptr @"#anonymous10", i64 1)
   %1 = call i64 (ptr, ...) @printf(ptr @"#anonymous11", i64 0)
@@ -110,7 +110,7 @@ define void @"Main.testFloat()=>(Void)"() {
   ret void
 }
 
-define void @"Main.testMixed()=>(Void)"() {
+define void @"Main.testMixed()=>(void)"() {
 "#block3":
   %0 = call i64 (ptr, ...) @printf(ptr @"#anonymous20", i64 1)
   %1 = call i64 (ptr, ...) @printf(ptr @"#anonymous21", i64 1)
@@ -127,7 +127,7 @@ define void @"Main.testMixed()=>(Void)"() {
   ret void
 }
 
-define void @"Main.testPointers()=>(Void)"() {
+define void @"Main.testPointers()=>(void)"() {
 "#block4":
   %i = alloca ptr, align 8
   %j = alloca ptr, align 8
@@ -165,7 +165,7 @@ define void @"Main.testPointers()=>(Void)"() {
   ret void
 }
 
-define void @"Main.testIfStatement(Int[64])=>(Void)"(i64 %i) {
+define void @"Main.testIfStatement(int[64])=>(void)"(i64 %i) {
 "#block5":
   %i1 = alloca i64, align 8
   store i64 %i, ptr %i1, align 8

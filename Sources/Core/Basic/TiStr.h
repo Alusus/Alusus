@@ -60,17 +60,17 @@ template <class P> class TiStrBase : public P
 
   public: static SharedPtr<TiStrBase<P>> create(Char const *v)
   {
-    return newSrdObj<TiStrBase<P>>(v);
+    return newSObj<TiStrBase<P>>(v);
   }
 
   public: static SharedPtr<TiStrBase<P>> create(Char const *v, Word c)
   {
-    return newSrdObj<TiStrBase<P>>(v, c);
+    return newSObj<TiStrBase<P>>(v, c);
   }
 
   public: static SharedPtr<TiStrBase<P>> create(WChar const *v, Word c)
   {
-    return newSrdObj<TiStrBase<P>>(v, c);
+    return newSObj<TiStrBase<P>>(v, c);
   }
 
 

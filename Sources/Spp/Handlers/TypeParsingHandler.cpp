@@ -36,7 +36,7 @@ void TypeParsingHandler::onProdEnd(Processing::Parser *parser, Processing::Parse
       auto bracket = static_cast<Core::Ast::Bracket*>(obj);
       if (bracket->getType() != Core::Ast::BracketType::SQUARE) {
         state->addNotice(
-          newSrdObj<Spp::Notices::InvalidTypeElementNotice>(Core::Ast::findSourceLocation(obj))
+          newSObj<Spp::Notices::InvalidTypeElementNotice>(Core::Ast::findSourceLocation(obj))
         );
         state->setData(SharedPtr<Core::Ast::Node>(0));
         return;
@@ -48,7 +48,7 @@ void TypeParsingHandler::onProdEnd(Processing::Parser *parser, Processing::Parse
     } else {
       // Raise an error.
       state->addNotice(
-        newSrdObj<Spp::Notices::InvalidTypeElementNotice>(Core::Ast::findSourceLocation(obj))
+        newSObj<Spp::Notices::InvalidTypeElementNotice>(Core::Ast::findSourceLocation(obj))
       );
       state->setData(SharedPtr<Core::Ast::Node>(0));
       return;

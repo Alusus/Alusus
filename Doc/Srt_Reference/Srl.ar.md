@@ -1115,7 +1115,7 @@ handler this.findPos (key: KeyType): ArchInt;
 
 ترجع تسلسل المفتاح المعطى، أو -1 إن لم يوجد هذا المفتاح.
 
-## الصنف: سـندنا (SrdRef)
+## الصنف: سـندنا (SRef)
 
 قالب سند مشترك يتولى تلقائيا تحرير الكائن عندما تنتهي الحاجة له. يحتفظ هذا السند بعداد لعدد السندات المشتركة
 التي تشير لنفس الكائن. كلما يُتلف أحد السندات يُنقص العداد وعندما يصل العداد لصفر يُتلف الكائن وتحرر ذاكرته.
@@ -1131,8 +1131,8 @@ handler this.findPos (key: KeyType): ArchInt;
 
 ```
 func main {
-  var x: SrdRef[MyType] = SrdRef[MyType].construct();
-  var y: SrdRef[MyType] = x; // Both refs point to same object. Counter is now 2.
+  var x: SRef[MyType] = SRef[MyType].construct();
+  var y: SRef[MyType] = x; // Both refs point to same object. Counter is now 2.
   x.release(); // Counter is now 1 and the object is not freed yet.
   y.release(); // Now the object is destructed and its memory is released.
 }
@@ -1158,7 +1158,7 @@ func main {
 
 ```
 handler this.alloc (): ref[ObjType];
-func alloc (): SrdRef[ObjType];
+func alloc (): SRef[ObjType];
 ```
 
 تقوم هذه الدالة بحجز ذاكرة للكائن، لكنها لا تهيئ الكائن وتترك للمستخدم مسؤولية التهيئة باستخدام `~هيئ`.
@@ -1172,7 +1172,7 @@ func alloc (): SrdRef[ObjType];
 
 ```
 handler this.construct ();
-func construct (): SrdRef[ObjType];
+func construct (): SRef[ObjType];
 ```
 
 تقوم هذه الدالة بحجز ذاكرة للكائن وتهيئته أيضًا. تهيئة الكائن تتم دون أي معطيات لذا لاستخدام هذه الدالة يحتاج
@@ -1188,7 +1188,7 @@ func construct (): SrdRef[ObjType];
 
 ```
 handler this.own (obj: ref[ObType]);
-func own (obj: ref[ObjType]): SrdRef[ObjType];
+func own (obj: ref[ObjType]): SRef[ObjType];
 ```
 
 هذه الدالة تعين كائن هذا السند بكائن متوفر سلفًا. بعد استدعاء هذه الدالة يتولى هذا السند مسؤولية تحرير الكائن
@@ -1216,8 +1216,8 @@ handler this.release();
 ```
 
 ```
-handler this.assign (r: ref[SrdRef[ObjType]]);
-handler this.assign (r: ref[WkRef[ObjType]]);
+handler this.assign (r: ref[SRef[ObjType]]);
+handler this.assign (r: ref[WRef[ObjType]]);
 handler this.assign (c: ref[RefCounter], o: ref[ObjType]);
 ```
 
@@ -1237,9 +1237,9 @@ handler this.assign (c: ref[RefCounter], o: ref[ObjType]);
 ```
 
 ```
-var x: SrdRef[MyType];
+var x: SRef[MyType];
 x.construct();
-var y: SrdRef[SubType];
+var y: SRef[SubType];
 y.assign(x.refCounter, x.subObj);
 
 x.release(); // Nothing will be released as y still holds the object.
@@ -1258,7 +1258,7 @@ handler this.isNull(): Bool;
 
 تتحقق فيما لو كان السند يشير لعدم، أي فيما لو كان مؤشره صفرًا.
 
-## الصنف: سـندهم (WkRef)
+## الصنف: سـندهم (WRef)
 
 قالب سند يشير لكائن لكنه لا يُساهم في تملك الكائن، أي أنه ليس له حصة في عداد السندات الخاص بالكائن. بمعنى آخر، إذا
 كان هذا السند يشير لكان وأتلفت جميع سندات `سـندنا` المشيرة للكائن فإن الكائن سيُحرر رغم وجود `سـندهم` يشير إليه.
@@ -1301,8 +1301,8 @@ handler this.release();
 ```
 
 ```
-handler this.assign (r: ref[SrdRef[ObjType]]);
-handler this.assign (r: ref[WkRef[ObjType]]);
+handler this.assign (r: ref[SRef[ObjType]]);
+handler this.assign (r: ref[WRef[ObjType]]);
 handler this.assign (c: ref[RefCounter], o: ref[ObjType]);
 ```
 
@@ -1324,11 +1324,11 @@ handler this.assign (c: ref[RefCounter], o: ref[ObjType]);
 ```
 
 ```
-var x: SrdRef[MyType];
+var x: SRef[MyType];
 x.construct();
-var y: WkRef[SubType];
+var y: WRef[SubType];
 y.assign(x.refCounter, x.subObj);
-var z: SrdRef[SubType];
+var z: SRef[SubType];
 z = y;
 
 x.release(); // Nothing is released here.
@@ -1347,7 +1347,7 @@ handler this.isNull(): Bool;
 
 تتحقق فيما لو كان السند يشير لعدم، أي فيما لو كان مؤشره صفرًا.
 
-## الصنف: سـندي (UnqRef)
+## الصنف: سـندي (URef)
 
 أبسط أنواع السندات الذكية. هذا السند غير مشترك ولا يستخدم عدادًا للسندات. عند إتلاف هذا السند فإنه سيحرر الكائن
 الذي يملكه مباشرة. مثال:
@@ -1363,10 +1363,10 @@ handler this.isNull(): Bool;
 ```
 
 ```
-var x: UnqRef[MyType];
+var x: URef[MyType];
 x.construct();
 
-var y: UnqRef[MyType];
+var y: URef[MyType];
 y = x; // Error.
 
 x.release(); // Object will be released here.
@@ -1479,7 +1479,7 @@ handler this.getMessage(): String as_ptr;
 ```
 
 ```
-var error: SrdRef[Error];
+var error: SRef[Error];
 ```
 
 #### عمليات التمثيل
@@ -1520,7 +1520,7 @@ func success (v: DataType): Possible[DataType];
 ```
 
 ```
-func failure (err: SrdRef[Error]): Possible[DataType];
+func failure (err: SRef[Error]): Possible[DataType];
 ```
 
 ## الصنف: بـعدم (Nullable)
@@ -2934,7 +2934,7 @@ alignThis[member, Type];
 ماكرو يعطيك سلسلة محارف حرفية (string literal) تحتوي على المسار الكامل للمجلد الذي
 يحتوي ملف الشفرة المصدرية الحالي. لا يأخذ هذا الماكرو أي معطيات.
 
-#### مثل_سندنا (castSrdRef)
+#### مثل_سندنا (castSRef)
 
 ماكرو يُستخدم لتمثيل سند من صنف `سـندنا` كسند بصنف آخر، بشكل مشابه لـ `مثل_سندا` لكن للسندات المشتركة. يستلم معطيين، الأول
 هو متغير `سـندنا` المراد تمثيله، والثاني هو صنف الكائن الهدف. يشارك السند الناتج نفس عداد السندات مع السند الأصلي، لذا فإن
@@ -2946,8 +2946,8 @@ alignThis[member, Type];
 ```
 
 ```
-var x: SrdRef[MyType] = SrdRef[MyType].construct();
-var y: SrdRef[SubType] = castSrdRef[x, SubType];
+var x: SRef[MyType] = SRef[MyType].construct();
+var y: SRef[SubType] = castSRef[x, SubType];
 ```
 
 #### احجز_كائنا (allocObj)

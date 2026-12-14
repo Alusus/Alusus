@@ -45,7 +45,7 @@ template<class T, class P> class TiNumber : public P
 
   public: static SharedPtr<TiNumber<T, P>> create(T v=0)
   {
-    return newSrdObj<TiNumber<T, P>>(v);
+    return newSObj<TiNumber<T, P>>(v);
   }
 
 

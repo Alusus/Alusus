@@ -12,11 +12,11 @@ j
 getFuncNames
 
 Type Names:
-Void
-Null
-Int
-Word
-Float
+void
+null_type
+int
+word
+float
 ptr
 lptr
 ref

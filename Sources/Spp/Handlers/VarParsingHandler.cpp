@@ -39,7 +39,7 @@ void VarParsingHandler::onProdEnd(Processing::Parser *parser, Processing::Parser
         return;
       }
       if (!var->isDerivedFrom<Core::Ast::Definition>()) {
-        state->addNotice(newSrdObj<Spp::Notices::InvalidVarCommandNotice>(Core::Ast::findSourceLocation(expr)));
+        state->addNotice(newSObj<Spp::Notices::InvalidVarCommandNotice>(Core::Ast::findSourceLocation(expr)));
         state->setData(SharedPtr<Core::Ast::Node>(0));
         return;
       }
@@ -95,13 +95,13 @@ SharedPtr<Core::Ast::Node> VarParsingHandler::createVar(
     auto typeAssignmentOp = linkOp->getSecond().ti_cast_get<Core::Ast::AssignmentOperator>();
     if (typeAssignmentOp != 0 && typeAssignmentOp->getType() == S(":=")) {
       state->addNotice(
-        newSrdObj<Spp::Notices::VarInitArgsWithExplicitTypeNotice>(Core::Ast::findSourceLocation(linkOp))
+        newSObj<Spp::Notices::VarInitArgsWithExplicitTypeNotice>(Core::Ast::findSourceLocation(linkOp))
       );
       return SharedPtr<Core::Ast::Node>::null;
     }
     auto def = createTypedVarDef(linkOp, expr->getProdId().get(), Core::Ast::findSourceLocation(expr));
     if (def == 0) {
-      state->addNotice(newSrdObj<Spp::Notices::InvalidVarCommandNotice>(Core::Ast::findSourceLocation(expr)));
+      state->addNotice(newSObj<Spp::Notices::InvalidVarCommandNotice>(Core::Ast::findSourceLocation(expr)));
     }
     return def;
   } else if (assignmentOp != 0 && assignmentOp->getType() == S("=")) {
@@ -117,7 +117,7 @@ SharedPtr<Core::Ast::Node> VarParsingHandler::createVar(
     // `var expression`, where the expression can be either the type of the var or its initial value, which can only
     // be determined later, so we store it as the initial value and let type deduction decide.
     if (astExpr == 0) {
-      state->addNotice(newSrdObj<Spp::Notices::InvalidVarCommandNotice>(Core::Ast::findSourceLocation(expr)));
+      state->addNotice(newSObj<Spp::Notices::InvalidVarCommandNotice>(Core::Ast::findSourceLocation(expr)));
       return SharedPtr<Core::Ast::Node>::null;
     }
     return Spp::Ast::Variable::create({
@@ -131,7 +131,7 @@ SharedPtr<Core::Ast::Node> VarParsingHandler::createVar(
 
   auto name = nameNode.ti_cast_get<Core::Ast::Identifier>();
   if (!valid || name == 0 || initArgs == 0) {
-    state->addNotice(newSrdObj<Spp::Notices::InvalidVarCommandNotice>(Core::Ast::findSourceLocation(expr)));
+    state->addNotice(newSObj<Spp::Notices::InvalidVarCommandNotice>(Core::Ast::findSourceLocation(expr)));
     return SharedPtr<Core::Ast::Node>::null;
   }
 

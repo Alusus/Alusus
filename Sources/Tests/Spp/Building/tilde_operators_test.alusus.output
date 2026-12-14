@@ -86,7 +86,7 @@ define void @__entry__2() {
 
 declare i64 @printf(ptr, ...)
 
-define void @"Main.testPtrAndCnt()=>(Void)"() {
+define void @"Main.testPtrAndCnt()=>(void)"() {
 "#block1":
   %i = alloca i32, align 4
   %pi = alloca ptr, align 8
@@ -120,7 +120,7 @@ define void @"Main.testPtrAndCnt()=>(Void)"() {
   ret void
 }
 
-define void @"Main.testCast()=>(Void)"() {
+define void @"Main.testCast()=>(void)"() {
 "#block2":
   %i = alloca i32, align 4
   %l = alloca i64, align 8
@@ -218,7 +218,7 @@ define void @"Main.testCast()=>(Void)"() {
   ret void
 }
 
-define void @"Main.testSize()=>(Void)"() {
+define void @"Main.testSize()=>(void)"() {
 "#block3":
   %i = alloca i32, align 4
   %pi = alloca ptr, align 8

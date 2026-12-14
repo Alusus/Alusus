@@ -344,13 +344,13 @@ Bool GenericParsingHandler::isProdObjEnforced(ParserState *state)
 
 SharedPtr<Ast::Node> GenericParsingHandler::createListNode(ParserState *state, Int levelIndex)
 {
-  return newSrdObj<Ast::List>();
+  return newSObj<Ast::List>();
 }
 
 
 SharedPtr<Ast::Node> GenericParsingHandler::createRouteNode(ParserState *state, Int levelIndex, Int route)
 {
-  auto routeItem = newSrdObj<Ast::Route>();
+  auto routeItem = newSObj<Ast::Route>();
   routeItem->setRoute(route);
   return routeItem;
 }
@@ -359,7 +359,7 @@ SharedPtr<Ast::Node> GenericParsingHandler::createRouteNode(ParserState *state, 
 SharedPtr<Ast::Node> GenericParsingHandler::createTokenNode(
   ParserState *state, Int levelIndex, Word tokenId, TiStr const *tokenText
 ) {
-  auto token = newSrdObj<Ast::Token>();
+  auto token = newSObj<Ast::Token>();
   token->setId(tokenId);
   token->setText(tokenText);
   return token;

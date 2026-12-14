@@ -58,13 +58,13 @@ define void @"test()"() {
   %5 = call i32 (ptr, ...) @printf(ptr @"#anonymous1", i32 %4)
   call void @"M.B.~terminate(ref[M.B])"(ptr %"#temp1")
   %"#temp2" = alloca %C, align 4
-  call void @"C.~init(ref[C],Int[32])"(ptr %"#temp2", i32 9)
+  call void @"C.~init(ref[C],int[32])"(ptr %"#temp2", i32 9)
   %6 = getelementptr %C, ptr %"#temp2", i32 0, i32 0
   %7 = load i32, ptr %6, align 4
   %8 = call i32 (ptr, ...) @printf(ptr @"#anonymous2", i32 %7)
   call void @"C.~terminate(ref[C])"(ptr %"#temp2")
   %"#temp3" = alloca %C, align 4
-  call void (ptr, i32, ...) @"C.~init(ref[C],Int[32],ArgPack[Int[32],1,0])"(ptr %"#temp3", i32 2, i32 9, i32 10)
+  call void (ptr, i32, ...) @"C.~init(ref[C],int[32],ArgPack[int[32],1,0])"(ptr %"#temp3", i32 2, i32 9, i32 10)
   %9 = getelementptr %C, ptr %"#temp3", i32 0, i32 0
   %10 = load i32, ptr %9, align 4
   %11 = call i32 (ptr, ...) @printf(ptr @"#anonymous3", i32 %10)
@@ -91,7 +91,7 @@ define void @"test()"() {
   %21 = getelementptr %A, ptr %"#temp12", i32 0, i32 0
   %22 = load i32, ptr %20, align 4
   %23 = load i32, ptr %21, align 4
-  call void (ptr, i32, ...) @"C.~init(ref[C],Int[32],ArgPack[Int[32],1,0])"(ptr %c, i32 2, i32 %22, i32 %23)
+  call void (ptr, i32, ...) @"C.~init(ref[C],int[32],ArgPack[int[32],1,0])"(ptr %c, i32 2, i32 %22, i32 %23)
   call void @"A.~terminate(ref[A])"(ptr %"#temp11")
   call void @"A.~terminate(ref[A])"(ptr %"#temp12")
   %"#temp13" = alloca %A, align 4
@@ -102,7 +102,7 @@ define void @"test()"() {
   %25 = getelementptr %A, ptr %"#temp14", i32 0, i32 0
   %26 = load i32, ptr %24, align 4
   %27 = load i32, ptr %25, align 4
-  call void (i32, ...) @"varArgFunc(Int[32],ArgPack[Int[32],0,0])"(i32 2, i32 %26, i32 %27)
+  call void (i32, ...) @"varArgFunc(int[32],ArgPack[int[32],0,0])"(i32 2, i32 %26, i32 %27)
   call void @"A.~terminate(ref[A])"(ptr %"#temp13")
   call void @"A.~terminate(ref[A])"(ptr %"#temp14")
   %28 = load i32, ptr @"!globalC", align 4
@@ -152,7 +152,7 @@ define void @"M.B.~terminate(ref[M.B])"(ptr %this) {
   ret void
 }
 
-define void @"C.~init(ref[C],Int[32])"(ptr %this, i32 %n) {
+define void @"C.~init(ref[C],int[32])"(ptr %this, i32 %n) {
 "#block15":
   %this1 = alloca ptr, align 8
   store ptr %this, ptr %this1, align 8
@@ -174,7 +174,7 @@ define void @"C.~terminate(ref[C])"(ptr %this) {
   ret void
 }
 
-define void @"C.~init(ref[C],Int[32],ArgPack[Int[32],1,0])"(ptr %this, i32 %count, ...) {
+define void @"C.~init(ref[C],int[32],ArgPack[int[32],1,0])"(ptr %this, i32 %count, ...) {
 "#block6":
   %__vaList = alloca %__VaList, align 8
   call void @llvm.va_start(ptr %__vaList)
@@ -241,7 +241,7 @@ define void @E.__autoConstruct__(ptr %this) {
   %5 = getelementptr %A, ptr %"#temp7", i32 0, i32 0
   %6 = load i32, ptr %4, align 4
   %7 = load i32, ptr %5, align 4
-  call void (ptr, i32, ...) @"C.~init(ref[C],Int[32],ArgPack[Int[32],1,0])"(ptr %3, i32 3, i32 %6, i32 %7, i32 5)
+  call void (ptr, i32, ...) @"C.~init(ref[C],int[32],ArgPack[int[32],1,0])"(ptr %3, i32 3, i32 %6, i32 %7, i32 5)
   call void @"A.~terminate(ref[A])"(ptr %"#temp6")
   call void @"A.~terminate(ref[A])"(ptr %"#temp7")
   %"#temp8" = alloca %A, align 4
@@ -256,14 +256,14 @@ define void @E.__autoConstruct__(ptr %this) {
   %11 = load i32, ptr %8, align 4
   %12 = load i32, ptr %9, align 4
   %13 = load i32, ptr %10, align 4
-  call void (i32, ...) @"varArgFunc(Int[32],ArgPack[Int[32],0,0])"(i32 3, i32 %11, i32 %12, i32 %13)
+  call void (i32, ...) @"varArgFunc(int[32],ArgPack[int[32],0,0])"(i32 3, i32 %11, i32 %12, i32 %13)
   call void @"A.~terminate(ref[A])"(ptr %"#temp8")
   call void @"A.~terminate(ref[A])"(ptr %"#temp9")
   call void @"A.~terminate(ref[A])"(ptr %"#temp10")
   ret void
 }
 
-define void @"varArgFunc(Int[32],ArgPack[Int[32],0,0])"(i32 %count, ...) {
+define void @"varArgFunc(int[32],ArgPack[int[32],0,0])"(i32 %count, ...) {
 "#block10":
   %__vaList = alloca %__VaList, align 8
   call void @llvm.va_start(ptr %__vaList)
@@ -293,7 +293,7 @@ define void @__constructor__1() {
   call void @"A.~init(ref[A])"(ptr %"#temp15")
   %0 = getelementptr %A, ptr %"#temp15", i32 0, i32 0
   %1 = load i32, ptr %0, align 4
-  call void (ptr, i32, ...) @"C.~init(ref[C],Int[32],ArgPack[Int[32],1,0])"(ptr @"!globalC", i32 2, i32 %1, i32 2)
+  call void (ptr, i32, ...) @"C.~init(ref[C],int[32],ArgPack[int[32],1,0])"(ptr @"!globalC", i32 2, i32 %1, i32 2)
   call void @"A.~terminate(ref[A])"(ptr %"#temp15")
   ret void
 }

@@ -15,7 +15,7 @@
         use Srl;
 
         @expname[getFromGlobalStorage]
-        func getFromGlobalStorage (ptr[array[Word[8]]]): ptr;
+        func getFromGlobalStorage (CharsPtr): ptr;
 
         macro defTypeInfoGetter[typeName] {
             func getTypeInfo (): ref[Core.Basic.TypeInfo] {
@@ -40,7 +40,7 @@
 
         class TiObjectFactory {
             def createPlain: ptr[function ():ref[TiObject]];
-            def createShared: ptr[function ():SrdRef[TiObject]];
+            def createShared: ptr[function ():SRef[TiObject]];
             def initialize: ptr[function (ref[TiObject])];
             def terminate: ptr[function (ref[TiObject])];
         }
@@ -58,7 +58,7 @@
 
         class TiObject {
             def vtable: ptr;
-            def wkThis: WkRef[this_type];
+            def wkThis: WRef[this_type];
 
             @expname[TiObject_getMyTypeInfo]
             handler this.getMyTypeInfo (): ref[TypeInfo];
@@ -109,8 +109,8 @@
             }
         };
 
-        macro dynCastSrdRef [r, T] SrdRef[T]().{
-            def self: ref[SrdRef[T]](this);
+        macro dynCastSRef [r, T] SRef[T]().{
+            def self: ref[SRef[T]](this);
             r.{
                 if this.obj~ptr != 0 && this.obj.isDerivedFrom(T.getTypeInfo()) {
                     self.assign(this.refCounter, castRef[this.obj, T]);
@@ -130,7 +130,7 @@
         // termination are managed by C++ the same way as objects created by the compiler. Otherwise the reference
         // counter would point to a terminator in JIT code, which is no longer available when objects owned by the
         // compiler, like AST nodes, are released at exit.
-        macro newSrdObj [T] Srl.castSrdRef[T.getTypeInfo().objectFactory.createShared(), T];
+        macro newSObj [T] Srl.castSRef[T.getTypeInfo().objectFactory.createShared(), T];
 
         macro defTiBasicType [name, dataType, uniqueName] {
             class name {
@@ -152,8 +152,8 @@
                 }
                 handler this=dataType this.value~no_deref = value;
 
-                func create (v: dataType): SrdRef[name] {
-                    var r: SrdRef[name] = newSrdObj[name];
+                func create (v: dataType): SRef[name] {
+                    var r: SRef[name] = newSObj[name];
                     r.value~no_deref = v;
                     return r;
                 }
@@ -170,8 +170,8 @@
                 }
                 handler this=dataType this.value = value;
 
-                func create (v: dataType): SrdRef[name] {
-                    var r: SrdRef[name] = newSrdObj[name];
+                func create (v: dataType): SRef[name] {
+                    var r: SRef[name] = newSObj[name];
                     r.value = v;
                     return r;
                 }
@@ -187,8 +187,8 @@
                     BindingOf[this].setMember(fieldName, v);
                 }
 
-                func create (v: dataType): SrdRef[name] {
-                    var r: SrdRef[name] = newSrdObj[name];
+                func create (v: dataType): SRef[name] {
+                    var r: SRef[name] = newSObj[name];
                     BindingOf[r.obj].setMember(fieldName, v);
                     return r;
                 }
@@ -201,13 +201,13 @@
         defTiBasicType[TiBool, Bool, "alusus.org/Core/Core.Basic.TiBoolBase<alusus.org/Core/Core.Basic.TiObject>"];
         defTiBasicType[TiStr, String, "alusus.org/Core/Core.Basic.TiStrBase<alusus.org/Core/Core.Basic.TiObject>"];
         defTiBasicType[TiPtr, ptr, "alusus.org/Core/Core.Basic.TiBox<void*,alusus.org/Core/Core.Basic.TiObject>"];
-        addExtraInitializer[TiStr, ptr[array[Char]]];
+        addExtraInitializer[TiStr, CharsPtr];
 
         class Binding {
             @injection def tiInterface: TiInterface;
 
             @expname[Binding_setMemberByName]
-            handler this.setMember (ptr[array[Char]], ref[TiObject]);
+            handler this.setMember (CharsPtr, ref[TiObject]);
 
             @expname[Binding_setMemberByIndex]
             handler this.setMember (Int, ref[TiObject]);
@@ -216,13 +216,13 @@
             handler this.getMemberCount ():Word;
 
             @expname[Binding_getMemberByName]
-            handler this.getMember (ptr[array[Char]]):ref[TiObject];
+            handler this.getMember (CharsPtr):ref[TiObject];
 
             @expname[Binding_getMemberByIndex]
             handler this.getMember (Int):ref[TiObject];
 
             @expname[Binding_getMemberNeededTypeByName]
-            handler this.getMemberNeededType (ptr[array[Char]]):ref[TypeInfo];
+            handler this.getMemberNeededType (CharsPtr):ref[TypeInfo];
 
             @expname[Binding_getMemberNeededTypeByIndex]
             handler this.getMemberNeededType (Int):ref[TypeInfo];
@@ -231,7 +231,7 @@
             handler this.getMemberKey (Int): Srl.String;
 
             @expname[Binding_findMemberIndex]
-            handler this.findMemberIndex (ptr[array[Char]]): Int;
+            handler this.findMemberIndex (CharsPtr): Int;
 
             defTypeInfoGetter["alusus.org/Core/Core.Basic.Binding"]
         }
@@ -287,19 +287,19 @@
             @injection def containing: Containing[ContentType];
 
             @expname[MapContaining_setElement]
-            handler this.setElement (ptr[array[Char]], ref[ContentType]): Int;
+            handler this.setElement (CharsPtr, ref[ContentType]): Int;
 
             @expname[MapContaining_getElement]
-            handler this.getElement (ptr[array[Char]]): ref[ContentType];
+            handler this.getElement (CharsPtr): ref[ContentType];
 
             @expname[MapContaining_getElementNeededType]
-            handler this.getElementNeededType (ptr[array[Char]]):ref[TypeInfo];
+            handler this.getElementNeededType (CharsPtr):ref[TypeInfo];
 
             @expname[MapContaining_getElementKey]
             handler this.getElementKey (Int): Srl.String;
 
             @expname[MapContaining_findElementIndex]
-            handler this.findElementIndex (ptr[array[Char]]): Int;
+            handler this.findElementIndex (CharsPtr): Int;
 
             defTypeInfoGetter["alusus.org/Core/Core.Basic.MapContaining", ContentType];
 
@@ -312,16 +312,16 @@
             @injection def mapContaining: MapContaining[ContentType];
 
             @expname[DynamicMapContaining_addElement]
-            handler this.addElement (ptr[array[Char]], ref[ContentType]): Int;
+            handler this.addElement (CharsPtr, ref[ContentType]): Int;
 
             @expname[DynamicMapContaining_insertElement]
-            handler this.insertElement (Int, ptr[array[Char]], ref[ContentType]);
+            handler this.insertElement (Int, CharsPtr, ref[ContentType]);
 
             @expname[DynamicMapContaining_removeElementByIndex]
             handler this.removeElement (Int);
 
             @expname[DynamicMapContaining_removeElementByKey]
-            handler this.removeElement (ptr[array[Char]]);
+            handler this.removeElement (CharsPtr);
 
             @expname[DynamicMapContaining_getElementsNeededType]
             handler this.getElementsNeededType ():ref[TypeInfo];

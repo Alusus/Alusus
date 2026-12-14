@@ -243,7 +243,7 @@ Bool ExpressionGenerator::_generate(
       return expGenerator->generate(operand, g, session, result, terminal);
     } else {
       expGenerator->astHelper->getNoticeStore()->add(
-        newSrdObj<Spp::Notices::InvalidOperationNotice>(Core::Ast::findSourceLocation(bracket))
+        newSObj<Spp::Notices::InvalidOperationNotice>(Core::Ast::findSourceLocation(bracket))
       );
       return false;
     }
@@ -261,7 +261,7 @@ Bool ExpressionGenerator::_generate(
     return true;
   }
   expGenerator->astHelper->getNoticeStore()->add(
-    newSrdObj<Spp::Notices::UnsupportedOperationNotice>(Core::Ast::findSourceLocation(astNode))
+    newSObj<Spp::Notices::UnsupportedOperationNotice>(Core::Ast::findSourceLocation(astNode))
   );
   return false;
 }
@@ -279,13 +279,13 @@ Bool ExpressionGenerator::_generateList(
     auto innerNode = astNode->getElement(i);
     if (innerNode == 0) {
       expGenerator->astHelper->getNoticeStore()->add(
-        newSrdObj<Spp::Notices::InvalidExpressionListNotice>(Core::Ast::findSourceLocation(astNode))
+        newSObj<Spp::Notices::InvalidExpressionListNotice>(Core::Ast::findSourceLocation(astNode))
       );
       return false;
     }
     if (terminal == TerminalStatement::YES) {
       expGenerator->astHelper->getNoticeStore()->add(
-        newSrdObj<Spp::Notices::UnreachableCodeNotice>(Core::Ast::findSourceLocation(innerNode))
+        newSObj<Spp::Notices::UnreachableCodeNotice>(Core::Ast::findSourceLocation(innerNode))
       );
       return false;
     }
@@ -326,7 +326,7 @@ Bool ExpressionGenerator::_generateLinkOperator(
 
   if (astNode->getType() != S(".")) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::InvalidOperationNotice>(Core::Ast::findSourceLocation(astNode))
+      newSObj<Spp::Notices::InvalidOperationNotice>(Core::Ast::findSourceLocation(astNode))
     );
     return false;
   }
@@ -372,7 +372,7 @@ Bool ExpressionGenerator::_generateRoundParamPass(
   }
   if (terminal == TerminalStatement::YES) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::UnexpectedTerminalStatementNotice>(Core::Ast::findSourceLocation(astNode))
+      newSObj<Spp::Notices::UnexpectedTerminalStatementNotice>(Core::Ast::findSourceLocation(astNode))
     );
     return false;
   }
@@ -499,7 +499,7 @@ Bool ExpressionGenerator::_generateRoundParamPassOnCallee(
       );
     } else {
       expGenerator->astHelper->getNoticeStore()->add(
-        newSrdObj<Spp::Notices::NoCalleeMatchNotice>(Core::Ast::findSourceLocation(astNode))
+        newSObj<Spp::Notices::NoCalleeMatchNotice>(Core::Ast::findSourceLocation(astNode))
       );
       return false;
     }
@@ -539,7 +539,7 @@ Bool ExpressionGenerator::_generateOperator(
     auto infixOp = static_cast<Core::Ast::InfixOperator*>(astNode);
     if (infixOp->getFirst() == 0 || infixOp->getSecond() == 0) {
       expGenerator->astHelper->getNoticeStore()->add(
-        newSrdObj<Spp::Notices::IncompleteInfixOpNotice>(Core::Ast::findSourceLocation(infixOp))
+        newSObj<Spp::Notices::IncompleteInfixOpNotice>(Core::Ast::findSourceLocation(infixOp))
       );
       return false;
     }
@@ -585,7 +585,7 @@ Bool ExpressionGenerator::_generateOperator(
     auto outfixOp = static_cast<Core::Ast::PrefixOperator*>(astNode);
     if (outfixOp->getOperand() == 0) {
       expGenerator->astHelper->getNoticeStore()->add(
-        newSrdObj<Spp::Notices::IncompleteOutfixOpNotice>(Core::Ast::findSourceLocation(outfixOp))
+        newSObj<Spp::Notices::IncompleteOutfixOpNotice>(Core::Ast::findSourceLocation(outfixOp))
       );
       return false;
     }
@@ -603,7 +603,7 @@ Bool ExpressionGenerator::_generateOperator(
     auto outfixOp = static_cast<Core::Ast::PostfixOperator*>(astNode);
     if (outfixOp->getOperand() == 0) {
       expGenerator->astHelper->getNoticeStore()->add(
-        newSrdObj<Spp::Notices::IncompleteOutfixOpNotice>(Core::Ast::findSourceLocation(outfixOp))
+        newSObj<Spp::Notices::IncompleteOutfixOpNotice>(Core::Ast::findSourceLocation(outfixOp))
       );
       return false;
     }
@@ -641,7 +641,7 @@ Bool ExpressionGenerator::_generateOperator(
   }
   if (terminal == TerminalStatement::YES) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::UnexpectedTerminalStatementNotice>(Core::Ast::findSourceLocation(astNode))
+      newSObj<Spp::Notices::UnexpectedTerminalStatementNotice>(Core::Ast::findSourceLocation(astNode))
     );
     return false;
   }
@@ -682,7 +682,7 @@ Bool ExpressionGenerator::_generateOperator(
       auto outfixOp = static_cast<Core::Ast::OutfixOperator*>(astNode);
       return expGenerator->generateUnaryVarOp(outfixOp, &paramTgValues, &paramAstTypes, g, session, result);
     } else {
-      expGenerator->astHelper->getNoticeStore()->add(newSrdObj<Spp::Notices::NoCalleeMatchNotice>(
+      expGenerator->astHelper->getNoticeStore()->add(newSObj<Spp::Notices::NoCalleeMatchNotice>(
         Core::Ast::findSourceLocation(astNode)
       ));
       return false;
@@ -713,7 +713,7 @@ Bool ExpressionGenerator::_generateLogicalOp(
   if (!expGenerator->generate(astNode->getFirst().get(), g, session, firstResult, terminal)) return false;
   if (terminal == TerminalStatement::YES) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::UnexpectedTerminalStatementNotice>(Core::Ast::findSourceLocation(astNode))
+      newSObj<Spp::Notices::UnexpectedTerminalStatementNotice>(Core::Ast::findSourceLocation(astNode))
     );
     return false;
   }
@@ -732,7 +732,7 @@ Bool ExpressionGenerator::_generateLogicalOp(
   Bool res = expGenerator->generate(astNode->getSecond().get(), g, &childSession, secondResult, terminal);
   if (terminal == TerminalStatement::YES) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::UnexpectedTerminalStatementNotice>(Core::Ast::findSourceLocation(astNode))
+      newSObj<Spp::Notices::UnexpectedTerminalStatementNotice>(Core::Ast::findSourceLocation(astNode))
     );
     return false;
   }
@@ -843,7 +843,7 @@ Bool ExpressionGenerator::_generateArithmeticOp(
   } else {
     // Error.
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::IncompatibleOperatorTypesNotice>(Core::Ast::findSourceLocation(astNode))
+      newSObj<Spp::Notices::IncompatibleOperatorTypesNotice>(Core::Ast::findSourceLocation(astNode))
     );
     return false;
   }
@@ -954,7 +954,7 @@ Bool ExpressionGenerator::_generateBinaryOp(
   } else {
     // Error.
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::IncompatibleOperatorTypesNotice>(Core::Ast::findSourceLocation(astNode))
+      newSObj<Spp::Notices::IncompatibleOperatorTypesNotice>(Core::Ast::findSourceLocation(astNode))
     );
     return false;
   }
@@ -1086,7 +1086,7 @@ Bool ExpressionGenerator::_generateComparisonOp(
     } else {
       // error
       expGenerator->astHelper->getNoticeStore()->add(
-        newSrdObj<Spp::Notices::IncompatibleOperatorTypesNotice>(Core::Ast::findSourceLocation(astNode))
+        newSObj<Spp::Notices::IncompatibleOperatorTypesNotice>(Core::Ast::findSourceLocation(astNode))
       );
       return false;
     }
@@ -1109,7 +1109,7 @@ Bool ExpressionGenerator::_generateComparisonOp(
   } else {
     // Error.
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::IncompatibleOperatorTypesNotice>(Core::Ast::findSourceLocation(astNode))
+      newSObj<Spp::Notices::IncompatibleOperatorTypesNotice>(Core::Ast::findSourceLocation(astNode))
     );
     return false;
   }
@@ -1223,7 +1223,7 @@ Bool ExpressionGenerator::_generateAssign(
   auto astRefType = ti_cast<Ast::ReferenceType>(target.astType);
   if (astRefType == 0) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::IncompatibleOperatorTypesNotice>(Core::Ast::findSourceLocation(astNode))
+      newSObj<Spp::Notices::IncompatibleOperatorTypesNotice>(Core::Ast::findSourceLocation(astNode))
     );
     return false;
   }
@@ -1232,7 +1232,7 @@ Bool ExpressionGenerator::_generateAssign(
   // Raise an error if custom initialization is enabled on this type to avoid possible resource mismanagement.
   if (astContentType->getInitializationMethod(expGenerator->astHelper) != Ast::TypeInitMethod::NONE) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::TypeMissingAssignOpNotice>(Core::Ast::findSourceLocation(astNode))
+      newSObj<Spp::Notices::TypeMissingAssignOpNotice>(Core::Ast::findSourceLocation(astNode))
     );
     return false;
   }
@@ -1247,7 +1247,7 @@ Bool ExpressionGenerator::_generateAssign(
   }
   if (!retVal) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::IncompatibleOperatorTypesNotice>(Core::Ast::findSourceLocation(astNode))
+      newSObj<Spp::Notices::IncompatibleOperatorTypesNotice>(Core::Ast::findSourceLocation(astNode))
     );
     return false;
   }
@@ -1366,7 +1366,7 @@ Bool ExpressionGenerator::_generateBinaryAssignOp(
   auto astRefType = ti_cast<Ast::ReferenceType>(target.astType);
   if (astRefType == 0) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::IncompatibleOperatorTypesNotice>(Core::Ast::findSourceLocation(astNode))
+      newSObj<Spp::Notices::IncompatibleOperatorTypesNotice>(Core::Ast::findSourceLocation(astNode))
     );
     return false;
   }
@@ -1378,7 +1378,7 @@ Bool ExpressionGenerator::_generateBinaryAssignOp(
 
   if (!astContentType->isDerivedFrom<Ast::IntegerType>() || !param.astType->isDerivedFrom<Ast::IntegerType>()) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::IncompatibleOperatorTypesNotice>(Core::Ast::findSourceLocation(astNode))
+      newSObj<Spp::Notices::IncompatibleOperatorTypesNotice>(Core::Ast::findSourceLocation(astNode))
     );
     return false;
   }
@@ -1475,7 +1475,7 @@ Bool ExpressionGenerator::_generateUnaryValOp(
   } else {
     // Error.
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::IncompatibleOperatorTypesNotice>(Core::Ast::findSourceLocation(astNode))
+      newSObj<Spp::Notices::IncompatibleOperatorTypesNotice>(Core::Ast::findSourceLocation(astNode))
     );
     return false;
   }
@@ -1540,7 +1540,7 @@ Bool ExpressionGenerator::_generateIntUnaryValOp(
     } else {
       // Error.
       expGenerator->astHelper->getNoticeStore()->add(
-        newSrdObj<Spp::Notices::IncompatibleOperatorTypesNotice>(Core::Ast::findSourceLocation(astNode))
+        newSObj<Spp::Notices::IncompatibleOperatorTypesNotice>(Core::Ast::findSourceLocation(astNode))
       );
       return false;
     }
@@ -1593,7 +1593,7 @@ Bool ExpressionGenerator::_generateUnaryVarOp(
   auto astRefType = ti_cast<Ast::ReferenceType>(target.astType);
   if (astRefType == 0) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::IncompatibleOperatorTypesNotice>(Core::Ast::findSourceLocation(astNode))
+      newSObj<Spp::Notices::IncompatibleOperatorTypesNotice>(Core::Ast::findSourceLocation(astNode))
     );
     return false;
   }
@@ -1601,7 +1601,7 @@ Bool ExpressionGenerator::_generateUnaryVarOp(
 
   if (!astContentType->isDerivedFrom<Ast::IntegerType>() && !astContentType->isDerivedFrom<Ast::FloatType>()) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::IncompatibleOperatorTypesNotice>(Core::Ast::findSourceLocation(astNode))
+      newSObj<Spp::Notices::IncompatibleOperatorTypesNotice>(Core::Ast::findSourceLocation(astNode))
     );
     return false;
   }
@@ -1670,7 +1670,7 @@ Bool ExpressionGenerator::_generatePointerOp(
   if (!expGenerator->generate(operand, g, session, operandResult, terminal)) return false;
   if (terminal == TerminalStatement::YES) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::UnexpectedTerminalStatementNotice>(Core::Ast::findSourceLocation(astNode))
+      newSObj<Spp::Notices::UnexpectedTerminalStatementNotice>(Core::Ast::findSourceLocation(astNode))
     );
     return false;
   }
@@ -1680,7 +1680,7 @@ Bool ExpressionGenerator::_generatePointerOp(
     auto astFunction = ti_cast<Ast::Function>(operandResult.astNode);
     if (astFunction == 0) {
       expGenerator->astHelper->getNoticeStore()->add(
-        newSrdObj<Spp::Notices::InvalidReferenceNotice>(Core::Ast::findSourceLocation(operand))
+        newSObj<Spp::Notices::InvalidReferenceNotice>(Core::Ast::findSourceLocation(operand))
       );
       return false;
     }
@@ -1688,7 +1688,7 @@ Bool ExpressionGenerator::_generatePointerOp(
     if (!g->generateFunctionDecl(astFunction, session)) return false;
     if (!expGenerator->addFunctionDependencyIfNeeded(session, astFunction)) {
       expGenerator->astHelper->getNoticeStore()->add(
-        newSrdObj<Spp::Notices::CircularFunctionCodeGenNotice>(
+        newSObj<Spp::Notices::CircularFunctionCodeGenNotice>(
           Core::Ast::findSourceLocation(astNode)
         )
       );
@@ -1714,7 +1714,7 @@ Bool ExpressionGenerator::_generatePointerOp(
     auto operandRefAstType = ti_cast<Ast::ReferenceType>(operandResult.astType);
     if (operandRefAstType == 0) {
       expGenerator->astHelper->getNoticeStore()->add(
-        newSrdObj<Spp::Notices::UnsupportedOperationNotice>(Core::Ast::findSourceLocation(astNode))
+        newSObj<Spp::Notices::UnsupportedOperationNotice>(Core::Ast::findSourceLocation(astNode))
       );
       return false;
     }
@@ -1743,7 +1743,7 @@ Bool ExpressionGenerator::_generateAstRefOp(
   Core::Ast::Node *targetAstNode;
   if (!expGenerator->astHelper->getSeeker()->tryGet(operand, astNode->getOwner(), targetAstNode)) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::UnknownSymbolNotice>(Core::Ast::findSourceLocation(operand))
+      newSObj<Spp::Notices::UnknownSymbolNotice>(Core::Ast::findSourceLocation(operand))
     );
     return false;
   }
@@ -1756,7 +1756,7 @@ Bool ExpressionGenerator::_generateAstRefOp(
   auto nodeType = expGenerator->astHelper->getNodeType();
   if (nodeType == 0) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::MissingTypeNotice>(Core::Ast::findSourceLocation(astNode))
+      newSObj<Spp::Notices::MissingTypeNotice>(Core::Ast::findSourceLocation(astNode))
     );
     return false;
   }
@@ -1792,7 +1792,7 @@ Bool ExpressionGenerator::_generateAstLiteralCommand(
   auto nodeType = expGenerator->astHelper->getNodeType();
   if (nodeType == 0) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::MissingTypeNotice>(Core::Ast::findSourceLocation(astNode))
+      newSObj<Spp::Notices::MissingTypeNotice>(Core::Ast::findSourceLocation(astNode))
     );
     return false;
   }
@@ -1831,13 +1831,13 @@ Bool ExpressionGenerator::_generateContentOp(
   if (!expGenerator->generate(operand, g, session, operandResult, terminal)) return false;
   if (operandResult.astType == 0) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::InvalidReferenceNotice>(Core::Ast::findSourceLocation(operand))
+      newSObj<Spp::Notices::InvalidReferenceNotice>(Core::Ast::findSourceLocation(operand))
     );
     return false;
   }
   if (terminal == TerminalStatement::YES) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::UnexpectedTerminalStatementNotice>(Core::Ast::findSourceLocation(astNode))
+      newSObj<Spp::Notices::UnexpectedTerminalStatementNotice>(Core::Ast::findSourceLocation(astNode))
     );
     return false;
   }
@@ -1848,7 +1848,7 @@ Bool ExpressionGenerator::_generateContentOp(
   );
   if (result.astType == 0) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::UnsupportedOperationNotice>(Core::Ast::findSourceLocation(astNode))
+      newSObj<Spp::Notices::UnsupportedOperationNotice>(Core::Ast::findSourceLocation(astNode))
     );
     return false;
   }
@@ -1874,13 +1874,13 @@ Bool ExpressionGenerator::_generateDerefOp(
   if (!expGenerator->generate(operand, g, session, operandResult, terminal)) return false;
   if (operandResult.astType == 0) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::InvalidDerefOperandNotice>(Core::Ast::findSourceLocation(operand))
+      newSObj<Spp::Notices::InvalidDerefOperandNotice>(Core::Ast::findSourceLocation(operand))
     );
     return false;
   }
   if (terminal == TerminalStatement::YES) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::UnexpectedTerminalStatementNotice>(Core::Ast::findSourceLocation(astNode))
+      newSObj<Spp::Notices::UnexpectedTerminalStatementNotice>(Core::Ast::findSourceLocation(astNode))
     );
     return false;
   }
@@ -1893,7 +1893,7 @@ Bool ExpressionGenerator::_generateDerefOp(
   auto refType = ti_cast<Spp::Ast::ReferenceType>(target.astType);
   if (refType == 0) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::InvalidDerefOperandNotice>(Core::Ast::findSourceLocation(operand))
+      newSObj<Spp::Notices::InvalidDerefOperandNotice>(Core::Ast::findSourceLocation(operand))
     );
     return false;
   }
@@ -1930,7 +1930,7 @@ Bool ExpressionGenerator::_generateNoDeref(
   if (!expGenerator->generate(operand, g, session, operandResult, terminal)) return false;
   if (terminal == TerminalStatement::YES) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::UnexpectedTerminalStatementNotice>(Core::Ast::findSourceLocation(operand))
+      newSObj<Spp::Notices::UnexpectedTerminalStatementNotice>(Core::Ast::findSourceLocation(operand))
     );
     return false;
   }
@@ -1943,7 +1943,7 @@ Bool ExpressionGenerator::_generateNoDeref(
     auto refType = ti_cast<Spp::Ast::ReferenceType>(target.astType);
     if (refType == 0) {
       expGenerator->astHelper->getNoticeStore()->add(
-        newSrdObj<Spp::Notices::InvalidNoDerefOperandNotice>(Core::Ast::findSourceLocation(operand))
+        newSObj<Spp::Notices::InvalidNoDerefOperandNotice>(Core::Ast::findSourceLocation(operand))
       );
       return false;
     }
@@ -1975,7 +1975,7 @@ Bool ExpressionGenerator::_generateNoDeref(
     return true;
   } else {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::InvalidNoDerefOperandNotice>(Core::Ast::findSourceLocation(operand))
+      newSObj<Spp::Notices::InvalidNoDerefOperandNotice>(Core::Ast::findSourceLocation(operand))
     );
     return false;
   }
@@ -1997,13 +1997,13 @@ Bool ExpressionGenerator::_generateCastOp(
   if (!expGenerator->generate(operand, g, session, operandResult, terminal)) return false;
   if (operandResult.astType == 0) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::InvalidReferenceNotice>(Core::Ast::findSourceLocation(operand))
+      newSObj<Spp::Notices::InvalidReferenceNotice>(Core::Ast::findSourceLocation(operand))
     );
     return false;
   }
   if (terminal == TerminalStatement::YES) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::UnexpectedTerminalStatementNotice>(Core::Ast::findSourceLocation(astNode))
+      newSObj<Spp::Notices::UnexpectedTerminalStatementNotice>(Core::Ast::findSourceLocation(astNode))
     );
     return false;
   }
@@ -2033,7 +2033,7 @@ Bool ExpressionGenerator::_generateCastOp(
     }
   }
   if (!retVal) {
-    expGenerator->astHelper->getNoticeStore()->add(newSrdObj<Spp::Notices::InvalidCastNotice>(astNode->getSourceLocation()));
+    expGenerator->astHelper->getNoticeStore()->add(newSObj<Spp::Notices::InvalidCastNotice>(astNode->getSourceLocation()));
     return false;
   }
   return true;
@@ -2066,7 +2066,7 @@ Bool ExpressionGenerator::_generatePickOp(
   if (!expGenerator->prepareCallee(operand, &argTypes, S("~pick"), g, session, result, terminal)) return false;
   if (terminal == TerminalStatement::YES) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::UnexpectedTerminalStatementNotice>(Core::Ast::findSourceLocation(astNode))
+      newSObj<Spp::Notices::UnexpectedTerminalStatementNotice>(Core::Ast::findSourceLocation(astNode))
     );
     return false;
   }
@@ -2091,7 +2091,7 @@ Bool ExpressionGenerator::_generateSizeOp(
   if (!expGenerator->generate(operand, g, &childSession, operandResult, terminal)) return false;
   if (terminal == TerminalStatement::YES) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::UnexpectedTerminalStatementNotice>(Core::Ast::findSourceLocation(astNode))
+      newSObj<Spp::Notices::UnexpectedTerminalStatementNotice>(Core::Ast::findSourceLocation(astNode))
     );
     return false;
   }
@@ -2111,7 +2111,7 @@ Bool ExpressionGenerator::_generateSizeOp(
   }
   if (astType == 0) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::InvalidSizeOperandNotice>(Core::Ast::findSourceLocation(operand))
+      newSObj<Spp::Notices::InvalidSizeOperandNotice>(Core::Ast::findSourceLocation(operand))
     );
     return false;
   }
@@ -2175,13 +2175,13 @@ Bool ExpressionGenerator::_generateInitOp(
   if (!expGenerator->generate(operand, g, session, operandResult, terminal)) return false;
   if (operandResult.astType == 0) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::InvalidInitOperandNotice>(Core::Ast::findSourceLocation(operand))
+      newSObj<Spp::Notices::InvalidInitOperandNotice>(Core::Ast::findSourceLocation(operand))
     );
     return false;
   }
   if (terminal == TerminalStatement::YES) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::UnexpectedTerminalStatementNotice>(Core::Ast::findSourceLocation(astNode))
+      newSObj<Spp::Notices::UnexpectedTerminalStatementNotice>(Core::Ast::findSourceLocation(astNode))
     );
     return false;
   }
@@ -2194,7 +2194,7 @@ Bool ExpressionGenerator::_generateInitOp(
   auto astRefType = ti_cast<Ast::ReferenceType>(target.astType);
   if (astRefType == 0) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::InvalidInitOperandNotice>(Core::Ast::findSourceLocation(operand))
+      newSObj<Spp::Notices::InvalidInitOperandNotice>(Core::Ast::findSourceLocation(operand))
     );
     return false;
   }
@@ -2234,13 +2234,13 @@ Bool ExpressionGenerator::_generateTerminateOp(
   if (!expGenerator->generate(operand, g, session, operandResult, terminal)) return false;
   if (operandResult.astType == 0) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::InvalidTerminateOperandNotice>(Core::Ast::findSourceLocation(operand))
+      newSObj<Spp::Notices::InvalidTerminateOperandNotice>(Core::Ast::findSourceLocation(operand))
     );
     return false;
   }
   if (terminal == TerminalStatement::YES) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::UnexpectedTerminalStatementNotice>(Core::Ast::findSourceLocation(astNode))
+      newSObj<Spp::Notices::UnexpectedTerminalStatementNotice>(Core::Ast::findSourceLocation(astNode))
     );
     return false;
   }
@@ -2253,7 +2253,7 @@ Bool ExpressionGenerator::_generateTerminateOp(
   auto astRefType = ti_cast<Ast::ReferenceType>(target.astType);
   if (astRefType == 0) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::InvalidTerminateOperandNotice>(Core::Ast::findSourceLocation(operand))
+      newSObj<Spp::Notices::InvalidTerminateOperandNotice>(Core::Ast::findSourceLocation(operand))
     );
     return false;
   }
@@ -2282,13 +2282,13 @@ Bool ExpressionGenerator::_generateNextArgOp(
   if (!expGenerator->generate(operand, g, session, operandResult, terminal)) return false;
   if (operandResult.astType == 0) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::InvalidReferenceNotice>(Core::Ast::findSourceLocation(operand))
+      newSObj<Spp::Notices::InvalidReferenceNotice>(Core::Ast::findSourceLocation(operand))
     );
     return false;
   }
   if (terminal == TerminalStatement::YES) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::UnexpectedTerminalStatementNotice>(Core::Ast::findSourceLocation(astNode))
+      newSObj<Spp::Notices::UnexpectedTerminalStatementNotice>(Core::Ast::findSourceLocation(astNode))
     );
     return false;
   }
@@ -2300,7 +2300,7 @@ Bool ExpressionGenerator::_generateNextArgOp(
   )) return false;
   if (ti_cast<Ast::ReferenceType>(derefResult.astType) == 0) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::InvalidNextArgNotice>(astNode->getSourceLocation())
+      newSObj<Spp::Notices::InvalidNextArgNotice>(astNode->getSourceLocation())
     );
     return false;
   }
@@ -2321,7 +2321,7 @@ Bool ExpressionGenerator::_generateNextArgOp(
       session->getTgContext(), targetTgType, derefResult.targetData.get(), result.targetData
     );
     if (!retVal) {
-      expGenerator->astHelper->getNoticeStore()->add(newSrdObj<Spp::Notices::InvalidNextArgNotice>(astNode->getSourceLocation()));
+      expGenerator->astHelper->getNoticeStore()->add(newSObj<Spp::Notices::InvalidNextArgNotice>(astNode->getSourceLocation()));
       return false;
     }
   }
@@ -2344,13 +2344,13 @@ Bool ExpressionGenerator::_generateUseInOp(
   if (!expGenerator->generate(operand, g, session, result, terminal)) return false;
   if (result.astType == 0) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::InvalidReferenceNotice>(Core::Ast::findSourceLocation(operand))
+      newSObj<Spp::Notices::InvalidReferenceNotice>(Core::Ast::findSourceLocation(operand))
     );
     return false;
   }
   if (terminal == TerminalStatement::YES) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::UnexpectedTerminalStatementNotice>(
+      newSObj<Spp::Notices::UnexpectedTerminalStatementNotice>(
         Core::Ast::findSourceLocation(astNode->getBody().get())
       )
     );
@@ -2360,7 +2360,7 @@ Bool ExpressionGenerator::_generateUseInOp(
   auto refType = ti_cast<Ast::ReferenceType>(result.astType);
   if (refType == 0) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::InvalidUseInTargetNotice>(Core::Ast::findSourceLocation(operand))
+      newSObj<Spp::Notices::InvalidUseInTargetNotice>(Core::Ast::findSourceLocation(operand))
     );
     return false;
   }
@@ -2528,7 +2528,7 @@ Bool ExpressionGenerator::_generateInnerFunction(
   if (!g->generateFunctionDecl(astFunction, session)) return false;
   if (!expGenerator->addFunctionDependencyIfNeeded(session, astFunction)) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::CircularFunctionCodeGenNotice>(
+      newSObj<Spp::Notices::CircularFunctionCodeGenNotice>(
         Core::Ast::findSourceLocation(astFunction)
       )
     );
@@ -2570,7 +2570,7 @@ Bool ExpressionGenerator::_generateReferenceToNonObjectMember(
       !session->isAstComputationOnly() &&
       expGenerator->getAstHelper()->getVariableDomain(obj) == Ast::DefinitionDomain::OBJECT
     ) {
-      expGenerator->astHelper->getNoticeStore()->add(newSrdObj<Spp::Notices::InvalidObjectMemberAccessNotice>(
+      expGenerator->astHelper->getNoticeStore()->add(newSObj<Spp::Notices::InvalidObjectMemberAccessNotice>(
         Core::Ast::findSourceLocation(astNode)
       ));
       retVal = false;
@@ -2611,7 +2611,7 @@ Bool ExpressionGenerator::_generateReferenceToNonObjectMember(
     );
   } else {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::InvalidReferenceNotice>(Core::Ast::findSourceLocation(astNode))
+      newSObj<Spp::Notices::InvalidReferenceNotice>(Core::Ast::findSourceLocation(astNode))
     );
   }
 
@@ -2648,7 +2648,7 @@ Bool ExpressionGenerator::_generateVarReference(
       // means the user is acccessing the variable above their definition.
       tgVar = session->getEda()->tryGetCodeGenData<TiObject>(varAstNode);
       if (tgVar == 0) {
-        expGenerator->astHelper->getNoticeStore()->add(newSrdObj<Spp::Notices::UninitializedVariableNotice>(
+        expGenerator->astHelper->getNoticeStore()->add(newSObj<Spp::Notices::UninitializedVariableNotice>(
           Core::Ast::findSourceLocation(refAstNode)
         ));
         return false;
@@ -2685,7 +2685,7 @@ Bool ExpressionGenerator::_generateMemberVarReference(
 
   // Make sure the var is an object member.
   if (expGenerator->getAstHelper()->getVariableDomain(astMemberVar) != Ast::DefinitionDomain::OBJECT) {
-    expGenerator->astHelper->getNoticeStore()->add(newSrdObj<Spp::Notices::InvalidGlobalDefAccessNotice>(
+    expGenerator->astHelper->getNoticeStore()->add(newSObj<Spp::Notices::InvalidGlobalDefAccessNotice>(
       Core::Ast::findSourceLocation(astNode)
     ));
     return false;
@@ -2707,7 +2707,7 @@ Bool ExpressionGenerator::_generateMemberVarReference(
   auto tgMemberVar = session->getEda()->tryGetCodeGenData<TiObject>(astMemberVar);
   if (tgMemberVar == 0) {
     // This situation will only happen if we have circular code generation.
-    expGenerator->astHelper->getNoticeStore()->add(newSrdObj<Spp::Notices::CircularUserTypeCodeGenNotice>(
+    expGenerator->astHelper->getNoticeStore()->add(newSObj<Spp::Notices::CircularUserTypeCodeGenNotice>(
       Core::Ast::findSourceLocation(astNode)
     ));
     return false;
@@ -2802,7 +2802,7 @@ Bool ExpressionGenerator::_generateFunctionCall(
   if (!g->generateFunctionDecl(callee, session)) return false;
   if (!expGenerator->addFunctionDependencyIfNeeded(session, callee)) {
     expGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::CircularFunctionCodeGenNotice>(
+      newSObj<Spp::Notices::CircularFunctionCodeGenNotice>(
         Core::Ast::findSourceLocation(astNode)
       )
     );
@@ -3058,7 +3058,7 @@ Bool ExpressionGenerator::_prepareCalleeLookupRequest(
     if (!expGenerator->generate(first, g, session, prevResult, terminal)) return false;
     if (terminal == TerminalStatement::YES) {
       expGenerator->astHelper->getNoticeStore()->add(
-        newSrdObj<Spp::Notices::UnreachableCodeNotice>(
+        newSObj<Spp::Notices::UnreachableCodeNotice>(
           Core::Ast::findSourceLocation(linkOperator->getSecond().get())
         )
       );
@@ -3085,7 +3085,7 @@ Bool ExpressionGenerator::_prepareCalleeLookupRequest(
         auto refType = ti_cast<Ast::ReferenceType>(prevResult.astType);
         if (refType == 0) {
           expGenerator->astHelper->getNoticeStore()->add(
-            newSrdObj<Spp::Notices::InvalidUseInTargetNotice>(Core::Ast::findSourceLocation(linkOperator))
+            newSObj<Spp::Notices::InvalidUseInTargetNotice>(Core::Ast::findSourceLocation(linkOperator))
           );
           return false;
         }
@@ -3100,7 +3100,7 @@ Bool ExpressionGenerator::_prepareCalleeLookupRequest(
         return true;
       } else {
         expGenerator->astHelper->getNoticeStore()->add(
-          newSrdObj<Spp::Notices::InvalidOperationNotice>(Core::Ast::findSourceLocation(linkOperator))
+          newSObj<Spp::Notices::InvalidOperationNotice>(Core::Ast::findSourceLocation(linkOperator))
         );
         return false;
       }
@@ -3117,13 +3117,13 @@ Bool ExpressionGenerator::_prepareCalleeLookupRequest(
         return true;
       } else {
         expGenerator->astHelper->getNoticeStore()->add(
-          newSrdObj<Spp::Notices::InvalidOperationNotice>(Core::Ast::findSourceLocation(linkOperator))
+          newSObj<Spp::Notices::InvalidOperationNotice>(Core::Ast::findSourceLocation(linkOperator))
         );
         return false;
       }
     } else {
       expGenerator->astHelper->getNoticeStore()->add(
-        newSrdObj<Spp::Notices::InvalidDotOpTargetNotice>(Core::Ast::findSourceLocation(linkOperator))
+        newSObj<Spp::Notices::InvalidDotOpTargetNotice>(Core::Ast::findSourceLocation(linkOperator))
       );
       return false;
     }
@@ -3148,7 +3148,7 @@ Bool ExpressionGenerator::_prepareCalleeLookupRequest(
       if (!expGenerator->generate(operand, g, session, prevResult, terminal)) return false;
       if (terminal == TerminalStatement::YES) {
         expGenerator->astHelper->getNoticeStore()->add(
-          newSrdObj<Spp::Notices::UnexpectedTerminalStatementNotice>(Core::Ast::findSourceLocation(operand))
+          newSObj<Spp::Notices::UnexpectedTerminalStatementNotice>(Core::Ast::findSourceLocation(operand))
         );
         return false;
       }
@@ -3368,13 +3368,13 @@ Bool ExpressionGenerator::_generateParams(
     if (!expGenerator->generate(astNode, g, session, result, terminal)) return false;
     if (result.astType == 0) {
       expGenerator->astHelper->getNoticeStore()->add(
-        newSrdObj<Spp::Notices::InvalidReferenceNotice>(Core::Ast::findSourceLocation(astNode))
+        newSObj<Spp::Notices::InvalidReferenceNotice>(Core::Ast::findSourceLocation(astNode))
       );
       return false;
     }
     if (terminal == TerminalStatement::YES) {
       expGenerator->astHelper->getNoticeStore()->add(
-        newSrdObj<Spp::Notices::UnexpectedTerminalStatementNotice>(Core::Ast::findSourceLocation(astNode))
+        newSObj<Spp::Notices::UnexpectedTerminalStatementNotice>(Core::Ast::findSourceLocation(astNode))
       );
       return false;
     }
@@ -3422,7 +3422,7 @@ Bool ExpressionGenerator::castLogicalOperand(
   auto boolType = this->astHelper->getBoolType();
   if (astType == 0) {
     this->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::InvalidLogicalOperandNotice>(Core::Ast::findSourceLocation(astNode))
+      newSObj<Spp::Notices::InvalidLogicalOperandNotice>(Core::Ast::findSourceLocation(astNode))
     );
     return false;
   }
@@ -3430,14 +3430,14 @@ Bool ExpressionGenerator::castLogicalOperand(
     GenResult castResult;
     if (!g->generateCast(session, astType, boolType, astNode, tgValue, true, castResult)) {
       this->astHelper->getNoticeStore()->add(
-        newSrdObj<Spp::Notices::InvalidLogicalOperandNotice>(Core::Ast::findSourceLocation(astNode))
+        newSObj<Spp::Notices::InvalidLogicalOperandNotice>(Core::Ast::findSourceLocation(astNode))
       );
       return false;
     }
     result = castResult.targetData;
   } else if (!this->astHelper->isCastableTo(astType, boolType, true)) {
     this->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::InvalidLogicalOperandNotice>(Core::Ast::findSourceLocation(astNode))
+      newSObj<Spp::Notices::InvalidLogicalOperandNotice>(Core::Ast::findSourceLocation(astNode))
     );
     return false;
   }

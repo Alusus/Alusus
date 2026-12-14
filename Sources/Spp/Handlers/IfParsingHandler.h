@@ -44,12 +44,12 @@ class IfParsingHandler : public Core::Processing::Handlers::GenericParsingHandle
     ASSERT(expr != 0);
 
     if (expr->getCount() != 3 && expr->getCount() != 5) {
-      state->addNotice(newSrdObj<Spp::Notices::InvalidIfStatementNotice>(Core::Ast::findSourceLocation(expr)));
+      state->addNotice(newSObj<Spp::Notices::InvalidIfStatementNotice>(Core::Ast::findSourceLocation(expr)));
       state->setData(SharedPtr<Core::Ast::Node>(0));
       return;
     }
 
-    auto newObj = newSrdObj<Spp::Ast::IfStatement>();
+    auto newObj = newSObj<Spp::Ast::IfStatement>();
     newObj->setSourceLocation(Core::Ast::findSourceLocation(expr));
     newObj->setProdId(expr->getProdId());
     newObj->setCondition(expr->get(1));

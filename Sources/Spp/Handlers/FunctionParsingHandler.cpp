@@ -24,7 +24,7 @@ void FunctionParsingHandler::onProdEnd(Processing::Parser *parser, Processing::P
 
   if (expr == 0) {
     // The function type has no args and no body.
-    auto functionType = newSrdObj<Spp::Ast::FunctionType>();
+    auto functionType = newSObj<Spp::Ast::FunctionType>();
     auto node = state->getData().get();
     functionType->setArgTypes(SharedPtr<Core::Ast::Map>::null);
     functionType->setRetType(SharedPtr<Core::Ast::Node>::null);
@@ -58,7 +58,7 @@ void FunctionParsingHandler::onProdEnd(Processing::Parser *parser, Processing::P
       if (bracket == 0) {
         // Raise an error.
         state->addNotice(
-          newSrdObj<Spp::Notices::InvalidFunctionSignatureNotice>(Core::Ast::findSourceLocation(obj))
+          newSObj<Spp::Notices::InvalidFunctionSignatureNotice>(Core::Ast::findSourceLocation(obj))
         );
         state->setData(SharedPtr<Core::Ast::Node>(0));
         return;
@@ -83,14 +83,14 @@ void FunctionParsingHandler::onProdEnd(Processing::Parser *parser, Processing::P
     } else {
       // Raise an error.
       state->addNotice(
-        newSrdObj<Spp::Notices::InvalidFunctionElementNotice>(Core::Ast::findSourceLocation(obj))
+        newSObj<Spp::Notices::InvalidFunctionElementNotice>(Core::Ast::findSourceLocation(obj))
       );
       state->setData(SharedPtr<Core::Ast::Node>(0));
       return;
     }
   }
 
-  auto functionType = newSrdObj<Spp::Ast::FunctionType>();
+  auto functionType = newSObj<Spp::Ast::FunctionType>();
   functionType->setArgTypes(args);
   functionType->setRetType(retType);
   functionType->setSourceLocation(Core::Ast::findSourceLocation(expr));
@@ -103,7 +103,7 @@ void FunctionParsingHandler::onProdEnd(Processing::Parser *parser, Processing::P
   SharedPtr<Core::Ast::Node> stateData = functionType;
 
   if (body != 0) {
-    auto function = newSrdObj<Spp::Ast::Function>();
+    auto function = newSObj<Spp::Ast::Function>();
     function->setType(functionType);
     function->setBody(getSharedPtr(body));
     function->setSourceLocation(Core::Ast::findSourceLocation(expr));
@@ -119,7 +119,7 @@ void FunctionParsingHandler::onProdEnd(Processing::Parser *parser, Processing::P
     }
   } else if (tmpltArgs != 0) {
     state->addNotice(
-      newSrdObj<Spp::Notices::TemplateFunctionLacksBodyNotice>(Core::Ast::findSourceLocation(expr))
+      newSObj<Spp::Notices::TemplateFunctionLacksBodyNotice>(Core::Ast::findSourceLocation(expr))
     );
     state->setData(SharedPtr<Core::Ast::Node>(0));
     return;
@@ -148,18 +148,18 @@ Bool FunctionParsingHandler::parseArgs(
     return true;
   } else if (args->isDerivedFrom<Core::Ast::List>()) {
     auto argsList = args.s_cast<Core::Ast::List>();
-    result = newSrdObj<Core::Ast::Map>();
+    result = newSObj<Core::Ast::Map>();
     for (Int i = 0; i < argsList->getCount(); ++i) {
       auto arg = argsList->get(i);
       if (arg == 0) {
-        state->addNotice(newSrdObj<Spp::Notices::InvalidFunctionArgNotice>(Core::Ast::findSourceLocation(bracket)));
+        state->addNotice(newSObj<Spp::Notices::InvalidFunctionArgNotice>(Core::Ast::findSourceLocation(bracket)));
         return false;
       }
       if (!this->parseArg(state, arg, result)) return false;
     }
     return true;
   } else {
-    result = newSrdObj<Core::Ast::Map>();
+    result = newSObj<Core::Ast::Map>();
     if (!this->parseArg(state, args, result)) return false;
     return true;
   }
@@ -176,13 +176,13 @@ Bool FunctionParsingHandler::parseArg(
   if (link != 0 && link->getType() == S(":")) {
     auto identifier = link->getFirst().ti_cast_get<Core::Ast::Identifier>();
     if (identifier == 0) {
-      state->addNotice(newSrdObj<Spp::Notices::InvalidFunctionArgNameNotice>(Core::Ast::findSourceLocation(link)));
+      state->addNotice(newSObj<Spp::Notices::InvalidFunctionArgNameNotice>(Core::Ast::findSourceLocation(link)));
       return false;
     }
     name = identifier->getValue().get();
     type = link->getSecond();
     if (type == 0) {
-      state->addNotice(newSrdObj<Spp::Notices::InvalidFunctionArgTypeNotice>(Core::Ast::findSourceLocation(link)));
+      state->addNotice(newSObj<Spp::Notices::InvalidFunctionArgTypeNotice>(Core::Ast::findSourceLocation(link)));
       return false;
     }
   } else {
@@ -192,7 +192,7 @@ Bool FunctionParsingHandler::parseArg(
   }
   if (result->findIndex(name) != -1) {
     // This arg name is already in use.
-    state->addNotice(newSrdObj<Spp::Notices::InvalidFunctionArgNameNotice>(Core::Ast::findSourceLocation(link)));
+    state->addNotice(newSObj<Spp::Notices::InvalidFunctionArgNameNotice>(Core::Ast::findSourceLocation(link)));
     return false;
   }
   result->set(name, type);
@@ -252,7 +252,7 @@ Bool FunctionParsingHandler::processExpnameModifier(
     // which shouldn't accept expname modifiers.
     if (functionType == 0) return false;
 
-    auto newFunction = newSrdObj<Spp::Ast::Function>();
+    auto newFunction = newSObj<Spp::Ast::Function>();
     newFunction->setType(functionType);
     newFunction->setSourceLocation(Core::Ast::findSourceLocation(functionType));
     newFunction->setProdId(functionType->getProdId());
@@ -336,7 +336,7 @@ Bool FunctionParsingHandler::processInlineModifier(
   // Only functions with bodies can be inlined.
   auto function = ti_cast<Spp::Ast::Function>(data);
   if (function == 0 || function->getBody() == 0) {
-    state->addNotice(newSrdObj<Spp::Notices::InvalidInlineFunctionNotice>(
+    state->addNotice(newSObj<Spp::Notices::InvalidInlineFunctionNotice>(
       Core::Ast::findSourceLocation(modifierData.get())
     ));
     return true;
