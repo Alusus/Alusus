@@ -28,21 +28,21 @@ define void @"test()"() {
   store i32 1, ptr %7, align 4
   store i32 2, ptr getelementptr (%Inner, ptr @"!o", i32 0, i32 1), align 4
   %8 = load ptr, ptr @"!o", align 8
-  %9 = call i32 @"InnerMost.getA()(ref[InnerMost])=>(Int[32])"(ptr %8)
-  %10 = call i32 @"Inner.getI()(ref[Inner])=>(Int[32])"(ptr @"!o")
-  %11 = call i32 @"Inner.()(ref[Inner])=>(Int[32])"(ptr @"!o")
+  %9 = call i32 @"InnerMost.getA()(ref[InnerMost])=>(int[32])"(ptr %8)
+  %10 = call i32 @"Inner.getI()(ref[Inner])=>(int[32])"(ptr @"!o")
+  %11 = call i32 @"Inner.()(ref[Inner])=>(int[32])"(ptr @"!o")
   %12 = call i32 (ptr, ...) @printf(ptr @"#anonymous1", i32 %9, i32 %10, i32 %11)
   store i32 4, ptr getelementptr inbounds (%Outer, ptr @"!o", i32 0, i32 1), align 4
   %13 = load ptr, ptr @"!o", align 8
-  %14 = call ptr @"InnerMost.=(ref[InnerMost],Int[32])=>(ref[InnerMost])"(ptr %13, i32 17)
+  %14 = call ptr @"InnerMost.=(ref[InnerMost],int[32])=>(ref[InnerMost])"(ptr %13, i32 17)
   %15 = call ptr @"getO()=>(ref[Outer])"()
   %16 = getelementptr %Outer, ptr %15, i32 0, i32 0
   %17 = getelementptr %Inner, ptr %16, i32 0, i32 0
   %18 = load ptr, ptr %17, align 8
-  %19 = call i32 @"InnerMost.getA()(ref[InnerMost])=>(Int[32])"(ptr %18)
+  %19 = call i32 @"InnerMost.getA()(ref[InnerMost])=>(int[32])"(ptr %18)
   %20 = call ptr @"getO()=>(ref[Outer])"()
   %21 = getelementptr %Outer, ptr %20, i32 0, i32 0
-  %22 = call i32 @"Inner.getI()(ref[Inner])=>(Int[32])"(ptr %21)
+  %22 = call i32 @"Inner.getI()(ref[Inner])=>(int[32])"(ptr %21)
   %23 = call ptr @"getO()=>(ref[Outer])"()
   %24 = getelementptr %Outer, ptr %23, i32 0, i32 0
   %25 = getelementptr %Inner, ptr %24, i32 0, i32 1
@@ -50,7 +50,7 @@ define void @"test()"() {
   %27 = getelementptr %Outer, ptr %26, i32 0, i32 1
   %28 = call ptr @"getO()=>(ref[Outer])"()
   %29 = getelementptr %Outer, ptr %28, i32 0, i32 0
-  %30 = call i32 @"Inner.()(ref[Inner])=>(Int[32])"(ptr %29)
+  %30 = call i32 @"Inner.()(ref[Inner])=>(int[32])"(ptr %29)
   %31 = load i32, ptr %25, align 4
   %32 = load i32, ptr %27, align 4
   %33 = call i32 (ptr, ...) @printf(ptr @"#anonymous2", i32 %19, i32 %22, i32 %31, i32 %32, i32 %30)
@@ -59,7 +59,7 @@ define void @"test()"() {
 
 declare i32 @printf(ptr, ...)
 
-define i32 @"InnerMost.getA()(ref[InnerMost])=>(Int[32])"(ptr %this) {
+define i32 @"InnerMost.getA()(ref[InnerMost])=>(int[32])"(ptr %this) {
 "#block1":
   %this1 = alloca ptr, align 8
   store ptr %this, ptr %this1, align 8
@@ -69,7 +69,7 @@ define i32 @"InnerMost.getA()(ref[InnerMost])=>(Int[32])"(ptr %this) {
   ret i32 %2
 }
 
-define i32 @"Inner.getI()(ref[Inner])=>(Int[32])"(ptr %this) {
+define i32 @"Inner.getI()(ref[Inner])=>(int[32])"(ptr %this) {
 "#block2":
   %this1 = alloca ptr, align 8
   store ptr %this, ptr %this1, align 8
@@ -79,7 +79,7 @@ define i32 @"Inner.getI()(ref[Inner])=>(Int[32])"(ptr %this) {
   ret i32 %2
 }
 
-define i32 @"Inner.()(ref[Inner])=>(Int[32])"(ptr %this) {
+define i32 @"Inner.()(ref[Inner])=>(int[32])"(ptr %this) {
 "#block3":
   %this1 = alloca ptr, align 8
   store ptr %this, ptr %this1, align 8
@@ -90,7 +90,7 @@ define i32 @"Inner.()(ref[Inner])=>(Int[32])"(ptr %this) {
   ret i32 %3
 }
 
-define ptr @"InnerMost.=(ref[InnerMost],Int[32])=>(ref[InnerMost])"(ptr %this, i32 %value) {
+define ptr @"InnerMost.=(ref[InnerMost],int[32])=>(ref[InnerMost])"(ptr %this, i32 %value) {
 "#block4":
   %this1 = alloca ptr, align 8
   store ptr %this, ptr %this1, align 8

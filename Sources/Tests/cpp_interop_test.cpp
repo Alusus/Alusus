@@ -13,18 +13,18 @@ class Test {
   }
 };
 
-DL_EXPORTED SharedPtr<Test> getTestSrdRef() {
-  return newSrdObj<Test>(61);
+DL_EXPORTED SharedPtr<Test> getTestSRef() {
+  return newSObj<Test>(61);
 }
 
-DL_EXPORTED void setTestSrdRef(SharedPtr<Test> r) {
+DL_EXPORTED void setTestSRef(SharedPtr<Test> r) {
   static SharedPtr<Test> ref;
   ref = r;
-  if (r != 0) outStream << "setTestSrdRef from C++, " << r->i << "\n";
+  if (r != 0) outStream << "setTestSRef from C++, " << r->i << "\n";
 }
 
-DL_EXPORTED SharedPtr<Test> setAndGetTestSrdRef(SharedPtr<Test> r) {
-  outStream << "setAndGetTestSrdRef, " << r.getRefCounter()->count << " " << r->i << "\n";
+DL_EXPORTED SharedPtr<Test> setAndGetTestSRef(SharedPtr<Test> r) {
+  outStream << "setAndGetTestSRef, " << r.getRefCounter()->count << " " << r->i << "\n";
   return r;
 }
 

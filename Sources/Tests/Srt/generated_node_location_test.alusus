@@ -4,7 +4,7 @@ use Srl;
 use Core.Basic;
 use Core.Ast;
 
-// Errors in nodes that are generated without a source location, like ones created with newSrdObj, should be reported
+// Errors in nodes that are generated without a source location, like ones created with newSObj, should be reported
 // at the location of the closest element enclosing them.
 
 func findDef (body: ref[Containing[Node]], name: ptr[array[Char]]): ref[Definition] {
@@ -35,7 +35,7 @@ func test {
     preprocess {
         def body: ref[Containing[Node]](getInterface[Spp.astMgr.getCurrentPreprocessOwner(), Containing[Node]]);
         // Replace `x` in the call above with a Passage to x's definition rather than its subject, which is invalid.
-        var passage: SrdRef[Passage] = newSrdObj[Passage];
+        var passage: SRef[Passage] = newSObj[Passage];
         passage.target = findDef(body, "x");
         findCallArgs(body).setElement(1, passage.obj);
     }

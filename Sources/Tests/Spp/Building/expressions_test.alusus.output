@@ -117,16 +117,16 @@ target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:
 @llvm.global_ctors = appending constant [0 x %LlvmGlobalCtorDtor] zeroinitializer
 @llvm.global_dtors = appending constant [0 x %LlvmGlobalCtorDtor] zeroinitializer
 
-define void @"Main.start()=>(Void)"() {
+define void @"Main.start()=>(void)"() {
 "#block0":
-  call void @"Main.testInteger()=>(Void)"()
-  call void @"Main.testFloat()=>(Void)"()
-  call void @"Main.testMixed()=>(Void)"()
-  call void @"Main.testShift()=>(Void)"()
+  call void @"Main.testInteger()=>(void)"()
+  call void @"Main.testFloat()=>(void)"()
+  call void @"Main.testMixed()=>(void)"()
+  call void @"Main.testShift()=>(void)"()
   ret void
 }
 
-define void @"Main.testInteger()=>(Void)"() {
+define void @"Main.testInteger()=>(void)"() {
 "#block1":
   %0 = call i64 (ptr, ...) @printf(ptr @"#anonymous3", i32 2)
   %1 = call i64 (ptr, ...) @printf(ptr @"#anonymous4", i32 3)
@@ -321,7 +321,7 @@ define void @"Main.testInteger()=>(Void)"() {
   ret void
 }
 
-define void @"Main.testFloat()=>(Void)"() {
+define void @"Main.testFloat()=>(void)"() {
 "#block2":
   %0 = call i64 (ptr, ...) @printf(ptr @"#anonymous59", float 0x4003333340000000)
   %1 = call i64 (ptr, ...) @printf(ptr @"#anonymous60", float 3.000000e+00)
@@ -416,7 +416,7 @@ define void @"Main.testFloat()=>(Void)"() {
   ret void
 }
 
-define void @"Main.testMixed()=>(Void)"() {
+define void @"Main.testMixed()=>(void)"() {
 "#block3":
   %0 = call i64 (ptr, ...) @printf(ptr @"#anonymous87", i32 2)
   %1 = call i64 (ptr, ...) @printf(ptr @"#anonymous88", i64 2)
@@ -433,7 +433,7 @@ define void @"Main.testMixed()=>(Void)"() {
   ret void
 }
 
-define void @"Main.testShift()=>(Void)"() {
+define void @"Main.testShift()=>(void)"() {
 "#block4":
   %i = alloca i32, align 4
   store i32 128, ptr %i, align 4

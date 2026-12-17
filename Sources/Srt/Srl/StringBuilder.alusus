@@ -138,7 +138,7 @@ import "compiler";
             this._append((fractions * 1000000.0f64 + 0.5f64)~cast[Int[64]], 6);
         };
 
-        handler this.format(fmt: ptr[array[Char]], args: ...any) {
+        handler this.format(fmt: CharsPtr, args: ...any) {
             while 1 {
                 var pos: ptr[Char] = String.find(fmt, '%');
                 if pos == 0 {
@@ -149,7 +149,7 @@ import "compiler";
                     pos = pos + 1; // Move to the character after the % mark.
                     preprocess { _insertFormattingCalls() };
                     var c: Char = pos~cnt;
-                    if c == 's' this += args~next_arg[ptr[array[Char]]]
+                    if c == 's' this += args~next_arg[CharsPtr]
                     else if c == 'c' this += args~next_arg[Char]
                     else if c == 'i' this += args~next_arg[Int]
                     else if c == 'l' this += args~next_arg[Int[64]]
@@ -198,7 +198,7 @@ import "compiler";
                             .set(String("fnName"), Core.Ast.Identifier(fnName))
                             .set(String("fmtKey"), Core.Ast.StringLiteral(fmtKey))
                             .set(String("fmtKeyLen"), Core.Ast.IntegerLiteral(String() + fmtKey.getLength()))
-                            .set(String("argType"), newSrdObj[Spp.Ast.TypeOp].{
+                            .set(String("argType"), newSObj[Spp.Ast.TypeOp].{
                                 MapContainerOf[this, Core.Ast.Node].setElement("type", Spp.astMgr.traceType(argType));
                             }.obj)
                     );
@@ -235,6 +235,6 @@ import "compiler";
     // kept as metadata on the modified definition for _insertFormattingCalls to read later.
     func stringFormater (node: ref[Core.Ast.Node], params: ref[Core.Ast.Node]) {
         if params~ptr == 0 return;
-        node.setMetadata("format", castSrdRef[params.wkThis, Core.Ast.Node]);
+        node.setMetadata("format", castSRef[params.wkThis, Core.Ast.Node]);
     }
 }

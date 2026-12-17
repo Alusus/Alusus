@@ -65,7 +65,7 @@ template <class TYPE> class PrefixParsingHandler : public GenericParsingHandler
                       currentData->getMyTypeInfo()->getUniqueName());
     }
 
-    auto obj = newSrdObj<TYPE>();
+    auto obj = newSObj<TYPE>();
     obj->setOperand(data);
     obj->setType(token->getText());
 

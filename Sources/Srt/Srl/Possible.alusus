@@ -15,7 +15,7 @@ import "refs";
 
 @merge module Srl {
     class Possible [DataType: type] {
-        def error: SrdRef[Error];
+        def error: SRef[Error];
         @injection def value: DataType;
 
         handler this~init() {}
@@ -32,7 +32,7 @@ import "refs";
         func success (v: DataType): Possible[DataType] {
             return Possible[DataType]().{ value = v };
         }
-        func failure (err: SrdRef[Error]): Possible[DataType] {
+        func failure (err: SRef[Error]): Possible[DataType] {
             return Possible[DataType]().{ error = err };
         }
     }

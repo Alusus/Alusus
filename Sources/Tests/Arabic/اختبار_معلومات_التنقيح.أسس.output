@@ -13,7 +13,7 @@ define void @__entry__4() {
   ret void
 }
 
-define i32 @"\D8\B1\D8\A6\D9\80\D9\8A\D8\B3\D9\8A.\D8\AC\D9\85\D8\B9(Int[32],Int[32])=>(Int[32])"(i32 %"\D8\A3", i32 %"\D8\A8") !dbg !4 {
+define i32 @"\D8\B1\D8\A6\D9\80\D9\8A\D8\B3\D9\8A.\D8\AC\D9\85\D8\B9(int[32],int[32])=>(int[32])"(i32 %"\D8\A3", i32 %"\D8\A8") !dbg !4 {
 "#block1":
   %"\D8\A31" = alloca i32, align 4, !dbg !12
   call void @llvm.dbg.declare(metadata ptr %"\D8\A31", metadata !10, metadata !DIExpression()), !dbg !13
@@ -30,7 +30,7 @@ define i32 @"\D8\B1\D8\A6\D9\80\D9\8A\D8\B3\D9\8A.\D8\AC\D9\85\D8\B9(Int[32],Int
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
 declare void @llvm.dbg.declare(metadata, metadata, metadata) #0
 
-define i32 @"\D8\B1\D8\A6\D9\80\D9\8A\D8\B3\D9\8A.\D8\A7\D8\AD\D8\B3\D8\A8(Int[32],ref[\D9\86\D9\82\D8\B7\D8\A9])=>(Int[32])"(i32 %"\D9\86", ptr %"\D9\82") !dbg !17 {
+define i32 @"\D8\B1\D8\A6\D9\80\D9\8A\D8\B3\D9\8A.\D8\A7\D8\AD\D8\B3\D8\A8(int[32],ref[\D9\86\D9\82\D8\B7\D8\A9])=>(int[32])"(i32 %"\D9\86", ptr %"\D9\82") !dbg !17 {
 "#block2":
   %"\D9\861" = alloca i32, align 4, !dbg !34
   call void @llvm.dbg.declare(metadata ptr %"\D9\861", metadata !26, metadata !DIExpression()), !dbg !35
@@ -72,7 +72,7 @@ define i32 @"\D8\B1\D8\A6\D9\80\D9\8A\D8\B3\D9\8A.\D8\A7\D8\AD\D8\B3\D8\A8(Int[3
 "#block5":                                        ; preds = %"#block4", %"#block3"
   %12 = load i32, ptr %"\D9\86\D8\A7\D8\AA\D8\AC", align 4, !dbg !43
   %13 = load i32, ptr %"\D9\861", align 4, !dbg !43
-  %14 = call i32 @"\D8\B1\D8\A6\D9\80\D9\8A\D8\B3\D9\8A.\D8\AC\D9\85\D8\B9(Int[32],Int[32])=>(Int[32])"(i32 %12, i32 %13), !dbg !44
+  %14 = call i32 @"\D8\B1\D8\A6\D9\80\D9\8A\D8\B3\D9\8A.\D8\AC\D9\85\D8\B9(int[32],int[32])=>(int[32])"(i32 %12, i32 %13), !dbg !44
   ret i32 %14, !dbg !44
 }
 

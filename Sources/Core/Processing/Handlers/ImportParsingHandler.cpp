@@ -31,7 +31,7 @@ void ImportParsingHandler::onProdEnd(Parser *parser, ParserState *state)
     //       the statement list is complete.
   } else if (result == 1) {
     auto node = state->getData().get();
-    state->addNotice(newSrdObj<Notices::ImportLoadFailedNotice>(
+    state->addNotice(newSObj<Notices::ImportLoadFailedNotice>(
       filenames, errorDetails, Core::Ast::findSourceLocation(node)
     ));
   }
@@ -56,7 +56,7 @@ Int ImportParsingHandler::tryImport(Core::Ast::Node *astNode, Str &filenames, St
     auto logOperator = ti_cast<Ast::LogOperator>(astNode);
     if (logOperator != 0) {
       if (logOperator->getType() != "||" && logOperator->getType() != "or") {
-        state->addNotice(newSrdObj<Notices::InvalidImportNotice>(
+        state->addNotice(newSObj<Notices::InvalidImportNotice>(
           Ast::findSourceLocation(astNode)
         ));
         return 2;
@@ -67,7 +67,7 @@ Int ImportParsingHandler::tryImport(Core::Ast::Node *astNode, Str &filenames, St
       }
       return result;
     } else {
-      state->addNotice(newSrdObj<Notices::InvalidImportNotice>(
+      state->addNotice(newSObj<Notices::InvalidImportNotice>(
         Ast::findSourceLocation(astNode)
       ));
       return 2;

@@ -44,7 +44,7 @@ template<class CTYPE> class PlainMap : public PlainMapBase<CTYPE, TiObject>
 
   public: static SharedPtr<PlainMap<CTYPE>> create(std::initializer_list<Argument<CTYPE>> const &args, Bool useIndex = false)
   {
-    return newSrdObj<PlainMap<CTYPE>>(useIndex, args);
+    return newSObj<PlainMap<CTYPE>>(useIndex, args);
   }
 
 

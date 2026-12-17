@@ -110,7 +110,7 @@ class Module : public SharedMapBase<TiObject, Node>,
     std::initializer_list<Argument<TiObject>> const &attrs, std::initializer_list<Argument<ContentType>> const &elements,
     Bool useIndex
   ) {
-    return newSrdObj<Module>(attrs, elements, useIndex);
+    return newSObj<Module>(attrs, elements, useIndex);
   }
 
 

@@ -22,5 +22,5 @@ define void @__entry__2() {
   ret void
 }
 
-declare void @"Main.start()=>(Void)"()
+declare void @"Main.start()=>(void)"()
 ------------------------------------------------------------

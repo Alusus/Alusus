@@ -250,7 +250,7 @@ Bool AstMgr::_getStringsFromStringParams(TiObject *self, Core::Ast::Node *params
   for (Int i = 0; i < strs->getElementCount(); ++i) {
     auto str = ti_cast<Core::Ast::StringLiteral>(strs->getElement(i));
     if (str == 0) {
-      astMgr->rootManager->getNoticeStore()->add(newSrdObj<Spp::Notices::InvalidModifierDataNotice>(
+      astMgr->rootManager->getNoticeStore()->add(newSObj<Spp::Notices::InvalidModifierDataNotice>(
         Core::Ast::findSourceLocation(strs->getElement(i))
       ));
       astMgr->rootManager->flushNotices();

@@ -73,10 +73,10 @@
             }
 
             @expname[CoreAstNode_getMetadata]
-            handler this.getMetadata(name: ptr[array[Char]]): ref[Srl.SrdRef[Node]];
+            handler this.getMetadata(name: ptr[array[Char]]): ref[Srl.SRef[Node]];
 
             @expname[CoreAstNode_setMetadata]
-            handler this.setMetadata(name: ptr[array[Char]], value: ref[Srl.SrdRef[Node]]);
+            handler this.setMetadata(name: ptr[array[Char]], value: ref[Srl.SRef[Node]]);
 
             @expname[CoreAstNode_removeMetadata]
             handler this.removeMetadata(name: ptr[array[Char]]);
@@ -123,8 +123,8 @@
                     getTypeInfo().objectFactory.terminate(this);
                 }
 
-                func create (v: ptr[array[Char]]): Srl.SrdRef[name] {
-                    var r: Srl.SrdRef[name] = Core.Basic.newSrdObj[name];
+                func create (v: ptr[array[Char]]): Srl.SRef[name] {
+                    var r: Srl.SRef[name] = Core.Basic.newSObj[name];
                     r.value.value = v;
                     return r;
                 }

@@ -28,7 +28,7 @@ Bool parseCommandSection(
   auto scope = ti_cast<Core::Ast::Scope>(sectionAst);
   if (scope == 0) {
     noticeStore->add(
-      newSrdObj<Spp::Notices::InvalidCommandDefAstNotice>(Core::Ast::findSourceLocation(sectionAst))
+      newSObj<Spp::Notices::InvalidCommandDefAstNotice>(Core::Ast::findSourceLocation(sectionAst))
     );
     return false;
   }
@@ -36,14 +36,14 @@ Bool parseCommandSection(
     auto linkOp = ti_cast<Core::Ast::LinkOperator>(scope->getElement(i));
     if (linkOp == 0 || linkOp->getType() != S(":")) {
       noticeStore->add(
-        newSrdObj<Spp::Notices::InvalidCommandDefAstNotice>(Core::Ast::findSourceLocation(scope->getElement(i)))
+        newSObj<Spp::Notices::InvalidCommandDefAstNotice>(Core::Ast::findSourceLocation(scope->getElement(i)))
       );
       return false;
     }
     auto id = linkOp->getFirst().ti_cast_get<Core::Ast::Identifier>();
     if (id == 0) {
       noticeStore->add(
-        newSrdObj<Spp::Notices::InvalidCommandDefAstNotice>(Core::Ast::findSourceLocation(linkOp))
+        newSObj<Spp::Notices::InvalidCommandDefAstNotice>(Core::Ast::findSourceLocation(linkOp))
       );
       return false;
     }
@@ -59,14 +59,14 @@ Bool parseCommandSection(
       }
     } else {
       noticeStore->add(
-        newSrdObj<Spp::Notices::InvalidCommandDefAstNotice>(Core::Ast::findSourceLocation(id))
+        newSObj<Spp::Notices::InvalidCommandDefAstNotice>(Core::Ast::findSourceLocation(id))
       );
       return false;
     }
   }
   if (section.keywords == 0) {
     noticeStore->add(
-      newSrdObj<Spp::Notices::InvalidCommandDefAstNotice>(Core::Ast::findSourceLocation(scope))
+      newSObj<Spp::Notices::InvalidCommandDefAstNotice>(Core::Ast::findSourceLocation(scope))
     );
     return false;
   }
@@ -82,7 +82,7 @@ Bool parseCommandKeywords(
   convertInfixOpIntoList(ast, S("|"), keywordList);
   if (keywordList.getLength() == 0) {
     noticeStore->add(
-      newSrdObj<Spp::Notices::InvalidCommandDefAstNotice>(Core::Ast::findSourceLocation(ast))
+      newSObj<Spp::Notices::InvalidCommandDefAstNotice>(Core::Ast::findSourceLocation(ast))
     );
     return false;
   }
@@ -91,7 +91,7 @@ Bool parseCommandKeywords(
     auto strLiteral = ti_cast<Core::Ast::StringLiteral>(keywordList.at(i));
     if (strLiteral == 0) {
       noticeStore->add(
-        newSrdObj<Spp::Notices::InvalidCommandDefAstNotice>(Core::Ast::findSourceLocation(keywordList.at(i)))
+        newSObj<Spp::Notices::InvalidCommandDefAstNotice>(Core::Ast::findSourceLocation(keywordList.at(i)))
       );
       return false;
     }
@@ -126,21 +126,21 @@ Bool parseMinMax(
   auto intLiteral = mulOp->getSecond().ti_cast_get<Core::Ast::IntegerLiteral>();
   if (intLiteral != 0) {
     auto num = std::stoi(intLiteral->getValue().get());
-    min = newSrdObj<TiInt>(num);
-    max = newSrdObj<TiInt>(num);
+    min = newSObj<TiInt>(num);
+    max = newSObj<TiInt>(num);
     return true;
   }
   auto bracket = mulOp->getSecond().ti_cast_get<Core::Ast::Bracket>();
   if (bracket == 0 || bracket->getType() != Core::Ast::BracketType::ROUND) {
     noticeStore->add(
-      newSrdObj<Spp::Notices::InvalidCommandDefAstNotice>(Core::Ast::findSourceLocation(mulOp->getSecond().get()))
+      newSObj<Spp::Notices::InvalidCommandDefAstNotice>(Core::Ast::findSourceLocation(mulOp->getSecond().get()))
     );
     return false;
   }
   auto list = bracket->getOperand().ti_cast_get<Core::Ast::List>();
   if (list == 0 || list->getCount() != 2) {
     noticeStore->add(
-      newSrdObj<Spp::Notices::InvalidCommandDefAstNotice>(Core::Ast::findSourceLocation(bracket))
+      newSObj<Spp::Notices::InvalidCommandDefAstNotice>(Core::Ast::findSourceLocation(bracket))
     );
     return false;
   }
@@ -149,24 +149,24 @@ Bool parseMinMax(
     intLiteral = ti_cast<Core::Ast::IntegerLiteral>(first);
     if (intLiteral == 0) {
       noticeStore->add(
-        newSrdObj<Spp::Notices::InvalidCommandDefAstNotice>(Core::Ast::findSourceLocation(first))
+        newSObj<Spp::Notices::InvalidCommandDefAstNotice>(Core::Ast::findSourceLocation(first))
       );
       return false;
     }
     auto num = std::stoi(intLiteral->getValue().get());
-    min = newSrdObj<TiInt>(num);
+    min = newSObj<TiInt>(num);
   }
   auto second = list->get(1).get();
   if (second != 0) {
     intLiteral = ti_cast<Core::Ast::IntegerLiteral>(second);
     if (intLiteral == 0) {
       noticeStore->add(
-        newSrdObj<Spp::Notices::InvalidCommandDefAstNotice>(Core::Ast::findSourceLocation(second))
+        newSObj<Spp::Notices::InvalidCommandDefAstNotice>(Core::Ast::findSourceLocation(second))
       );
       return false;
     }
     auto num = std::stoi(intLiteral->getValue().get());
-    max = newSrdObj<TiInt>(num);
+    max = newSObj<TiInt>(num);
   }
   return true;
 }
@@ -188,7 +188,7 @@ Bool parseQualifier(
     if (!parseQualifier(linkOp->getSecond().get(), qualifier, noticeStore)) return false;
   } else {
     noticeStore->add(
-      newSrdObj<Spp::Notices::InvalidCommandDefAstNotice>(Core::Ast::findSourceLocation(ast))
+      newSObj<Spp::Notices::InvalidCommandDefAstNotice>(Core::Ast::findSourceLocation(ast))
     );
     return false;
   }
@@ -214,7 +214,7 @@ Bool overrideTree(
   if (qualifierAst->isDerivedFrom<Core::Ast::Identifier>()) {
     if (valueAst == 0) {
       noticeStore->add(
-        newSrdObj<Spp::Notices::InvalidGrammarAstNotice>(Core::Ast::findSourceLocation(qualifierAst))
+        newSObj<Spp::Notices::InvalidGrammarAstNotice>(Core::Ast::findSourceLocation(qualifierAst))
       );
       return false;
     }
@@ -224,7 +224,7 @@ Bool overrideTree(
     auto mapContaining = ti_cast<MapContaining<TiObject>>(target);
     if (mapContaining == 0) {
       noticeStore->add(
-        newSrdObj<Spp::Notices::InvalidGrammarAstNotice>(Core::Ast::findSourceLocation(qualifierAst))
+        newSObj<Spp::Notices::InvalidGrammarAstNotice>(Core::Ast::findSourceLocation(qualifierAst))
       );
       return false;
     }
@@ -243,7 +243,7 @@ Bool overrideTree(
       if (!overrideTree(clone, baseRefQualifier, second, valueAst, noticeStore)) return false;
     } else {
       noticeStore->add(
-        newSrdObj<Spp::Notices::InvalidGrammarAstNotice>(Core::Ast::findSourceLocation(qualifierAst))
+        newSObj<Spp::Notices::InvalidGrammarAstNotice>(Core::Ast::findSourceLocation(qualifierAst))
       );
       return false;
     }
@@ -254,7 +254,7 @@ Bool overrideTree(
     }
   } else {
     noticeStore->add(
-      newSrdObj<Spp::Notices::InvalidGrammarAstNotice>(Core::Ast::findSourceLocation(qualifierAst))
+      newSObj<Spp::Notices::InvalidGrammarAstNotice>(Core::Ast::findSourceLocation(qualifierAst))
     );
     return false;
   }
@@ -270,7 +270,7 @@ Bool cloneChain(
     auto mapContaining = ti_cast<MapContaining<TiObject>>(target);
     if (mapContaining == 0) {
       noticeStore->add(
-        newSrdObj<Spp::Notices::InvalidGrammarAstNotice>(Core::Ast::findSourceLocation(qualifier))
+        newSObj<Spp::Notices::InvalidGrammarAstNotice>(Core::Ast::findSourceLocation(qualifier))
       );
       return false;
     }
@@ -296,7 +296,7 @@ Bool cloneChain(
     return true;
   } else {
     noticeStore->add(
-      newSrdObj<Spp::Notices::InvalidGrammarAstNotice>(Core::Ast::findSourceLocation(qualifier))
+      newSObj<Spp::Notices::InvalidGrammarAstNotice>(Core::Ast::findSourceLocation(qualifier))
     );
     return false;
   }
@@ -327,13 +327,13 @@ Bool parseValueAst(Core::Ast::Node *valueAst, Core::Notices::Store *noticeStore,
       auto linkOp = ti_cast<Core::Ast::LinkOperator>(element);
       if (linkOp == 0 || linkOp->getType() != S(":")) {
         noticeStore->add(
-          newSrdObj<Spp::Notices::InvalidGrammarAstNotice>(Core::Ast::findSourceLocation(element))
+          newSObj<Spp::Notices::InvalidGrammarAstNotice>(Core::Ast::findSourceLocation(element))
         );
         return false;
       }
       auto name = linkOp->getFirst().ti_cast_get<Core::Ast::Identifier>();
       if (name == 0) {
-        noticeStore->add(newSrdObj<Spp::Notices::InvalidGrammarAstNotice>(
+        noticeStore->add(newSObj<Spp::Notices::InvalidGrammarAstNotice>(
           Core::Ast::findSourceLocation(linkOp->getFirst().get())
         ));
         return false;
@@ -345,7 +345,7 @@ Bool parseValueAst(Core::Ast::Node *valueAst, Core::Notices::Store *noticeStore,
     result = map;
     return true;
   } else {
-    noticeStore->add(newSrdObj<Spp::Notices::InvalidGrammarAstNotice>(
+    noticeStore->add(newSObj<Spp::Notices::InvalidGrammarAstNotice>(
       Core::Ast::findSourceLocation(valueAst)
     ));
     return false;

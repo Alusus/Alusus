@@ -2,14 +2,14 @@ import "compiler";
 
 preprocess {
     use Srl;
-    def TioSrdRef: alias SrdRef[Core.Ast.Node];
+    def TioSRef: alias SRef[Core.Ast.Node];
     Spp.grammarMgr.addCustomCommand(
         "TestCommand",
         (ast {
             keywords: "testcommand";
             args: "module".Expression*(1,1);
         }),
-        func (data: TioSrdRef): TioSrdRef {
+        func (data: TioSRef): TioSRef {
             def container: Core.Basic.ContainerOf[data.obj, Core.Ast.Node];
             return Spp.astMgr.buildAst(
                 (ast testCommand[arg]),

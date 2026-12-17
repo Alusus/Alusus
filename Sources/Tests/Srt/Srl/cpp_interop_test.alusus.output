@@ -1,22 +1,22 @@
 Test() from C++
-testSrdRef1() 61
+testSRef1() 61
 ~Test() from C++, 61
 
 
 Test~init() from Alusus
-setTestSrdRef from C++, 62
+setTestSRef from C++, 62
 Test~init() from Alusus
-testSrdRef2-1
+testSRef2-1
 Test~terminate() from Alusus, 62
-setTestSrdRef from C++, 63
-testSrdRef2-2
+setTestSRef from C++, 63
+testSRef2-2
 Test~terminate() from Alusus, 63
 
 
 Test~init() from Alusus
-setAndGetTestSrdRef, 1 64
-testSrdRef3-1, 2 64
-testSrdRef3-2, 1
+setAndGetTestSRef, 1 64
+testSRef3-1, 2 64
+testSRef3-2, 1
 Test~terminate() from Alusus, 64
 
 

@@ -56,17 +56,17 @@ template <class P> class TiWStrBase : public P
 
   public: static SharedPtr<TiWStrBase<P>> create(WChar const *v)
   {
-    return newSrdObj<TiWStrBase<P>>(v);
+    return newSObj<TiWStrBase<P>>(v);
   }
 
   public: static SharedPtr<TiWStrBase<P>> create(WChar const *v, Word c)
   {
-    return newSrdObj<TiWStrBase<P>>(v, c);
+    return newSObj<TiWStrBase<P>>(v, c);
   }
 
   public: static SharedPtr<TiWStrBase<P>> create(Char const *v, Word c)
   {
-    return newSrdObj<TiWStrBase<P>>(v, c);
+    return newSObj<TiWStrBase<P>>(v, c);
   }
 
 

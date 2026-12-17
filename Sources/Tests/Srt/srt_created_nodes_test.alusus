@@ -33,16 +33,16 @@ class Holder {
         def intType: ref[Node](castRef[Spp.astMgr.traceType(Int[16]~ast), Node]);
 
         // Created through a text node's `create` function.
-        var identifier: SrdRef[Identifier] = Identifier.create("Int");
+        var identifier: SRef[Identifier] = Identifier.create("Int");
         findDef(body, "i").subject = identifier.obj;
 
-        // Created through `newSrdObj`.
-        var passage1: SrdRef[Passage] = newSrdObj[Passage];
+        // Created through `newSObj`.
+        var passage1: SRef[Passage] = newSObj[Passage];
         passage1.target = intType;
         replacePtrContentType(body, "j", passage1.obj);
 
         // Created through a binding initializer's `create` function.
-        var passage2: SrdRef[Passage] = Passage.create(castRef[intType, TiObject]);
+        var passage2: SRef[Passage] = Passage.create(castRef[intType, TiObject]);
         replacePtrContentType(body, "k", passage2.obj);
     }
 }

@@ -85,7 +85,7 @@ template <class PREFIXTYPE, class POSTFIXTYPE>
                       currentData->getMyTypeInfo()->getUniqueName());
     }
 
-    auto obj = newSrdObj<PREFIXTYPE>();
+    auto obj = newSObj<PREFIXTYPE>();
     obj->setOperand(data);
     obj->setType(token->getText());
 
@@ -102,7 +102,7 @@ template <class PREFIXTYPE, class POSTFIXTYPE>
                       currentData->getMyTypeInfo()->getUniqueName());
     }
 
-    auto obj = newSrdObj<POSTFIXTYPE>();
+    auto obj = newSObj<POSTFIXTYPE>();
     obj->setOperand(currentData);
     obj->setType(token->getText());
 

@@ -34,7 +34,7 @@ define void @"Main.Other3.printNewLine()"() {
 
 declare i64 @printf(ptr, ...)
 
-define void @"Main.start()=>(Void)"() {
+define void @"Main.start()=>(void)"() {
 "#block2":
   call void @"Other1.printUse()"()
   call void @"Other2.printStatement()"()

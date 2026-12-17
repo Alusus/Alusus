@@ -29,7 +29,7 @@ define void @__entry__2() {
 
 declare i64 @printf(ptr, ...)
 
-define void @"Main.print(ptr[Word[8]])=>(Void)"(ptr %str) {
+define void @"Main.print(ptr[word[8]])=>(void)"(ptr %str) {
 "#block1":
   %str1 = alloca ptr, align 8
   store ptr %str, ptr %str1, align 8
@@ -38,14 +38,14 @@ define void @"Main.print(ptr[Word[8]])=>(Void)"(ptr %str) {
   ret void
 }
 
-define void @"Main.main()=>(Void)"() {
+define void @"Main.main()=>(void)"() {
 "#block2":
-  call void @"Main.testIf(Word[1])=>(Void)"(i1 false)
-  call void @"Main.testIf(Word[1])=>(Void)"(i1 true)
+  call void @"Main.testIf(word[1])=>(void)"(i1 false)
+  call void @"Main.testIf(word[1])=>(void)"(i1 true)
   ret void
 }
 
-define void @"Main.testIf(Word[1])=>(Void)"(i1 %i) {
+define void @"Main.testIf(word[1])=>(void)"(i1 %i) {
 "#block3":
   %i1 = alloca i1, align 1
   store i1 %i, ptr %i1, align 1
@@ -53,7 +53,7 @@ define void @"Main.testIf(Word[1])=>(Void)"(i1 %i) {
   br i1 %0, label %"#block4", label %"#block5"
 
 "#block4":                                        ; preds = %"#block3"
-  call void @"Main.print(ptr[Word[8]])=>(Void)"(ptr @"#anonymous1")
+  call void @"Main.print(ptr[word[8]])=>(void)"(ptr @"#anonymous1")
   br label %"#block5"
 
 "#block5":                                        ; preds = %"#block3", %"#block4"
@@ -61,7 +61,7 @@ define void @"Main.testIf(Word[1])=>(Void)"(i1 %i) {
   br i1 %1, label %"#block6", label %"#block7"
 
 "#block6":                                        ; preds = %"#block5"
-  call void @"Main.print(ptr[Word[8]])=>(Void)"(ptr @"#anonymous2")
+  call void @"Main.print(ptr[word[8]])=>(void)"(ptr @"#anonymous2")
   br label %"#block7"
 
 "#block7":                                        ; preds = %"#block5", %"#block6"
@@ -69,11 +69,11 @@ define void @"Main.testIf(Word[1])=>(Void)"(i1 %i) {
   br i1 %2, label %"#block8", label %"#block9"
 
 "#block8":                                        ; preds = %"#block7"
-  call void @"Main.print(ptr[Word[8]])=>(Void)"(ptr @"#anonymous3")
+  call void @"Main.print(ptr[word[8]])=>(void)"(ptr @"#anonymous3")
   br label %"#block10"
 
 "#block9":                                        ; preds = %"#block7"
-  call void @"Main.print(ptr[Word[8]])=>(Void)"(ptr @"#anonymous4")
+  call void @"Main.print(ptr[word[8]])=>(void)"(ptr @"#anonymous4")
   br label %"#block10"
 
 "#block10":                                       ; preds = %"#block9", %"#block8"
@@ -81,11 +81,11 @@ define void @"Main.testIf(Word[1])=>(Void)"(i1 %i) {
   br i1 %3, label %"#block11", label %"#block12"
 
 "#block11":                                       ; preds = %"#block10"
-  call void @"Main.print(ptr[Word[8]])=>(Void)"(ptr @"#anonymous5")
+  call void @"Main.print(ptr[word[8]])=>(void)"(ptr @"#anonymous5")
   br label %"#block13"
 
 "#block12":                                       ; preds = %"#block10"
-  call void @"Main.print(ptr[Word[8]])=>(Void)"(ptr @"#anonymous6")
+  call void @"Main.print(ptr[word[8]])=>(void)"(ptr @"#anonymous6")
   br label %"#block13"
 
 "#block13":                                       ; preds = %"#block12", %"#block11"
@@ -93,11 +93,11 @@ define void @"Main.testIf(Word[1])=>(Void)"(i1 %i) {
   br i1 %4, label %"#block14", label %"#block15"
 
 "#block14":                                       ; preds = %"#block13"
-  call void @"Main.print(ptr[Word[8]])=>(Void)"(ptr @"#anonymous7")
+  call void @"Main.print(ptr[word[8]])=>(void)"(ptr @"#anonymous7")
   br label %"#block16"
 
 "#block15":                                       ; preds = %"#block13"
-  call void @"Main.print(ptr[Word[8]])=>(Void)"(ptr @"#anonymous8")
+  call void @"Main.print(ptr[word[8]])=>(void)"(ptr @"#anonymous8")
   br label %"#block16"
 
 "#block16":                                       ; preds = %"#block15", %"#block14"
@@ -105,11 +105,11 @@ define void @"Main.testIf(Word[1])=>(Void)"(i1 %i) {
   br i1 %5, label %"#block17", label %"#block18"
 
 "#block17":                                       ; preds = %"#block16"
-  call void @"Main.print(ptr[Word[8]])=>(Void)"(ptr @"#anonymous9")
+  call void @"Main.print(ptr[word[8]])=>(void)"(ptr @"#anonymous9")
   br label %"#block19"
 
 "#block18":                                       ; preds = %"#block16"
-  call void @"Main.print(ptr[Word[8]])=>(Void)"(ptr @"#anonymous10")
+  call void @"Main.print(ptr[word[8]])=>(void)"(ptr @"#anonymous10")
   br label %"#block19"
 
 "#block19":                                       ; preds = %"#block18", %"#block17"

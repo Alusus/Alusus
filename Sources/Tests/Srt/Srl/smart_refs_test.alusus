@@ -3,7 +3,7 @@ import "Srl/Console.alusus";
 use Srl;
 
 class Num {
-    def wkThis: WkRef[Num];
+    def wkThis: WRef[Num];
     def x: Int;
     handler this~terminate() {
         Console.print("Num %d is terminated.\n", this.x);
@@ -19,46 +19,46 @@ class ComplexNum {
 }
 
 func test1 {
-    def n: SrdRef[Num];
+    def n: SRef[Num];
     n.alloc()~init();
     n.x = 5;
 }
 
 func test2 {
-    var n1: SrdRef[Num] = SrdRef[Num].construct();
-    var n2: SrdRef[Num] = n1;
+    var n1: SRef[Num] = SRef[Num].construct();
+    var n2: SRef[Num] = n1;
     n2.x = 7;
 }
 
 func test3 {
-    var n1: SrdRef[Num] = SrdRef[Num].own(Memory.alloc(Num~size)~cast[ptr[Num]]~cnt);
-    var n2: SrdRef[Num] = n1;
+    var n1: SRef[Num] = SRef[Num].own(Memory.alloc(Num~size)~cast[ptr[Num]]~cnt);
+    var n2: SRef[Num] = n1;
     n2 = n1;
     n2.x = 9;
 }
 
 func test4 {
-    var n: UnqRef[Num] = Memory.alloc(Num~size)~cast[ptr[Num]];
+    var n: URef[Num] = Memory.alloc(Num~size)~cast[ptr[Num]];
     n.x = 11;
 }
 
 func test5 {
-    var n1: SrdRef[Num] = SrdRef[Num].construct();
-    var n2: SrdRef[Num] = n1;
-    var n3: WkRef[Num] = n1;
+    var n1: SRef[Num] = SRef[Num].construct();
+    var n2: SRef[Num] = n1;
+    var n3: WRef[Num] = n1;
     Console.print("test5: preparing to release\n");
     n1.release();
     Console.print("n1 released\n");
     n1 = n3;
     n2.release();
-    Console.print("n1 gained ref back from WkRef. n2 released\n");
+    Console.print("n1 gained ref back from WRef. n2 released\n");
     n1.release();
     Console.print("n1 and n2 are both released\n");
 }
 
 func test6 {
-    var n1: SrdRef[Num] = SrdRef[Num].construct();
-    def n2: SrdRef[Int];
+    var n1: SRef[Num] = SRef[Num].construct();
+    def n2: SRef[Int];
     n2.assign(n1.refCounter, n1.x);
     n2.obj = 13;
     Console.print("test6: preparing to release\n");
@@ -68,15 +68,15 @@ func test6 {
     Console.print("n1 and n2 are both released\n");
 }
 
-func getComplexNum(): SrdRef[ComplexNum] {
-    return SrdRef[ComplexNum]().{ construct(); x = 7; y = 8 };
+func getComplexNum(): SRef[ComplexNum] {
+    return SRef[ComplexNum]().{ construct(); x = 7; y = 8 };
 }
 
 func test7 {
-    var n: SrdRef[Num] = SrdRef[ComplexNum]().{ construct(); x = 5; y = 6 };
+    var n: SRef[Num] = SRef[ComplexNum]().{ construct(); x = 5; y = 6 };
     Console.print("test7: auto cast\n");
     Console.print("%d\n", n.x);
-    var n2: SrdRef[Num] = getComplexNum();
+    var n2: SRef[Num] = getComplexNum();
     Console.print("%d\n", n2.x);
 }
 
@@ -93,6 +93,6 @@ func testAll {
 testAll();
 
 func testErrors {
-    var n: SrdRef[ComplexNum] = SrdRef[Num]().{ construct(); x = 5 };
+    var n: SRef[ComplexNum] = SRef[Num]().{ construct(); x = 5 };
 }
 testErrors();

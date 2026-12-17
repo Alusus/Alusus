@@ -18,12 +18,12 @@ import "compiler";
 @merge module Srl {
     module Regex {
         class Context {
-            def buffer: ptr[array[Char]];
+            def buffer: CharsPtr;
             def allocated: Word[64];
             def used: Word[64];
             def syntax: Word[64];
-            def fastmap: ptr[array[Char]];
-            def translate: ptr[array[Char]];
+            def fastmap: CharsPtr;
+            def translate: CharsPtr;
             def re_nsub: Word[64];
             def flags: Word[64];
         };
@@ -49,15 +49,15 @@ import "compiler";
         };
 
         @expname[regcomp]
-        func regcomp(preg: ptr[Context], pattern: ptr[array[Char]], cflags: Int): Int[32];
+        func regcomp(preg: ptr[Context], pattern: CharsPtr, cflags: Int): Int[32];
 
         @expname[regexec]
-        func regexec(preg: ptr[Context], pattern: ptr[array[Char]], size: Int, match: ptr[array[Match]], cflags: Int): Int[32];
+        func regexec(preg: ptr[Context], pattern: CharsPtr, size: Int, match: ptr[array[Match]], cflags: Int): Int[32];
 
         @expname[regfree]
         func regfree(preg: ptr[Context]);
 
-        func match(pattern: ptr[array[Char]], string: ptr[array[Char]], flags: Int): Array[String] {
+        func match(pattern: CharsPtr, string: CharsPtr, flags: Int): Array[String] {
             def matcher: Matcher(pattern, flags);
             return matcher.match(string);
         };
@@ -106,7 +106,7 @@ import "compiler";
                     for i = 0, i < 100 && i <= this.context.re_nsub~cast[Int[64]], ++i {
                         if regmatch(i).rm_so != -1 {
                             var len: Int = regmatch(i).rm_eo - regmatch(i).rm_so;
-                            str.assign(content~cnt(regmatch(i).rm_so)~ptr~cast[ptr[array[Char]]], len);
+                            str.assign(content~cnt(regmatch(i).rm_so)~ptr~cast[CharsPtr], len);
                             matches.add(str);
                         } else {
                             matches.add(String());

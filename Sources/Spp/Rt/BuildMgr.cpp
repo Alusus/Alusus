@@ -79,7 +79,7 @@ void BuildMgr::_raiseBuildNotice(
   TiObject *self, Char const *code, Int severity, Core::Ast::Node *astNode
 ) {
   PREPARE_SELF(buildMgr, BuildMgr);
-  buildMgr->rootManager->getNoticeStore()->add(newSrdObj<Core::Notices::GenericNotice>(
+  buildMgr->rootManager->getNoticeStore()->add(newSObj<Core::Notices::GenericNotice>(
     code, severity, Core::Ast::findSourceLocation(astNode)
   ));
   buildMgr->rootManager->flushNotices();

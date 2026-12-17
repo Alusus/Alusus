@@ -2,11 +2,11 @@ import "Srl/Console.alusus";
 import "Srl/String.alusus";
 use Srl;
 
-func takeChars(p: ptr[array[Word[8]]]) {
+func takeChars(p: ptr[array[word[8]]]) {
     Console.print("ptr: %s\n", p);
 }
 
-func takeLiteralChars(p: lptr[array[Word[8]]]) {
+func takeLiteralChars(p: lptr[array[word[8]]]) {
     Console.print("lptr: %s\n", p);
 }
 
@@ -23,8 +23,8 @@ takeChars("literal to ptr");
 takeLiteralChars("literal to lptr");
 
 // Regular pointers can be explicitly cast to literal pointers.
-var p: ptr[array[Word[8]]] = "regular ptr";
-takeLiteralChars(p~cast[lptr[array[Word[8]]]]);
+var p: ptr[array[word[8]]] = "regular ptr";
+takeLiteralChars(p~cast[lptr[array[word[8]]]]);
 
 // Literal pointers can be cast to Strings automatically.
 takeString("literal to String");
@@ -38,7 +38,7 @@ Console.print("%s\n", s.buf);
 class Wrapper {
     def value: Int;
 }
-within lptr[array[Word[8]]] handler this~cast[Wrapper] {
+within lptr[array[word[8]]] handler this~cast[Wrapper] {
     @shared def w: Wrapper;
     w.value = 7;
     return w;

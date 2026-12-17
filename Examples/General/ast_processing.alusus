@@ -6,10 +6,10 @@ import "compiler";
 use Srl;
 use Core.Basic;
 use Core.Ast;
-def AstNodeSrdRef: alias SrdRef[Core.Ast.Node];
+def AstNodeSRef: alias SRef[Core.Ast.Node];
 
-func generateWhere (obj: ref[Core.Ast.Node]): AstNodeSrdRef {
-    def result: AstNodeSrdRef;
+func generateWhere (obj: ref[Core.Ast.Node]): AstNodeSRef {
+    def result: AstNodeSRef;
     if obj~ptr == 0 {
         System.fail(1, "generateWhere: obj is null.\n");
     }

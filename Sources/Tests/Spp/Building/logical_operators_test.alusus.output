@@ -60,7 +60,7 @@ define void @__entry__2() {
 
 declare i64 @printf(ptr, ...)
 
-define void @"Main.print(ptr[Word[8]])=>(Void)"(ptr %str) {
+define void @"Main.print(ptr[word[8]])=>(void)"(ptr %str) {
 "#block1":
   %str1 = alloca ptr, align 8
   store ptr %str, ptr %str1, align 8
@@ -69,16 +69,16 @@ define void @"Main.print(ptr[Word[8]])=>(Void)"(ptr %str) {
   ret void
 }
 
-define void @"Main.main()=>(Void)"() {
+define void @"Main.main()=>(void)"() {
 "#block2":
-  call void @"Main.testOr()=>(Void)"()
-  call void @"Main.testAnd()=>(Void)"()
-  call void @"Main.testMixed()=>(Void)"()
-  call void @"Main.testNot()=>(Void)"()
+  call void @"Main.testOr()=>(void)"()
+  call void @"Main.testAnd()=>(void)"()
+  call void @"Main.testMixed()=>(void)"()
+  call void @"Main.testNot()=>(void)"()
   ret void
 }
 
-define void @"Main.testOr()=>(Void)"() {
+define void @"Main.testOr()=>(void)"() {
 "#block3":
   %i = alloca i32, align 4
   %j = alloca i32, align 4
@@ -91,7 +91,7 @@ define void @"Main.testOr()=>(Void)"() {
   br i1 %1, label %"#block6", label %"#block5"
 
 "#block4":                                        ; preds = %"#block6"
-  call void @"Main.print(ptr[Word[8]])=>(Void)"(ptr @"#anonymous1")
+  call void @"Main.print(ptr[word[8]])=>(void)"(ptr @"#anonymous1")
   br label %"#block7"
 
 "#block5":                                        ; preds = %"#block3"
@@ -109,7 +109,7 @@ define void @"Main.testOr()=>(Void)"() {
   br i1 %6, label %"#block10", label %"#block9"
 
 "#block8":                                        ; preds = %"#block10"
-  call void @"Main.print(ptr[Word[8]])=>(Void)"(ptr @"#anonymous2")
+  call void @"Main.print(ptr[word[8]])=>(void)"(ptr @"#anonymous2")
   br label %"#block11"
 
 "#block9":                                        ; preds = %"#block7"
@@ -125,7 +125,7 @@ define void @"Main.testOr()=>(Void)"() {
   br i1 %9, label %"#block14", label %"#block13"
 
 "#block12":                                       ; preds = %"#block14"
-  call void @"Main.print(ptr[Word[8]])=>(Void)"(ptr @"#anonymous3")
+  call void @"Main.print(ptr[word[8]])=>(void)"(ptr @"#anonymous3")
   br label %"#block15"
 
 "#block13":                                       ; preds = %"#block11"
@@ -143,7 +143,7 @@ define void @"Main.testOr()=>(Void)"() {
   br i1 %14, label %"#block19", label %"#block18"
 
 "#block16":                                       ; preds = %"#block20"
-  call void @"Main.print(ptr[Word[8]])=>(Void)"(ptr @"#anonymous4")
+  call void @"Main.print(ptr[word[8]])=>(void)"(ptr @"#anonymous4")
   br label %"#block21"
 
 "#block17":                                       ; preds = %"#block19"
@@ -211,7 +211,7 @@ define void @"Main.testOr()=>(Void)"() {
 "#block31":                                       ; No predecessors!
 }
 
-define void @"Main.testAnd()=>(Void)"() {
+define void @"Main.testAnd()=>(void)"() {
 "#block32":
   %i = alloca i32, align 4
   %j = alloca i32, align 4
@@ -224,7 +224,7 @@ define void @"Main.testAnd()=>(Void)"() {
   br i1 %1, label %"#block34", label %"#block35"
 
 "#block33":                                       ; preds = %"#block35"
-  call void @"Main.print(ptr[Word[8]])=>(Void)"(ptr @"#anonymous5")
+  call void @"Main.print(ptr[word[8]])=>(void)"(ptr @"#anonymous5")
   br label %"#block36"
 
 "#block34":                                       ; preds = %"#block32"
@@ -242,7 +242,7 @@ define void @"Main.testAnd()=>(Void)"() {
   br i1 %6, label %"#block38", label %"#block39"
 
 "#block37":                                       ; preds = %"#block39"
-  call void @"Main.print(ptr[Word[8]])=>(Void)"(ptr @"#anonymous6")
+  call void @"Main.print(ptr[word[8]])=>(void)"(ptr @"#anonymous6")
   br label %"#block40"
 
 "#block38":                                       ; preds = %"#block36"
@@ -258,7 +258,7 @@ define void @"Main.testAnd()=>(Void)"() {
   br i1 %9, label %"#block42", label %"#block43"
 
 "#block41":                                       ; preds = %"#block43"
-  call void @"Main.print(ptr[Word[8]])=>(Void)"(ptr @"#anonymous7")
+  call void @"Main.print(ptr[word[8]])=>(void)"(ptr @"#anonymous7")
   br label %"#block44"
 
 "#block42":                                       ; preds = %"#block40"
@@ -276,7 +276,7 @@ define void @"Main.testAnd()=>(Void)"() {
   br i1 %14, label %"#block47", label %"#block48"
 
 "#block45":                                       ; preds = %"#block49"
-  call void @"Main.print(ptr[Word[8]])=>(Void)"(ptr @"#anonymous8")
+  call void @"Main.print(ptr[word[8]])=>(void)"(ptr @"#anonymous8")
   br label %"#block50"
 
 "#block46":                                       ; preds = %"#block48"
@@ -344,7 +344,7 @@ define void @"Main.testAnd()=>(Void)"() {
 "#block60":                                       ; No predecessors!
 }
 
-define void @"Main.testMixed()=>(Void)"() {
+define void @"Main.testMixed()=>(void)"() {
 "#block61":
   %i = alloca i32, align 4
   %j = alloca i32, align 4
@@ -355,7 +355,7 @@ define void @"Main.testMixed()=>(Void)"() {
   br i1 %1, label %"#block64", label %"#block65"
 
 "#block62":                                       ; preds = %"#block68"
-  call void @"Main.print(ptr[Word[8]])=>(Void)"(ptr @"#anonymous9")
+  call void @"Main.print(ptr[word[8]])=>(void)"(ptr @"#anonymous9")
   br label %"#block69"
 
 "#block63":                                       ; preds = %"#block65"
@@ -391,7 +391,7 @@ define void @"Main.testMixed()=>(Void)"() {
   br i1 %12, label %"#block73", label %"#block72"
 
 "#block70":                                       ; preds = %"#block76"
-  call void @"Main.print(ptr[Word[8]])=>(Void)"(ptr @"#anonymous10")
+  call void @"Main.print(ptr[word[8]])=>(void)"(ptr @"#anonymous10")
   br label %"#block77"
 
 "#block71":                                       ; preds = %"#block73"
@@ -425,7 +425,7 @@ define void @"Main.testMixed()=>(Void)"() {
   ret void
 }
 
-define void @"Main.testNot()=>(Void)"() {
+define void @"Main.testNot()=>(void)"() {
 "#block78":
   %b = alloca i1, align 1
   %i = alloca i32, align 4
@@ -444,11 +444,11 @@ define void @"Main.testNot()=>(Void)"() {
   br i1 %3, label %"#block79", label %"#block80"
 
 "#block79":                                       ; preds = %"#block78"
-  call void @"Main.print(ptr[Word[8]])=>(Void)"(ptr @"#anonymous11")
+  call void @"Main.print(ptr[word[8]])=>(void)"(ptr @"#anonymous11")
   br label %"#block80"
 
 "#block80":                                       ; preds = %"#block78", %"#block79"
-  %4 = call i1 @"Main.BoolCastable.~cast(ref[Main.BoolCastable])=>(Word[1])"(ptr %bc)
+  %4 = call i1 @"Main.BoolCastable.~cast(ref[Main.BoolCastable])=>(word[1])"(ptr %bc)
   %5 = xor i1 %4, true
   br i1 %5, label %"#block83", label %"#block84"
 
@@ -457,7 +457,7 @@ define void @"Main.testNot()=>(Void)"() {
 "#block82":                                       ; No predecessors!
 
 "#block83":                                       ; preds = %"#block80"
-  call void @"Main.print(ptr[Word[8]])=>(Void)"(ptr @"#anonymous12")
+  call void @"Main.print(ptr[word[8]])=>(void)"(ptr @"#anonymous12")
   br label %"#block84"
 
 "#block84":                                       ; preds = %"#block80", %"#block83"
@@ -468,11 +468,11 @@ define void @"Main.testNot()=>(Void)"() {
 "#block85":                                       ; No predecessors!
 
 "#block86":                                       ; preds = %"#block84"
-  call void @"Main.print(ptr[Word[8]])=>(Void)"(ptr @"#anonymous13")
+  call void @"Main.print(ptr[word[8]])=>(void)"(ptr @"#anonymous13")
   br label %"#block87"
 
 "#block87":                                       ; preds = %"#block84", %"#block86"
-  %8 = call i1 @"Main.BoolCastable.~cast(ref[Main.BoolCastable])=>(Word[1])"(ptr %bc)
+  %8 = call i1 @"Main.BoolCastable.~cast(ref[Main.BoolCastable])=>(word[1])"(ptr %bc)
   %9 = xor i1 %8, true
   br i1 %9, label %"#block90", label %"#block91"
 
@@ -481,7 +481,7 @@ define void @"Main.testNot()=>(Void)"() {
 "#block89":                                       ; No predecessors!
 
 "#block90":                                       ; preds = %"#block87"
-  call void @"Main.print(ptr[Word[8]])=>(Void)"(ptr @"#anonymous14")
+  call void @"Main.print(ptr[word[8]])=>(void)"(ptr @"#anonymous14")
   br label %"#block91"
 
 "#block91":                                       ; preds = %"#block87", %"#block90"
@@ -493,7 +493,7 @@ define void @"Main.testNot()=>(Void)"() {
 "#block92":                                       ; No predecessors!
 }
 
-define i1 @"Main.BoolCastable.~cast(ref[Main.BoolCastable])=>(Word[1])"(ptr %this) {
+define i1 @"Main.BoolCastable.~cast(ref[Main.BoolCastable])=>(word[1])"(ptr %this) {
 "#block93":
   %this1 = alloca ptr, align 8
   store ptr %this, ptr %this1, align 8
@@ -546,7 +546,7 @@ define void @"Main.testTempVars()"() {
   br i1 %1, label %"#block101", label %"#block100"
 
 "#block99":                                       ; preds = %"#block101"
-  call void @"Main.print(ptr[Word[8]])=>(Void)"(ptr @"#anonymous15")
+  call void @"Main.print(ptr[word[8]])=>(void)"(ptr @"#anonymous15")
   br label %"#block102"
 
 "#block100":                                      ; preds = %"#block98"
@@ -567,7 +567,7 @@ define void @"Main.testTempVars()"() {
   br i1 %6, label %"#block104", label %"#block105"
 
 "#block103":                                      ; preds = %"#block105"
-  call void @"Main.print(ptr[Word[8]])=>(Void)"(ptr @"#anonymous16")
+  call void @"Main.print(ptr[word[8]])=>(void)"(ptr @"#anonymous16")
   br label %"#block106"
 
 "#block104":                                      ; preds = %"#block102"

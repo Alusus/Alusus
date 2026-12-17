@@ -22,7 +22,7 @@ module Oop {
         def refParam: ref[Node](thisType.param);
 
         if isDerivedFrom[refParam, Spp.Ast.ThisTypeRef] {
-            thisType.param = newSrdObj[Passage].{ target = ownerClass };
+            thisType.param = newSObj[Passage].{ target = ownerClass };
         } else if isDerivedFrom[refParam, Spp.Ast.TypeOp] {
             // Moving the TypeOp under the owner class's body makes its operand get looked up from there. It has to be the
             // body since lookups skip the members of a type when going up through the type itself.
@@ -32,7 +32,7 @@ module Oop {
                 Spp.buildMgr.raiseBuildNotice("SRT1004", 1, funcType);
                 return;
             }
-            thisType.param = newSrdObj[Passage].{ target = resolvedType };
+            thisType.param = newSObj[Passage].{ target = resolvedType };
         }
     }
 

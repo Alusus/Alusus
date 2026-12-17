@@ -37,58 +37,58 @@ define void @__entry__2() {
 
 declare i64 @printf(ptr, ...)
 
-define void @"Main.main()=>(Void)"() {
+define void @"Main.main()=>(void)"() {
 "#block1":
-  %0 = call i32 @"Main.getInt()=>(Int[32])"()
+  %0 = call i32 @"Main.getInt()=>(int[32])"()
   %1 = call i64 (ptr, ...) @printf(ptr @"#anonymous0", i32 %0)
-  %2 = call double @"Main.getFloat()=>(Float[64])"()
+  %2 = call double @"Main.getFloat()=>(float[64])"()
   %3 = call i64 (ptr, ...) @printf(ptr @"#anonymous1", double %2)
-  %4 = call double @"Main.getFloatCasted()=>(Float[64])"()
+  %4 = call double @"Main.getFloatCasted()=>(float[64])"()
   %5 = call i64 (ptr, ...) @printf(ptr @"#anonymous2", double %4)
-  %6 = call i32 @"Main.getAddition()=>(Int[32])"()
+  %6 = call i32 @"Main.getAddition()=>(int[32])"()
   %7 = call i64 (ptr, ...) @printf(ptr @"#anonymous3", i32 %6)
-  %8 = call i32 @"Main.getIntIndirect()=>(Int[32])"()
+  %8 = call i32 @"Main.getIntIndirect()=>(int[32])"()
   %9 = call i64 (ptr, ...) @printf(ptr @"#anonymous4", i32 %8)
-  %10 = call i32 @"Main.missingReturn1()=>(Int[32])"()
-  %11 = call i32 @"Main.missingReturn2(Int[32])=>(Int[32])"(i32 1)
-  %12 = call i32 @"Main.missingReturn3(Int[32])=>(Int[32])"(i32 2)
-  %13 = call i32 @"Main.terminalIf(Int[32])=>(Int[32])"(i32 5)
-  %14 = call i32 @"Main.unreachableCode1()=>(Int[32])"()
-  %15 = call i32 @"Main.unreachableCode2(Int[32])=>(Int[32])"(i32 3)
+  %10 = call i32 @"Main.missingReturn1()=>(int[32])"()
+  %11 = call i32 @"Main.missingReturn2(int[32])=>(int[32])"(i32 1)
+  %12 = call i32 @"Main.missingReturn3(int[32])=>(int[32])"(i32 2)
+  %13 = call i32 @"Main.terminalIf(int[32])=>(int[32])"(i32 5)
+  %14 = call i32 @"Main.unreachableCode1()=>(int[32])"()
+  %15 = call i32 @"Main.unreachableCode2(int[32])=>(int[32])"(i32 3)
   ret void
 }
 
-define i32 @"Main.getInt()=>(Int[32])"() {
+define i32 @"Main.getInt()=>(int[32])"() {
 "#block2":
   ret i32 30
 }
 
-define double @"Main.getFloat()=>(Float[64])"() {
+define double @"Main.getFloat()=>(float[64])"() {
 "#block3":
   ret double 5.500000e+00
 }
 
-define double @"Main.getFloatCasted()=>(Float[64])"() {
+define double @"Main.getFloatCasted()=>(float[64])"() {
 "#block4":
   ret double 5.500000e+00
 }
 
-define i32 @"Main.getAddition()=>(Int[32])"() {
+define i32 @"Main.getAddition()=>(int[32])"() {
 "#block5":
   ret i32 15
 }
 
-define i32 @"Main.getIntIndirect()=>(Int[32])"() {
+define i32 @"Main.getIntIndirect()=>(int[32])"() {
 "#block6":
-  %0 = call i32 @"Main.getInt()=>(Int[32])"()
+  %0 = call i32 @"Main.getInt()=>(int[32])"()
   ret i32 %0
 }
 
-define i32 @"Main.missingReturn1()=>(Int[32])"() {
+define i32 @"Main.missingReturn1()=>(int[32])"() {
 "#block7":
 }
 
-define i32 @"Main.missingReturn2(Int[32])=>(Int[32])"(i32 %i) {
+define i32 @"Main.missingReturn2(int[32])=>(int[32])"(i32 %i) {
 "#block8":
   %i1 = alloca i32, align 4
   store i32 %i, ptr %i1, align 4
@@ -105,7 +105,7 @@ define i32 @"Main.missingReturn2(Int[32])=>(Int[32])"(i32 %i) {
 "#block11":                                       ; preds = %"#block10"
 }
 
-define i32 @"Main.missingReturn3(Int[32])=>(Int[32])"(i32 %i) {
+define i32 @"Main.missingReturn3(int[32])=>(int[32])"(i32 %i) {
 "#block12":
   %i1 = alloca i32, align 4
   store i32 %i, ptr %i1, align 4
@@ -122,7 +122,7 @@ define i32 @"Main.missingReturn3(Int[32])=>(Int[32])"(i32 %i) {
 "#block15":                                       ; preds = %"#block13"
 }
 
-define i32 @"Main.terminalIf(Int[32])=>(Int[32])"(i32 %i) {
+define i32 @"Main.terminalIf(int[32])=>(int[32])"(i32 %i) {
 "#block16":
   %i1 = alloca i32, align 4
   store i32 %i, ptr %i1, align 4
@@ -137,12 +137,12 @@ define i32 @"Main.terminalIf(Int[32])=>(Int[32])"(i32 %i) {
   ret i32 3
 }
 
-define i32 @"Main.unreachableCode1()=>(Int[32])"() {
+define i32 @"Main.unreachableCode1()=>(int[32])"() {
 "#block19":
   ret i32 5
 }
 
-define i32 @"Main.unreachableCode2(Int[32])=>(Int[32])"(i32 %i) {
+define i32 @"Main.unreachableCode2(int[32])=>(int[32])"(i32 %i) {
 "#block20":
   %i1 = alloca i32, align 4
   store i32 %i, ptr %i1, align 4
@@ -157,26 +157,26 @@ define i32 @"Main.unreachableCode2(Int[32])=>(Int[32])"(i32 %i) {
   ret i32 3
 }
 
-define void @"Main.retVoid()=>(Void)"() {
+define void @"Main.retVoid()=>(void)"() {
 "#block23":
   ret void
 }
 
-define void @"Main.voidFunc()=>(Void)"() {
+define void @"Main.voidFunc()=>(void)"() {
 "#block24":
   ret void
 }
 
-define void @"Main.invalidReturn1()=>(Void)"() {
+define void @"Main.invalidReturn1()=>(void)"() {
 "#block25":
   ret void
 }
 
-define i32 @"Main.invalidReturn2()=>(Int[32])"() {
+define i32 @"Main.invalidReturn2()=>(int[32])"() {
 "#block26":
 }
 
-define ptr @"Main.invalidReturn3()=>(ptr[Float[32]])"() {
+define ptr @"Main.invalidReturn3()=>(ptr[float[32]])"() {
 "#block27":
 }
 ------------------------------------------------------------

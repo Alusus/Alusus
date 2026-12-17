@@ -1,6 +1,6 @@
 import "defs-ignore.alusus";
 module Console {
-    @expname[fprintf] func print (ptr[array[Word[8]]], ...any);
+    @expname[fprintf] func print (ptr[array[word[8]]], ...any);
 }
 
 func test {

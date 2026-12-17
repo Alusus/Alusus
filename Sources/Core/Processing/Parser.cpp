@@ -92,7 +92,7 @@ void Parser::beginParsing()
   this->clear();
 
   // Create the new state.
-  this->state = newSrdObj<ParserState>(
+  this->state = newSObj<ParserState>(
     RESERVED_PARSER_TERM_LEVEL_COUNT, RESERVED_PARSER_PRODUCTION_LEVEL_COUNT, this->grammarRoot.get()
   );
   this->state->setPrevProcessingStatus(ParserProcessingStatus::COMPLETE);
@@ -163,7 +163,7 @@ SharedPtr<Ast::Node> Parser::endParsing(Ast::SourceLocationRecord &endSourceLoca
         if (!this->getTopParsingHandler(this->state.get())->onErrorToken(this, this->state.get(), 0)) {
           // We don't want to create duplicates of this error message.
           if (!unexpectedEofRaised) {
-            auto sourceLocation = newSrdObj<Ast::SourceLocationRecord>();
+            auto sourceLocation = newSObj<Ast::SourceLocationRecord>();
             sourceLocation->filename = endSourceLocation.filename;
             sourceLocation->line = endSourceLocation.line;
             sourceLocation->column = endSourceLocation.column;
@@ -278,7 +278,7 @@ void Parser::handleNewToken(Ast::Token const *token)
   else if (this->state->getTermLevelCount() == 1) {
     // Raise an unexpected token error.
     if (!this->unexpectedTokenNoticeRaised) {
-      this->state->addNotice(newSrdObj<Notices::UnexpectedTokenNotice>(
+      this->state->addNotice(newSObj<Notices::UnexpectedTokenNotice>(
         Ast::cloneSourceLocation(token->getSourceLocation().get())
       ));
       this->unexpectedTokenNoticeRaised = true;
@@ -424,7 +424,7 @@ void Parser::processState(const Ast::Token * token, ParserState *state)
       this->resetDecisionChains();
 
       if (!this->getTopParsingHandler(this->state.get())->onErrorToken(this, state, token)) {
-        state->addNotice(newSrdObj<Notices::SyntaxErrorNotice>(
+        state->addNotice(newSObj<Notices::SyntaxErrorNotice>(
           Ast::cloneSourceLocation(token->getSourceLocation().get())
         ));
       }
@@ -1724,7 +1724,7 @@ void Parser::processLeadingModifiersExit(ParserState *state)
         --first;
       } else if (level.getMinProdIndex() >= state->getProdLevelCount() - 1) {
         state->addNotice(
-          newSrdObj<Notices::UnexpectedModifierNotice>(Ast::findSourceLocation(level.getData().get()))
+          newSObj<Notices::UnexpectedModifierNotice>(Ast::findSourceLocation(level.getData().get()))
         );
         state->removeLeadingModifierLevel(first);
         --first;
@@ -1757,7 +1757,7 @@ void Parser::reportMislocatedLeadingModifiers(ParserState *state)
     ParserModifierLevel &level = state->refLeadingModifierLevel(i);
     if (level.getMinProdIndex() == -1) {
       state->addNotice(
-        newSrdObj<Notices::UnexpectedModifierNotice>(Ast::findSourceLocation(level.getData().get()))
+        newSObj<Notices::UnexpectedModifierNotice>(Ast::findSourceLocation(level.getData().get()))
       );
       state->removeLeadingModifierLevel(i);
       --i;
@@ -1791,7 +1791,7 @@ void Parser::cancelTrailingModifiers(ParserState *state)
   while (state->getTrailingModifierLevelCount() > 0) {
     ParserModifierLevel &level = state->refTrailingModifierLevel(0);
     state->addNotice(
-      newSrdObj<Notices::UnexpectedModifierNotice>(Ast::findSourceLocation(level.getData().get()))
+      newSObj<Notices::UnexpectedModifierNotice>(Ast::findSourceLocation(level.getData().get()))
     );
     state->popFrontTrailingModifierLevel();
   }

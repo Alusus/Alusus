@@ -95,7 +95,7 @@ template <class TYPE> class InfixParsingHandler : public GenericParsingHandler
                       list->get(0)->getMyTypeInfo()->getUniqueName());
     }
 
-    auto obj = newSrdObj<TYPE>();
+    auto obj = newSObj<TYPE>();
     obj->setFirst(currentData);
     obj->setType(token->getText());
     obj->setSecond(list != 0 ? list->get(1) : SharedPtr<Ast::Node>::null);
@@ -109,7 +109,7 @@ template <class TYPE> class InfixParsingHandler : public GenericParsingHandler
     TYPE *infixObj = obj.ti_cast_get<TYPE>();
     if (infixObj == 0 || infixObj->getProdId() != UNKNOWN_ID) return obj;
 
-    SharedPtr<TYPE> newObj = newSrdObj<TYPE>();
+    SharedPtr<TYPE> newObj = newSObj<TYPE>();
     newObj->setFirst(this->cloneInfixTree(infixObj->getFirst()));
     newObj->setSecond(this->cloneInfixTree(infixObj->getSecond()));
     newObj->setType(infixObj->getType());

@@ -50,16 +50,16 @@ target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:
 
 define void @"passRefToValue()"() {
 "#block0":
-  call void @"updateString(ref[array[Word[8],1]])"(ptr @"!a")
+  call void @"updateString(ref[array[word[8],1]])"(ptr @"!a")
   %0 = call i32 (ptr, ...) @printf(ptr @"#anonymous0", ptr @"!a")
   %1 = load ptr, ptr @"!ra", align 8
-  call void @"updateString(ref[array[Word[8],1]])"(ptr %1)
+  call void @"updateString(ref[array[word[8],1]])"(ptr %1)
   %2 = load ptr, ptr @"!ra", align 8
   %3 = call i32 (ptr, ...) @printf(ptr @"#anonymous1", ptr %2)
   ret void
 }
 
-define void @"updateString(ref[array[Word[8],1]])"(ptr %str) {
+define void @"updateString(ref[array[word[8],1]])"(ptr %str) {
 "#block1":
   %str1 = alloca ptr, align 8
   store ptr %str, ptr %str1, align 8
@@ -91,7 +91,7 @@ define void @"passRefToRefToValue()"() {
   store ptr @"#anonymous0", ptr @"!rb", align 8
   %0 = load ptr, ptr @"!rb", align 8
   %1 = call i32 (ptr, ...) @printf(ptr @"#anonymous1", ptr %0)
-  call void @"replaceString(ref[ref[array[Word[8],1]]])"(ptr @"!rb")
+  call void @"replaceString(ref[ref[array[word[8],1]]])"(ptr @"!rb")
   %2 = load ptr, ptr @"!rb", align 8
   %3 = call i32 (ptr, ...) @printf(ptr @"#anonymous2", ptr %2)
   ret void
@@ -99,7 +99,7 @@ define void @"passRefToRefToValue()"() {
 
 declare i32 @printf(ptr, ...)
 
-define void @"replaceString(ref[ref[array[Word[8],1]]])"(ptr %str) {
+define void @"replaceString(ref[ref[array[word[8],1]]])"(ptr %str) {
 "#block1":
   %str1 = alloca ptr, align 8
   store ptr %str, ptr %str1, align 8
@@ -197,11 +197,11 @@ define void @"passRefAsPtr()"() {
   store ptr @"!i", ptr @"!ri", align 8
   store i32 5, ptr @"!i", align 4
   %0 = load ptr, ptr @"!ri", align 8
-  call void @"printNumPtr(ptr[Int[32]])"(ptr %0)
+  call void @"printNumPtr(ptr[int[32]])"(ptr %0)
   ret void
 }
 
-define void @"printNumPtr(ptr[Int[32]])"(ptr %pn) {
+define void @"printNumPtr(ptr[int[32]])"(ptr %pn) {
 "#block1":
   %pn1 = alloca ptr, align 8
   store ptr %pn, ptr %pn1, align 8
@@ -230,11 +230,11 @@ define void @"passRefRefAsPtrPtr()"() {
 "#block0":
   store ptr @"!ri", ptr @"!rri", align 8
   %0 = load ptr, ptr @"!rri", align 8
-  call void @"printNumPtrPtr(ptr[ptr[Int[32]]])"(ptr %0)
+  call void @"printNumPtrPtr(ptr[ptr[int[32]]])"(ptr %0)
   ret void
 }
 
-define void @"printNumPtrPtr(ptr[ptr[Int[32]]])"(ptr %pn) {
+define void @"printNumPtrPtr(ptr[ptr[int[32]]])"(ptr %pn) {
 "#block1":
   %pn1 = alloca ptr, align 8
   store ptr %pn, ptr %pn1, align 8
@@ -264,11 +264,11 @@ define void @"getObjectFromRefRef()"() {
   %0 = load ptr, ptr @"!rri", align 8
   %1 = load ptr, ptr %0, align 8
   %2 = load i32, ptr %1, align 4
-  call void @"printNum(Int[32])"(i32 %2)
+  call void @"printNum(int[32])"(i32 %2)
   ret void
 }
 
-define void @"printNum(Int[32])"(i32 %n) {
+define void @"printNum(int[32])"(i32 %n) {
 "#block1":
   %n1 = alloca i32, align 4
   store i32 %n, ptr %n1, align 4
@@ -373,15 +373,15 @@ define void @"testTempRefs()"() {
 "#block0":
   %"#temp0" = alloca i32, align 4
   store i32 5, ptr %"#temp0", align 4
-  call void @"receiveTempIntRef(temp_ref[Int[32]])"(ptr %"#temp0")
+  call void @"receiveTempIntRef(temp_ref[int[32]])"(ptr %"#temp0")
   %b = alloca %B, align 4
   %"#temp1" = alloca i32, align 4
   store i32 5, ptr %"#temp1", align 4
-  %0 = call ptr @"B.=(ref[B],temp_ref[Int[32]])=>(ref[B])"(ptr %b, ptr %"#temp1")
+  %0 = call ptr @"B.=(ref[B],temp_ref[int[32]])=>(ref[B])"(ptr %b, ptr %"#temp1")
   ret void
 }
 
-define void @"receiveTempIntRef(temp_ref[Int[32]])"(ptr %r) {
+define void @"receiveTempIntRef(temp_ref[int[32]])"(ptr %r) {
 "#block1":
   %r1 = alloca ptr, align 8
   store ptr %r, ptr %r1, align 8
@@ -391,7 +391,7 @@ define void @"receiveTempIntRef(temp_ref[Int[32]])"(ptr %r) {
   ret void
 }
 
-define ptr @"B.=(ref[B],temp_ref[Int[32]])=>(ref[B])"(ptr %this, ptr %value) {
+define ptr @"B.=(ref[B],temp_ref[int[32]])=>(ref[B])"(ptr %this, ptr %value) {
 "#block2":
   %this1 = alloca ptr, align 8
   store ptr %this, ptr %this1, align 8
@@ -438,12 +438,12 @@ define void @"testRefCasting()"() {
   %ra = alloca ptr, align 8
   store ptr %a, ptr %ra, align 8
   %9 = load ptr, ptr %ra, align 8
-  %10 = call ptr @"TypeWithCaster.~cast(ref[TypeWithCaster])=>(ref[Int[32]])"(ptr %9)
+  %10 = call ptr @"TypeWithCaster.~cast(ref[TypeWithCaster])=>(ref[int[32]])"(ptr %9)
   %11 = load ptr, ptr %ra, align 8
   ret void
 }
 
-define ptr @"TypeWithCaster.~cast(ref[TypeWithCaster])=>(ref[Int[32]])"(ptr %this) {
+define ptr @"TypeWithCaster.~cast(ref[TypeWithCaster])=>(ref[int[32]])"(ptr %this) {
 "#block1":
   %this1 = alloca ptr, align 8
   store ptr %this, ptr %this1, align 8

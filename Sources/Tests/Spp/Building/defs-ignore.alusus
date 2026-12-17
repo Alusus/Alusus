@@ -1,4 +1,8 @@
 import "alusus_spp";
+def Int: alias int;
+def Word: alias word;
+def Float: alias float;
+def Void: alias void;
 module Core {
     module Basic {
         class TiObject {}

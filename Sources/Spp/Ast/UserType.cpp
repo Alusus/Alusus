@@ -61,7 +61,7 @@ Bool UserType::merge(Core::Ast::Node *src, Core::Ast::Seeker *seeker, Core::Noti
     return Core::Ast::addPossiblyMergeableElements(scope, this->getBody().get(), seeker, noticeStore);
   } else {
     noticeStore->add(
-      newSrdObj<Core::Notices::IncompatibleDefMergeNotice>(Core::Ast::findSourceLocation(src))
+      newSObj<Core::Notices::IncompatibleDefMergeNotice>(Core::Ast::findSourceLocation(src))
     );
   }
   return false;

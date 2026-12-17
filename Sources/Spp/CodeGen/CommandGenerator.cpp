@@ -66,7 +66,7 @@ Bool CommandGenerator::_generateReturnStatement(
     if (!g->generateExpression(operand, session, operandResult, terminal)) return false;
     if (terminal == TerminalStatement::YES) {
       cmdGenerator->astHelper->getNoticeStore()->add(
-        newSrdObj<Spp::Notices::UnexpectedTerminalStatementNotice>(Core::Ast::findSourceLocation(operand))
+        newSObj<Spp::Notices::UnexpectedTerminalStatementNotice>(Core::Ast::findSourceLocation(operand))
       );
       return false;
     }
@@ -103,7 +103,7 @@ Bool CommandGenerator::_generateReturnStatement(
         session, operandResult.astType, retType, astNode, operandResult.targetData.get(), true, castedValue)
       ) {
         cmdGenerator->astHelper->getNoticeStore()->add(
-          newSrdObj<Spp::Notices::InvalidReturnValueNotice>(Core::Ast::findSourceLocation(astNode))
+          newSObj<Spp::Notices::InvalidReturnValueNotice>(Core::Ast::findSourceLocation(astNode))
         );
         return false;
       }
@@ -118,7 +118,7 @@ Bool CommandGenerator::_generateReturnStatement(
     // Make sure return type is void.
     if (!retType->isA<Ast::VoidType>()) {
       cmdGenerator->astHelper->getNoticeStore()->add(
-        newSrdObj<Spp::Notices::InvalidReturnValueNotice>(Core::Ast::findSourceLocation(astNode))
+        newSObj<Spp::Notices::InvalidReturnValueNotice>(Core::Ast::findSourceLocation(astNode))
       );
       return false;
     }
@@ -246,7 +246,7 @@ Bool CommandGenerator::_generateForStatement(
   )) return false;
   if (terminal == TerminalStatement::YES) {
     cmdGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::UnexpectedTerminalStatementNotice>(
+      newSObj<Spp::Notices::UnexpectedTerminalStatementNotice>(
         Core::Ast::findSourceLocation(astNode->getUpdater().get())
       )
     );
@@ -284,7 +284,7 @@ Bool CommandGenerator::_generateContinueStatement(
   auto steps = stepsNode == 0 ? 1 : std::stoi(stepsNode->getValue().get());
   if (steps <= 0) {
     cmdGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::InvalidContinueStepsNotice>(Core::Ast::findSourceLocation(astNode))
+      newSObj<Spp::Notices::InvalidContinueStepsNotice>(Core::Ast::findSourceLocation(astNode))
     );
     return false;
   }
@@ -297,7 +297,7 @@ Bool CommandGenerator::_generateContinueStatement(
       if (--steps == 0) break;
     } else if (loopNode->isDerivedFrom<Spp::Ast::Function>()) {
       cmdGenerator->astHelper->getNoticeStore()->add(
-        newSrdObj<Spp::Notices::InvalidContinueStepsNotice>(Core::Ast::findSourceLocation(astNode))
+        newSObj<Spp::Notices::InvalidContinueStepsNotice>(Core::Ast::findSourceLocation(astNode))
       );
       return false;
     } else if (loopNode->isDerivedFrom<Core::Ast::Scope>()) {
@@ -332,7 +332,7 @@ Bool CommandGenerator::_generateBreakStatement(
   auto steps = stepsNode == 0 ? 1 : std::stoi(stepsNode->getValue().get());
   if (steps <= 0) {
     cmdGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::InvalidBreakStepsNotice>(Core::Ast::findSourceLocation(astNode))
+      newSObj<Spp::Notices::InvalidBreakStepsNotice>(Core::Ast::findSourceLocation(astNode))
     );
     return false;
   }
@@ -345,7 +345,7 @@ Bool CommandGenerator::_generateBreakStatement(
       if (--steps == 0) break;
     } else if (loopNode->isDerivedFrom<Spp::Ast::Function>()) {
       cmdGenerator->astHelper->getNoticeStore()->add(
-        newSrdObj<Spp::Notices::InvalidBreakStepsNotice>(Core::Ast::findSourceLocation(astNode))
+        newSObj<Spp::Notices::InvalidBreakStepsNotice>(Core::Ast::findSourceLocation(astNode))
       );
       return false;
     } else if (loopNode->isDerivedFrom<Core::Ast::Scope>()) {
@@ -384,13 +384,13 @@ Bool CommandGenerator::generateCondition(Core::Ast::Node *astNode, Generation *g
   if (!g->generateExpression(astNode, session, conditionResult, terminal)) retVal = false;
   if (terminal == TerminalStatement::YES) {
     this->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::UnexpectedTerminalStatementNotice>(Core::Ast::findSourceLocation(astNode))
+      newSObj<Spp::Notices::UnexpectedTerminalStatementNotice>(Core::Ast::findSourceLocation(astNode))
     );
     return false;
   }
   if (retVal && conditionResult.astType == 0) {
     this->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::InvalidConditionValueNotice>(Core::Ast::findSourceLocation(astNode))
+      newSObj<Spp::Notices::InvalidConditionValueNotice>(Core::Ast::findSourceLocation(astNode))
     );
     retVal = false;
   }
@@ -414,7 +414,7 @@ Bool CommandGenerator::castCondition(
   GenResult castedValue;
   if (!g->generateCast(session, astType, boolType, astNode, tgValue, true, castedValue)) {
     this->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::InvalidConditionValueNotice>(Core::Ast::findSourceLocation(astNode))
+      newSObj<Spp::Notices::InvalidConditionValueNotice>(Core::Ast::findSourceLocation(astNode))
     );
     return false;
   }

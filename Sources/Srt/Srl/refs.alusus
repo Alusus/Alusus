@@ -1,25 +1,25 @@
 import "Srl/refs_base";
 import "compiler";
 
-// Pre-generate shared refs to avoid circular dependency. These types depend on SrdRef in their
-// preprocess, while these casting features of SrdRef depend on those types. So we'll pre-generate
-// these SrdRef types without these extra casting features to break the circular dependency.
+// Pre-generate shared refs to avoid circular dependency. These types depend on SRef in their
+// preprocess, while these casting features of SRef depend on those types. So we'll pre-generate
+// these SRef types without these extra casting features to break the circular dependency.
 if 1 {
-    Srl.SrdRef[Core.Basic.TiObject]();
-    Srl.SrdRef[Core.Ast.Within]();
-    Srl.SrdRef[Core.Ast.LinkOperator]();
-    Srl.SrdRef[Core.Ast.List]();
-    Srl.SrdRef[Core.Ast.Identifier]();
-    Srl.SrdRef[Spp.Ast.Variable]();
+    Srl.SRef[Core.Basic.TiObject]();
+    Srl.SRef[Core.Ast.Within]();
+    Srl.SRef[Core.Ast.LinkOperator]();
+    Srl.SRef[Core.Ast.List]();
+    Srl.SRef[Core.Ast.Identifier]();
+    Srl.SRef[Spp.Ast.Variable]();
 }
 
 @merge module Srl {
-    @merge class SrdRef {
-        preprocess { generateSmartRefAutoImplicitCasts(this_type~ast, T~ast, ast SrdRef) }
+    @merge class SRef {
+        preprocess { generateSmartRefAutoImplicitCasts(this_type~ast, T~ast, ast SRef) }
     }
 
-    @merge class WkRef {
-        preprocess { generateSmartRefAutoImplicitCasts(this_type~ast, T~ast, ast WkRef) }
+    @merge class WRef {
+        preprocess { generateSmartRefAutoImplicitCasts(this_type~ast, T~ast, ast WRef) }
     }
 
     func generateSmartRefAutoImplicitCasts(
@@ -60,29 +60,29 @@ if 1 {
     }
 
     // Manually define casters for those refs that were pre-generated.
-    macro _defineSrdRefCaster [Alias, SrcType, TargetType] {
-        def Alias: alias SrdRef[SrcType];
+    macro _defineSRefCaster [Alias, SrcType, TargetType] {
+        def Alias: alias SRef[SrcType];
         @merge class Alias {
-            handler this~cast[SrdRef[TargetType]] {
-                return SrdRef[TargetType](this.refCounter, castRef[this.obj, TargetType]);
+            handler this~cast[SRef[TargetType]] {
+                return SRef[TargetType](this.refCounter, castRef[this.obj, TargetType]);
             }
         }
     }
-    macro _defineSrdRefCaster [Alias, SrcType, TargetType1, TargetType2] {
-        def Alias: alias SrdRef[SrcType];
+    macro _defineSRefCaster [Alias, SrcType, TargetType1, TargetType2] {
+        def Alias: alias SRef[SrcType];
         @merge class Alias {
-            handler this~cast[SrdRef[TargetType1]] {
-                return SrdRef[TargetType1](this.refCounter, castRef[this.obj, TargetType1]);
+            handler this~cast[SRef[TargetType1]] {
+                return SRef[TargetType1](this.refCounter, castRef[this.obj, TargetType1]);
             }
-            handler this~cast[SrdRef[TargetType2]] {
-                return SrdRef[TargetType2](this.refCounter, castRef[this.obj, TargetType2]);
+            handler this~cast[SRef[TargetType2]] {
+                return SRef[TargetType2](this.refCounter, castRef[this.obj, TargetType2]);
             }
         }
     }
-    _defineSrdRefCaster[CoreDataAstNodeSrdRef, Core.Ast.Node, Core.Basic.TiObject];
-    _defineSrdRefCaster[CoreDataAstWithinSrdRef, Core.Ast.Within, Core.Ast.Node, Core.Basic.TiObject];
-    _defineSrdRefCaster[CoreDataAstLinkOperatorSrdRef, Core.Ast.LinkOperator, Core.Ast.Node, Core.Basic.TiObject];
-    _defineSrdRefCaster[CoreDataAstListSrdRef, Core.Ast.List, Core.Ast.Node, Core.Basic.TiObject];
-    _defineSrdRefCaster[CoreDataAstIdentifierSrdRef, Core.Ast.Identifier, Core.Ast.Node, Core.Basic.TiObject];
-    _defineSrdRefCaster[SppAstVariableSrdRef, Spp.Ast.Variable, Core.Ast.Node, Core.Basic.TiObject];
+    _defineSRefCaster[CoreDataAstNodeSRef, Core.Ast.Node, Core.Basic.TiObject];
+    _defineSRefCaster[CoreDataAstWithinSRef, Core.Ast.Within, Core.Ast.Node, Core.Basic.TiObject];
+    _defineSRefCaster[CoreDataAstLinkOperatorSRef, Core.Ast.LinkOperator, Core.Ast.Node, Core.Basic.TiObject];
+    _defineSRefCaster[CoreDataAstListSRef, Core.Ast.List, Core.Ast.Node, Core.Basic.TiObject];
+    _defineSRefCaster[CoreDataAstIdentifierSRef, Core.Ast.Identifier, Core.Ast.Node, Core.Basic.TiObject];
+    _defineSRefCaster[SppAstVariableSRef, Spp.Ast.Variable, Core.Ast.Node, Core.Basic.TiObject];
 }

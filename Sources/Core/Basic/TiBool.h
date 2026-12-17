@@ -45,7 +45,7 @@ template<class P> class TiBoolBase : public P
 
   public: static SharedPtr<TiBoolBase<P>> create(Bool v=0)
   {
-    return newSrdObj<TiBoolBase<P>>(v);
+    return newSObj<TiBoolBase<P>>(v);
   }
 
 

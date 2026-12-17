@@ -258,8 +258,8 @@ Int Lexer::process()
     if (closedStateCount > 0 && this->inputBuffer.isFull() == true &&
         this->currentProcessingIndex >= this->inputBuffer.getCharCount()-1) {
       // Raise a warning.
-      this->noticeSignal.emit(newSrdObj<Notices::BufferFullNotice>(
-        newSrdObj<Ast::SourceLocationRecord>(this->inputBuffer.getSourceLocation())
+      this->noticeSignal.emit(newSObj<Notices::BufferFullNotice>(
+        newSObj<Ast::SourceLocationRecord>(this->inputBuffer.getSourceLocation())
       ));
       // Choose one of the closed states.
       Int i = this->selectBestToken();
@@ -270,8 +270,8 @@ Int Lexer::process()
         // Has the token been clamped?
         if (this->currentTokenClamped) {
           // Raise a warning.
-          this->noticeSignal.emit(newSrdObj<Notices::TokenClampedNotice>(
-            newSrdObj<Ast::SourceLocationRecord>(this->inputBuffer.getSourceLocation())
+          this->noticeSignal.emit(newSObj<Notices::TokenClampedNotice>(
+            newSObj<Ast::SourceLocationRecord>(this->inputBuffer.getSourceLocation())
           ));
           this->currentTokenClamped = false;
         }
@@ -351,8 +351,8 @@ Int Lexer::process()
       // Has the token been clamped?
       if (this->currentTokenClamped) {
         // Raise a warning.
-        this->noticeSignal.emit(newSrdObj<Notices::TokenClampedNotice>(
-          newSrdObj<Ast::SourceLocationRecord>(this->inputBuffer.getSourceLocation())
+        this->noticeSignal.emit(newSObj<Notices::TokenClampedNotice>(
+          newSObj<Ast::SourceLocationRecord>(this->inputBuffer.getSourceLocation())
         ));
         this->currentTokenClamped = false;
       }
@@ -404,7 +404,7 @@ Int Lexer::process()
        this->inputBuffer.getChars()[0]==FILE_TERMINATOR)) {
     // Report any characters in the error buffer.
     if (this->errorBuffer.getTextLength() > 0) {
-      this->noticeSignal.emit(newSrdObj<Notices::UnrecognizedCharNotice>(
+      this->noticeSignal.emit(newSObj<Notices::UnrecognizedCharNotice>(
         this->errorBuffer.getText(),
         this->errorBuffer.getSourceLocation()
       ));

@@ -64,12 +64,12 @@ template <class TYPE> class ListExpParsingHandler : public GenericParsingHandler
 
   protected: virtual SharedPtr<Ast::Node> createListNode(ParserState *state, Int levelIndex)
   {
-    return newSrdObj<TYPE>();
+    return newSObj<TYPE>();
   }
 
   protected: SharedPtr<TYPE> createListWithItems(SharedPtr<Ast::Node> const &i1, SharedPtr<Ast::Node> const &i2)
   {
-    auto list = newSrdObj<TYPE>();
+    auto list = newSObj<TYPE>();
     list->add(i1);
     list->add(i2);
     if (i1 != 0) {

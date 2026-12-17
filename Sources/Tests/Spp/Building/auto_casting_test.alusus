@@ -1,23 +1,4 @@
-import "alusus_spp";
-module Core {
-    module Basic {
-        class TiObject {}
-    }
-    module Ast {
-        class Node {}
-    }
-}
-module Spp {
-    class BuildMgr {
-        @expname[Spp_BuildMgr_dumpLlvmIrForElement]
-        handler this.dumpLlvmIrForElement (element: ptr, debugInfo: Word[1]);
-
-        handler this.dumpLlvmIrForElement (element: ptr) {
-            this.dumpLlvmIrForElement(element, 0);
-        }
-    };
-    def buildMgr: ref[BuildMgr];
-}
+import "defs-ignore";
 
 def Char: alias Word[8];
 
@@ -134,7 +115,7 @@ func testCastToParentRef {
   takeA(b);
   takeA(b~ptr~cast[ptr[A]]~cnt);
 }
-Spp.buildMgr.dumpLlvmIrForElement(testCastToParentRef~ast~ptr);
+Spp.buildMgr.dumpLlvmIrForElement(testCastToParentRef~ast);
 
 func testCustomCaster {
     def cc: Cc;
@@ -144,12 +125,12 @@ func testCustomCaster {
     dd = Cc();
     takeAa(Cc());
 }
-Spp.buildMgr.dumpLlvmIrForElement(testCustomCaster~ast~ptr);
+Spp.buildMgr.dumpLlvmIrForElement(testCustomCaster~ast);
 
 func testValueTypeCustomCaster {
     takeAa(giveCc());
 }
-Spp.buildMgr.dumpLlvmIrForElement(testValueTypeCustomCaster~ast~ptr);
+Spp.buildMgr.dumpLlvmIrForElement(testValueTypeCustomCaster~ast);
 
 func testMultiLevelCustomCaster {
     takeA(ContainerB());
@@ -157,10 +138,10 @@ func testMultiLevelCustomCaster {
     takeAa(ContainerBb());
     takeAa(ContainerCc());
 }
-Spp.buildMgr.dumpLlvmIrForElement(testMultiLevelCustomCaster~ast~ptr);
+Spp.buildMgr.dumpLlvmIrForElement(testMultiLevelCustomCaster~ast);
 
 func testPrioritizingImplicitCast {
     takeEe(Ee());
     takeFf(Ff());
 }
-Spp.buildMgr.dumpLlvmIrForElement(testPrioritizingImplicitCast~ast~ptr);
+Spp.buildMgr.dumpLlvmIrForElement(testPrioritizingImplicitCast~ast);

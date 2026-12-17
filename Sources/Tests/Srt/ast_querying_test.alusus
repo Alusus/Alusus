@@ -82,7 +82,7 @@ function dumpElementMetadata(element: ref[Core.Ast.Node], name: ptr[array[Char]]
 macro defineMacro[macroName] {
     func macroName (node: ref[Core.Ast.Node], params: ref[Core.Ast.Node]) {
         if params~ptr == 0 return;
-        node.setMetadata("{{macroName}}", castSrdRef[params.wkThis, Core.Ast.Node]);
+        node.setMetadata("{{macroName}}", castSRef[params.wkThis, Core.Ast.Node]);
     }
 }
 
@@ -93,7 +93,7 @@ defineMacro[modC];
 func private (node: ref[Core.Ast.Node], params: ref[Core.Ast.Node]) {
     // Modifier handlers run inside preprocessing build session, which means constructing objects directly
     // during preprocessing then attaching them directly to the AST will make part of the AST dependent
-    // on the preprocessing session during destruction, since the SrdRef's terminate function will be
+    // on the preprocessing session during destruction, since the SRef's terminate function will be
     // generated in the preprocess session rather than at the compiler's own side. So, to avoid a segfault
     // at the end of the program we should always include code generated at the compiler side by using
     // the cloneAst method.

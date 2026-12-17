@@ -36,7 +36,7 @@ template<class TYPE> class TildeOpParsingHandler : public Core::Processing::Hand
 
   public: static SharedPtr<TildeOpParsingHandler<TYPE>> create()
   {
-    return newSrdObj<TildeOpParsingHandler<TYPE>>();
+    return newSObj<TildeOpParsingHandler<TYPE>>();
   }
 
 
@@ -46,7 +46,7 @@ template<class TYPE> class TildeOpParsingHandler : public Core::Processing::Hand
   public: virtual void onProdStart(
     Core::Processing::Parser *parser, Core::Processing::ParserState *state, Core::Ast::Token const *token
   ) {
-    auto data = newSrdObj<TYPE>();
+    auto data = newSObj<TYPE>();
     data->setSourceLocation(Core::Ast::cloneSourceLocation(token->getSourceLocation().get()));
     state->setData(data);
   }
@@ -75,7 +75,7 @@ template<class TYPE> class TildeOpParsingHandler : public Core::Processing::Hand
           if (currentData->getElementCount() >= 2) {
             currentData->setElement(1, operand);
           } else {
-            state->addNotice(newSrdObj<Core::Notices::SyntaxErrorNotice>(
+            state->addNotice(newSObj<Core::Notices::SyntaxErrorNotice>(
               Core::Ast::findSourceLocation(operand)
             ));
           }

@@ -141,6 +141,11 @@
 * Plain blocks, like the ones used for defining enums (`def MyEnum: { def A: 0; ... }`), can now be merged into
   with `@merge`, just like modules. `Core.Ast.Scope` now implements the `Mergeable` interface instead of
   `Spp.Ast.Module`.
+* Renamed the built-in types `Int`, `Word`, `Float`, and `Void` to `int`, `word`, `float`, and `void`, for
+  consistency with the other built-in types and keywords, which are all lower case. The built-in `Null` type was
+  renamed to `null_type` to avoid conflicting with the `null` value. The upper case names are now aliases defined
+  in `Srl` (see below), and they remain the names to use in code. Names generated from types, like the names of
+  functions and types in LLVM IR and debug info, now use the lower case names.
 
 ### Compiler Fixes
 
@@ -158,7 +163,7 @@
 * Fixed `~type` failing on the pointer of an `as_ptr` handler when accessed through the type, as in
   `MyType.method~type`, which now gives the type of the pointer.
 * Fixed errors in AST nodes that have no source location, like nodes created during preprocessing with
-  `newSrdObj`, being reported without a location. They are now reported at the location of the closest element
+  `newSObj`, being reported without a location. They are now reported at the location of the closest element
   enclosing them.
 * Fixed implicit casting through a chain of custom casters failing when the source is a value rather than a
   variable, like a string literal or a function's return value. For example, with casters from `A` to `B` and from
@@ -222,16 +227,24 @@
 * Removed the duplicate Arabic names of `Array.assign`, `String.assign`, `Array.clear`, and `Map.clear` that were
   written with shadda, leaving only the variants without it.
 * Renamed `Core.addLocalization` to `Core.addStringLocalization` to avoid confusion with the `localization` command.
+* `Int`, `Word`, `Float`, `Void`, and `Null` are now aliases defined in `Srl` for the built-in types, replacing
+  the `int`, `word`, `float`, and `void` aliases, which are now the names of the built-in types themselves. Code
+  that doesn't import `Srl` needs to define these aliases itself. The `bool` and `char` aliases were removed in
+  favor of `Bool` and `Char`.
+* Renamed the smart reference types `SrdRef`, `WkRef`, and `UnqRef` to `SRef`, `WRef`, and `URef` respectively,
+  to make type names shorter and more readable, and renamed the macros `newSrdObj`, `castSrdRef`, and
+  `dynCastSrdRef` to `newSObj`, `castSRef`, and `dynCastSRef` to match. On the C++ side, `Srl::SrdRef`,
+  `Srl::WkRef`, and `newSrdObj` were renamed to `Srl::SRef`, `Srl::WRef`, and `newSObj` as well.
 
 ### Standard Libraries Fixes
 
 * Fixed `getInterface`, `dynCastRef`, and `isDerivedFrom` macros resolving the given object to a different
   element when its name matched a member of the result, like `vtable` and `node`, or the name `self`, which led to
   wrong results or crashes.
-* Fixed a crash at exit when inserting objects created by `newSrdObj` or the `create` functions of AST and basic
+* Fixed a crash at exit when inserting objects created by `newSObj` or the `create` functions of AST and basic
   `Ti` classes, like `Identifier.create`, into the AST. These objects are now created through their C++ object
   factories, so they no longer depend on JIT code to be destroyed.
-* Fixed `newSrdObj`, `castSrdRef`, `allocObj`, `freeObj`, and `freeObjPtr` failing in code that doesn't have
+* Fixed `newSObj`, `castSRef`, `allocObj`, `freeObj`, and `freeObjPtr` failing in code that doesn't have
   `use Srl`, since they referred to definitions of `Srl` without qualifying them.
 * Fixed a crash in `Spp.astMgr.getSourceFullPathForElement` and `getSourceDirectoryForElement` when the given element
   has no source location, like elements created during preprocessing. They now return an empty string.

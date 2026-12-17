@@ -700,8 +700,8 @@ class TiObject;
  */
 template <class T, class ...ARGS,
           typename std::enable_if<std::is_base_of<TiObject, T>::value, int>::type = 0>
-SrdRef<T> newSrdObj(ARGS... args) {
-  SrdRef<T> r;
+SRef<T> newSObj(ARGS... args) {
+  SRef<T> r;
   r.construct(args...);
   r.get()->wkThis = r;
   return r;
@@ -709,8 +709,8 @@ SrdRef<T> newSrdObj(ARGS... args) {
 
 template <class T, class ...ARGS,
           typename std::enable_if<!std::is_base_of<TiObject, T>::value, int>::type = 0>
-SrdRef<T> newSrdObj(ARGS... args) {
-  SrdRef<T> r;
+SRef<T> newSObj(ARGS... args) {
+  SRef<T> r;
   r.construct(args...);
   return r;
 }

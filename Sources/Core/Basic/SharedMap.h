@@ -45,7 +45,7 @@ template<class CTYPE> class SharedMap : public SharedMapBase<CTYPE, TiObject>
   public: static SharedPtr<SharedMap<CTYPE>> create(
     std::initializer_list<Argument<CTYPE>> const &args, Bool useIndex = false
   ) {
-    return newSrdObj<SharedMap<CTYPE>>(args, useIndex);
+    return newSObj<SharedMap<CTYPE>>(args, useIndex);
   }
 
 

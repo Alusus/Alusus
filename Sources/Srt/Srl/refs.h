@@ -16,7 +16,7 @@
 namespace Srl
 {
 
-template<class T> class WkRef;
+template<class T> class WRef;
 
 //==============================================================================
 // RefCounter
@@ -70,11 +70,11 @@ class RefCounter
 
 
 //==============================================================================
-// SrdRef
+// SRef
 // Shared Reference
-template<class T> class SrdRef
+template<class T> class SRef
 {
-  friend WkRef<T>;
+  friend WRef<T>;
 
   //=================
   // Member Variables
@@ -85,61 +85,61 @@ template<class T> class SrdRef
   //==========================
   // Constructors & Destructor
 
-  public: SrdRef() {
+  public: SRef() {
     this->_init();
   }
 
-  public: SrdRef(SrdRef<T> const &r) {
-    this->_init();
-    this->assign(r);
-  }
-
-  public: SrdRef(SrdRef<T> &&r) {
+  public: SRef(SRef<T> const &r) {
     this->_init();
     this->assign(r);
   }
 
-  public: template<class T2> SrdRef(SrdRef<T2> const &p) {
+  public: SRef(SRef<T> &&r) {
+    this->_init();
+    this->assign(r);
+  }
+
+  public: template<class T2> SRef(SRef<T2> const &p) {
     this->_init();
     this->assign(p.getRefCounter(), p.get());
   }
 
-  public: template<class T2> SrdRef(SrdRef<T2> &&p) {
+  public: template<class T2> SRef(SRef<T2> &&p) {
     this->_init();
     this->assign(p.getRefCounter(), p.get());
   }
 
-  public: SrdRef(WkRef<T> const &r) {
-    this->_init();
-    this->assign(r);
-  };
-
-  public: SrdRef(WkRef<T> &&r) {
+  public: SRef(WRef<T> const &r) {
     this->_init();
     this->assign(r);
   };
 
-  public: template<class T2> SrdRef(WkRef<T2> const &p) {
+  public: SRef(WRef<T> &&r) {
+    this->_init();
+    this->assign(r);
+  };
+
+  public: template<class T2> SRef(WRef<T2> const &p) {
     this->_init();
     this->assign(p.getRefCounter(), p.get());
   }
 
-  public: template<class T2> SrdRef(WkRef<T2> &&p) {
+  public: template<class T2> SRef(WRef<T2> &&p) {
     this->_init();
     this->assign(p.getRefCounter(), p.get());
   }
 
-  public: SrdRef(RefCounter *c, T *r) {
+  public: SRef(RefCounter *c, T *r) {
     this->_init();
     this->assign(c, r);
   };
 
-  public: SrdRef(T *r) {
+  public: SRef(T *r) {
     this->_init();
     this->own(r);
   }
 
-  public: ~SrdRef() {
+  public: ~SRef() {
     this->release();
   }
 
@@ -153,14 +153,14 @@ template<class T> class SrdRef
 
   public: T* alloc() {
     this->release();
-    this->refCounter = RefCounter::alloc(sizeof(T), &SrdRef<T>::terminate);
+    this->refCounter = RefCounter::alloc(sizeof(T), &SRef<T>::terminate);
     this->refCounter->count = 1;
     this->obj = (T*)this->refCounter->managedObj;
     return this->obj;
   }
 
-  public: static SrdRef<T> allocToNew() {
-    SrdRef<T> r;
+  public: static SRef<T> allocToNew() {
+    SRef<T> r;
     r.alloc();
     return r;
   }
@@ -170,8 +170,8 @@ template<class T> class SrdRef
     new(this->refCounter->managedObj) T(args...);
   }
 
-  public: template<class ...ARGS> static SrdRef<T> constructToNew(ARGS... args) {
-    SrdRef<T> r;
+  public: template<class ...ARGS> static SRef<T> constructToNew(ARGS... args) {
+    SRef<T> r;
     r.construct(args...);
     return r;
   }
@@ -180,14 +180,14 @@ template<class T> class SrdRef
     if (existingObj == this->obj) return;
     this->release();
     if (existingObj != 0) {
-      this->refCounter = RefCounter::alloc(existingObj, &SrdRef<T>::terminate);
+      this->refCounter = RefCounter::alloc(existingObj, &SRef<T>::terminate);
       this->refCounter->count = 1;
       this->obj = existingObj;
     }
   }
 
-  public: static SrdRef<T> ownToNew(T *existingObj) {
-    SrdRef<T> r;
+  public: static SRef<T> ownToNew(T *existingObj) {
+    SRef<T> r;
     r.own(existingObj);
     return r;
   }
@@ -202,11 +202,11 @@ template<class T> class SrdRef
     }
   }
 
-  public: void assign(SrdRef<T> const &sr) {
+  public: void assign(SRef<T> const &sr) {
     this->assign(sr.refCounter, sr.obj);
   }
 
-  public: void assign(WkRef<T> const &wr) {
+  public: void assign(WRef<T> const &wr) {
     this->assign(wr.refCounter, wr.obj);
   }
 
@@ -240,42 +240,42 @@ template<class T> class SrdRef
     return this->obj;
   }
 
-  public: SrdRef<T>& operator=(SrdRef<T> const &r) {
+  public: SRef<T>& operator=(SRef<T> const &r) {
     this->assign(r.getRefCounter(), r.get());
     return *this;
   }
 
-  public: SrdRef<T>& operator=(SrdRef<T> &&r) {
+  public: SRef<T>& operator=(SRef<T> &&r) {
     this->assign(r.getRefCounter(), r.get());
     return *this;
   }
 
-  public: template<class T2> SrdRef<T>& operator=(SrdRef<T2> const &r) {
+  public: template<class T2> SRef<T>& operator=(SRef<T2> const &r) {
     this->assign(r.getRefCounter(), r.get());
     return *this;
   }
 
-  public: template<class T2> SrdRef<T>& operator=(SrdRef<T2> &&r) {
+  public: template<class T2> SRef<T>& operator=(SRef<T2> &&r) {
     this->assign(r.getRefCounter(), r.get());
     return *this;
   }
 
-  public: SrdRef<T>& operator=(WkRef<T> const &r) {
+  public: SRef<T>& operator=(WRef<T> const &r) {
     this->assign(r.getRefCounter(), r.get());
     return *this;
   }
 
-  public: SrdRef<T>& operator=(WkRef<T> &&r) {
+  public: SRef<T>& operator=(WRef<T> &&r) {
     this->assign(r.getRefCounter(), r.get());
     return *this;
   }
 
-  public: template<class T2> SrdRef<T>& operator=(WkRef<T2> const &r) {
+  public: template<class T2> SRef<T>& operator=(WRef<T2> const &r) {
     this->assign(r.getRefCounter(), r.get());
     return *this;
   }
 
-  public: template<class T2> SrdRef<T>& operator=(WkRef<T2> &&r) {
+  public: template<class T2> SRef<T>& operator=(WRef<T2> &&r) {
     this->assign(r.getRefCounter(), r.get());
     return *this;
   }
@@ -291,11 +291,11 @@ template<class T> class SrdRef
 
 
 //==============================================================================
-// WkRef
+// WRef
 // Weak Reference
-template<class T> class WkRef
+template<class T> class WRef
 {
-  friend SrdRef<T>;
+  friend SRef<T>;
 
   //=================
   // Member Variables
@@ -306,51 +306,51 @@ template<class T> class WkRef
   //==========================
   // Constructors & Destructor
 
-  public: WkRef() {
+  public: WRef() {
     this->_init();
   }
 
-  public: WkRef(SrdRef<T> const &r) {
-    this->_init();
-    this->assign(r);
-  }
-
-  public: WkRef(SrdRef<T> &&r) {
+  public: WRef(SRef<T> const &r) {
     this->_init();
     this->assign(r);
   }
 
-  public: template<class T2> WkRef(SrdRef<T2> const &p) {
+  public: WRef(SRef<T> &&r) {
+    this->_init();
+    this->assign(r);
+  }
+
+  public: template<class T2> WRef(SRef<T2> const &p) {
     this->_init();
     this->assign(p.getRefCounter(), p.get());
   }
 
-  public: template<class T2> WkRef(SrdRef<T2> &&p) {
+  public: template<class T2> WRef(SRef<T2> &&p) {
     this->_init();
     this->assign(p.getRefCounter(), p.get());
   }
 
-  public: WkRef(WkRef<T> const &r) {
-    this->_init();
-    this->assign(r);
-  };
-
-  public: WkRef(WkRef<T> &&r) {
+  public: WRef(WRef<T> const &r) {
     this->_init();
     this->assign(r);
   };
 
-  public: template<class T2> WkRef(WkRef<T2> const &p) {
+  public: WRef(WRef<T> &&r) {
+    this->_init();
+    this->assign(r);
+  };
+
+  public: template<class T2> WRef(WRef<T2> const &p) {
     this->_init();
     this->assign(p.getRefCounter(), p.get());
   }
 
-  public: template<class T2> WkRef(WkRef<T2> &&p) {
+  public: template<class T2> WRef(WRef<T2> &&p) {
     this->_init();
     this->assign(p.getRefCounter(), p.get());
   }
 
-  public: WkRef(RefCounter *c, T *r) {
+  public: WRef(RefCounter *c, T *r) {
     this->_init();
     this->assign(c, r);
   };
@@ -367,12 +367,12 @@ template<class T> class WkRef
     this->_init();
   }
 
-  public: void assign(SrdRef<T> const &r) {
+  public: void assign(SRef<T> const &r) {
     this->refCounter = r.refCounter;
     this->obj = r.obj;
   }
 
-  public: void assign(WkRef<T> const &r) {
+  public: void assign(WRef<T> const &r) {
     this->refCounter = r.refCounter;
     this->obj = r.obj;
   }
@@ -397,42 +397,42 @@ template<class T> class WkRef
     return this->obj;
   }
 
-  public: WkRef<T>& operator=(SrdRef<T> const &r) {
+  public: WRef<T>& operator=(SRef<T> const &r) {
     this->assign(r.getRefCounter(), r.get());
     return *this;
   }
 
-  public: WkRef<T>& operator=(SrdRef<T> &&r) {
+  public: WRef<T>& operator=(SRef<T> &&r) {
     this->assign(r.getRefCounter(), r.get());
     return *this;
   }
 
-  public: template<class T2> WkRef<T>& operator=(SrdRef<T2> const &r) {
+  public: template<class T2> WRef<T>& operator=(SRef<T2> const &r) {
     this->assign(r.getRefCounter(), r.get());
     return *this;
   }
 
-  public: template<class T2> WkRef<T>& operator=(SrdRef<T2> &&r) {
+  public: template<class T2> WRef<T>& operator=(SRef<T2> &&r) {
     this->assign(r.getRefCounter(), r.get());
     return *this;
   }
 
-  public: WkRef<T>& operator=(WkRef<T> const &r) {
+  public: WRef<T>& operator=(WRef<T> const &r) {
     this->assign(r.getRefCounter(), r.get());
     return *this;
   }
 
-  public: WkRef<T>& operator=(WkRef<T> &&r) {
+  public: WRef<T>& operator=(WRef<T> &&r) {
     this->assign(r.getRefCounter(), r.get());
     return *this;
   }
 
-  public: template<class T2> WkRef<T>& operator=(WkRef<T2> const &r) {
+  public: template<class T2> WRef<T>& operator=(WRef<T2> const &r) {
     this->assign(r.getRefCounter(), r.get());
     return *this;
   }
 
-  public: template<class T2> WkRef<T>& operator=(WkRef<T2> &&r) {
+  public: template<class T2> WRef<T>& operator=(WRef<T2> &&r) {
     this->assign(r.getRefCounter(), r.get());
     return *this;
   }
@@ -451,22 +451,22 @@ template<class T> class WkRef
 // Global Operators
 
 template<typename T>
-inline Bool operator==(SrdRef<T> const & r, std::nullptr_t) {
+inline Bool operator==(SRef<T> const & r, std::nullptr_t) {
   return r.get() == nullptr;
 }
 
 template<typename T>
-inline Bool operator!=(SrdRef<T> const & r, std::nullptr_t) {
+inline Bool operator!=(SRef<T> const & r, std::nullptr_t) {
   return r.get() != nullptr;
 }
 
 template<typename T>
-inline Bool operator==(WkRef<T> const & r, std::nullptr_t) {
+inline Bool operator==(WRef<T> const & r, std::nullptr_t) {
   return r.get() == nullptr;
 }
 
 template<typename T>
-inline Bool operator!=(WkRef<T> const & r, std::nullptr_t) {
+inline Bool operator!=(WRef<T> const & r, std::nullptr_t) {
   return r.get() != nullptr;
 }
 

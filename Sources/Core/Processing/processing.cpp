@@ -32,7 +32,7 @@ void assignTokenSourceLocationRecord(Ast::Token *token, Ast::SourceLocationRecor
 {
   auto existingSourceLocation = token->getSourceLocation().ti_cast_get<Ast::SourceLocationRecord>();
   if (existingSourceLocation == 0) {
-    token->setSourceLocation(newSrdObj<Ast::SourceLocationRecord>(sourceLocation));
+    token->setSourceLocation(newSObj<Ast::SourceLocationRecord>(sourceLocation));
   } else {
     existingSourceLocation->filename = sourceLocation.filename;
     existingSourceLocation->line = sourceLocation.line;

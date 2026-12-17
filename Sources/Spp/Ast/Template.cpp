@@ -40,7 +40,7 @@ SharedPtr<Core::Ast::Node> const& Template::getDefaultInstance(Helper *helper)
     }
   }
   // No default instance was found, create a new one.
-  auto block = newSrdObj<Core::Ast::Scope>();
+  auto block = newSObj<Core::Ast::Scope>();
   block->add(Core::Ast::clone(this->body.get()));
   PlainList<Core::Ast::Node> vars;
   this->instancesIndex[this->hashTemplateVars(&vars)].push_back(this->instances.getCount());
@@ -81,7 +81,7 @@ Bool Template::matchInstance(
   }
 
   // No instance was found, create a new one.
-  auto block = newSrdObj<Core::Ast::Scope>();
+  auto block = newSObj<Core::Ast::Scope>();
   block->setSourceLocation(Core::Ast::findSourceLocation(templateInputs));
   block->add(Core::Ast::clone(this->body.get(), Core::Ast::findSourceLocation(templateInputs).get()));
   if (!this->assignTemplateVars(&vars, block.get(), helper, notice)) {
@@ -101,7 +101,7 @@ Bool Template::prepareTemplateVars(
 ) {
   auto list = ti_cast<Core::Ast::List>(templateInputs);
   if (list != 0 && list->getCount() > this->getVarDefCount()) {
-    notice = newSrdObj<Spp::Notices::TemplateArgMismatchNotice>(
+    notice = newSObj<Spp::Notices::TemplateArgMismatchNotice>(
       Core::Ast::findSourceLocation(templateInputs)
     );
     return false;
@@ -117,7 +117,7 @@ Bool Template::prepareTemplateVars(
     else if (list == 0 && i == 0) templateInput = templateInputs;
     else if (varDef->getDefaultVal() != 0) templateInput = varDef->getDefaultVal().get();
     else {
-      notice = newSrdObj<Spp::Notices::TemplateArgMismatchNotice>(
+      notice = newSObj<Spp::Notices::TemplateArgMismatchNotice>(
         Core::Ast::findSourceLocation(templateInputs)
       );
       return false;
@@ -125,7 +125,7 @@ Bool Template::prepareTemplateVars(
 
     auto var = Template::traceObject(templateInput, varDef->getType(), helper);
     if (var == 0) {
-      notice = newSrdObj<Spp::Notices::InvalidTemplateArgNotice>(
+      notice = newSObj<Spp::Notices::InvalidTemplateArgNotice>(
         Core::Ast::findSourceLocation(templateInput)
       );
       return false;
@@ -369,7 +369,7 @@ Bool Template::merge(Core::Ast::Node *src, Core::Ast::Seeker *seeker, Core::Noti
     return true;
   } else {
     noticeStore->add(
-      newSrdObj<Core::Notices::IncompatibleDefMergeNotice>(Core::Ast::findSourceLocation(src))
+      newSObj<Core::Notices::IncompatibleDefMergeNotice>(Core::Ast::findSourceLocation(src))
     );
     return false;
   }

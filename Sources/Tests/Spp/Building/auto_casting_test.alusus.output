@@ -372,8 +372,8 @@ define void @"Ff.~init(ref[Ff])"(ptr %this) {
 define void @"takeFf(Ff)"(ptr %ff) {
 "#block5":
   %ff1 = alloca %Ff, align 1
-  %0 = call ptr @"Ff.~cast(ref[Ff])=>(ptr[array[Word[8],1]])"(ptr %ff)
-  call void @"Ff.~init(ref[Ff],ptr[array[Word[8],1]])"(ptr %ff1, ptr %0)
+  %0 = call ptr @"Ff.~cast(ref[Ff])=>(ptr[array[word[8],1]])"(ptr %ff)
+  call void @"Ff.~init(ref[Ff],ptr[array[word[8],1]])"(ptr %ff1, ptr %0)
   ret void
 }
 
@@ -386,14 +386,14 @@ define void @"Ee.~init(ref[Ee],ref[Ee])"(ptr %this, ptr %str) {
   ret void
 }
 
-define ptr @"Ff.~cast(ref[Ff])=>(ptr[array[Word[8],1]])"(ptr %this) {
+define ptr @"Ff.~cast(ref[Ff])=>(ptr[array[word[8],1]])"(ptr %this) {
 "#block6":
   %this1 = alloca ptr, align 8
   store ptr %this, ptr %this1, align 8
   ret ptr @"#anonymous0"
 }
 
-define void @"Ff.~init(ref[Ff],ptr[array[Word[8],1]])"(ptr %this, ptr %buf) {
+define void @"Ff.~init(ref[Ff],ptr[array[word[8],1]])"(ptr %this, ptr %buf) {
 "#block7":
   %this1 = alloca ptr, align 8
   store ptr %this, ptr %this1, align 8

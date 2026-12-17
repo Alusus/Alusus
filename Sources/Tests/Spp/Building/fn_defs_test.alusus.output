@@ -20,7 +20,7 @@ define void @__entry__2() {
   ret void
 }
 
-define i64 @"Main.main(Int[64],Float[64])=>(Int[64])"(i64 %a, double %b) {
+define i64 @"Main.main(int[64],float[64])=>(int[64])"(i64 %a, double %b) {
 "#block1":
   %a1 = alloca i64, align 8
   store i64 %a, ptr %a1, align 8
@@ -28,7 +28,7 @@ define i64 @"Main.main(Int[64],Float[64])=>(Int[64])"(i64 %a, double %b) {
   store double %b, ptr %b2, align 8
 }
 
-define i64 @"Main.f(Int[32],Float[32])=>(Int[64])"(i32 %a, float %b) {
+define i64 @"Main.f(int[32],float[32])=>(int[64])"(i32 %a, float %b) {
 "#block2":
   %a1 = alloca i32, align 4
   store i32 %a, ptr %a1, align 4
@@ -36,7 +36,7 @@ define i64 @"Main.f(Int[32],Float[32])=>(Int[64])"(i32 %a, float %b) {
   store float %b, ptr %b2, align 4
 }
 
-define i32 @"Main.g(ptr[Int[32]])=>(Int[32])"(ptr %a) {
+define i32 @"Main.g(ptr[int[32]])=>(int[32])"(ptr %a) {
 "#block3":
   %a1 = alloca ptr, align 8
   store ptr %a, ptr %a1, align 8

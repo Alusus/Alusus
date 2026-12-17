@@ -144,7 +144,7 @@ Bool Generator::_generateFunction(TiObject *self, Spp::Ast::Function *astFunc, S
       Spp::LogLevel::CODEGEN, S("Generating function body: ") << generator->astHelper->getFunctionName(astFunc)
     );
 
-    SharedPtr<TiInt> buildId = newSrdObj<TiInt>(session->getBuildId());
+    SharedPtr<TiInt> buildId = newSObj<TiInt>(session->getBuildId());
     session->getEda()->setBuildId(astFunc, buildId);
 
     // Code built later still runs after build errors, so a function that fails to build is marked as failed to
@@ -180,8 +180,8 @@ Bool Generator::_generateFunction(TiObject *self, Spp::Ast::Function *astFunc, S
     session->getTg()->setFunctionDebugInfo(tgFunc, generator->astHelper->getFunctionName(astFunc), astFunc);
     if (!session->getTg()->prepareFunctionBody(tgFunc, tgFuncType, &tgVars, tgContext)) return abandonBody();
 
-    auto destructionStack = newSrdObj<DestructionStack>();
-    auto dependencyInfo = newSrdObj<DependencyInfo>();
+    auto destructionStack = newSObj<DestructionStack>();
+    auto dependencyInfo = newSObj<DependencyInfo>();
     Session childSession(session, tgContext.get(), tgContext.get(), destructionStack, dependencyInfo);
 
     // Store the generated ret value reference, if needed.
@@ -267,7 +267,7 @@ Bool Generator::_generateFunction(TiObject *self, Spp::Ast::Function *astFunc, S
       // A block could have been terminated by a block or continue statement instead of a return, but that's fine
       // since top level breaks and returns will raise an error anyway.
       generator->rootManager->getNoticeStore()->add(
-        newSrdObj<Spp::Notices::MissingReturnStatementNotice>(Core::Ast::findSourceLocation(astFunc))
+        newSObj<Spp::Notices::MissingReturnStatementNotice>(Core::Ast::findSourceLocation(astFunc))
       );
       retVal = false;
     }
@@ -437,7 +437,7 @@ Bool Generator::_generateVarDef(TiObject *self, Core::Ast::Definition *definitio
     }
     if (!generator->astHelper->isValidValueType(astType)) {
       generator->astHelper->getNoticeStore()->add(
-        newSrdObj<Spp::Notices::InvalidValueTypeNotice>(Core::Ast::findSourceLocation(definition))
+        newSObj<Spp::Notices::InvalidValueTypeNotice>(Core::Ast::findSourceLocation(definition))
       );
       session->getEda()->setCodeGenFailed(astVar, true);
       return false;
@@ -603,7 +603,7 @@ Bool Generator::_generateVarDef(TiObject *self, Core::Ast::Definition *definitio
       // Are we in a circular initialization/termination?
       if (state & (GlobalVarState::INITIALIZING | GlobalVarState::TERMINATING) != 0) {
         generator->astHelper->getNoticeStore()->add(
-          newSrdObj<Spp::Notices::CircularGlobalVarInitNotice>(
+          newSObj<Spp::Notices::CircularGlobalVarInitNotice>(
             Core::Ast::findSourceLocation(definition)
           )
         );
@@ -758,7 +758,7 @@ Bool Generator::_generateVarInitialization(
       generator->getSeeker()->tryGet(&ref, varAstType, Core::Ast::Seeker::Flags::SKIP_OWNERS) != 0
     ) {
       // We have custom initialization but no constructors match the given params.
-      generator->rootManager->getNoticeStore()->add(newSrdObj<Spp::Notices::TypeMissingMatchingInitOpNotice>(
+      generator->rootManager->getNoticeStore()->add(newSObj<Spp::Notices::TypeMissingMatchingInitOpNotice>(
         Core::Ast::findSourceLocation(astNode)
       ));
       return false;
@@ -774,7 +774,7 @@ Bool Generator::_generateVarInitialization(
         session, paramAstType, varAstType, paramAstNodes->getElement(0),
         paramTgValues->getElement(0), true, castedValue)
       ) {
-        generator->rootManager->getNoticeStore()->add(newSrdObj<Spp::Notices::TypeMissingMatchingInitOpNotice>(
+        generator->rootManager->getNoticeStore()->add(newSObj<Spp::Notices::TypeMissingMatchingInitOpNotice>(
           Core::Ast::findSourceLocation(paramAstNodes->getElement(0))
         ));
         return false;
@@ -790,7 +790,7 @@ Bool Generator::_generateVarInitialization(
         return false;
       }
     } else if (paramAstTypes->getCount() > 0) {
-      generator->rootManager->getNoticeStore()->add(newSrdObj<Spp::Notices::TypeMissingMatchingInitOpNotice>(
+      generator->rootManager->getNoticeStore()->add(newSObj<Spp::Notices::TypeMissingMatchingInitOpNotice>(
         Core::Ast::findSourceLocation(astNode)
       ));
       return false;
@@ -820,7 +820,7 @@ Bool Generator::_generateMemberVarInitialization(
   auto tgMemberVar = session->getEda()->tryGetCodeGenData<TiObject>(astMemberNode);
   if (tgMemberVar == 0) {
     // This situation will only happen if we have circular code generation.
-    generator->astHelper->getNoticeStore()->add(newSrdObj<Spp::Notices::CircularUserTypeCodeGenNotice>(
+    generator->astHelper->getNoticeStore()->add(newSObj<Spp::Notices::CircularUserTypeCodeGenNotice>(
       Core::Ast::findSourceLocation(astMemberNode)
     ));
     return false;
@@ -1012,7 +1012,7 @@ void Generator::_registerDestructor(
   }
 
   // Add the var node to the list.
-  auto node = newSrdObj<DestructionNode>();
+  auto node = newSObj<DestructionNode>();
   node->astNode = varAstNode;
   node->astType = astType;
   node->tgVar = tgVar;
@@ -1055,7 +1055,7 @@ Bool Generator::_generateStatementBlock(
         // Unreachable code.
         PREPARE_SELF(generator, Generator);
         generator->rootManager->getNoticeStore()->add(
-          newSrdObj<Spp::Notices::UnreachableCodeNotice>(Core::Ast::findSourceLocation(astNode))
+          newSObj<Spp::Notices::UnreachableCodeNotice>(Core::Ast::findSourceLocation(astNode))
         );
         if (!session->isAstComputationOnly()) session->getTg()->finishDebugScope(session->getTgContext());
         return false;
@@ -1102,7 +1102,7 @@ Bool Generator::_generateStatement(
     auto target = def->getSubject().get();
     if (target == 0) {
       generator->rootManager->getNoticeStore()->add(
-        newSrdObj<Core::Notices::InvalidDefCommandNotice>(Core::Ast::findSourceLocation(def))
+        newSObj<Core::Notices::InvalidDefCommandNotice>(Core::Ast::findSourceLocation(def))
       );
       retVal = false;
     } else if (target->isDerivedFrom<Spp::Ast::Module>()) {
@@ -1110,13 +1110,13 @@ Bool Generator::_generateStatement(
     // } else if (target->isDerivedFrom<Spp::Ast::Function>()) {
     //   // TODO: Generate function.
     //   generator->rootManager->getNoticeStore()->add(
-    //     newSrdObj<Spp::Notices::UnsupportedOperationNotice>(Core::Ast::findSourceLocation(def))
+    //     newSObj<Spp::Notices::UnsupportedOperationNotice>(Core::Ast::findSourceLocation(def))
     //   );
     //   retVal = false;
     // } else if (target->isDerivedFrom<Spp::Ast::UserType>()) {
     //   // TODO: Generate type.
     //   generator->rootManager->getNoticeStore()->add(
-    //     newSrdObj<Spp::Notices::UnsupportedOperationNotice>(Core::Ast::findSourceLocation(def))
+    //     newSObj<Spp::Notices::UnsupportedOperationNotice>(Core::Ast::findSourceLocation(def))
     //   );
     //   retVal = false;
     } else if (generator->getAstHelper()->isInMemVariable(target)) {
@@ -1395,7 +1395,7 @@ Bool Generator::buildGlobalCtorOrDtor(
       } else if ((state & GlobalVarState::TERMINATING) != 0) {
         // Already being destructed. This happens in case of circular dependencies, which is an error.
         this->astHelper->getNoticeStore()->add(
-          newSrdObj<Spp::Notices::CircularGlobalVarInitNotice>(
+          newSObj<Spp::Notices::CircularGlobalVarInitNotice>(
             Core::Ast::findSourceLocation(astVar)
           )
         );
@@ -1413,7 +1413,7 @@ Bool Generator::buildGlobalCtorOrDtor(
       } else if ((state & GlobalVarState::INITIALIZING) != 0) {
         // Already being initialized. This happens in case of circular dependencies, which is an error.
         this->astHelper->getNoticeStore()->add(
-          newSrdObj<Spp::Notices::CircularGlobalVarInitNotice>(
+          newSObj<Spp::Notices::CircularGlobalVarInitNotice>(
             Core::Ast::findSourceLocation(astVar)
           )
         );
@@ -1437,8 +1437,8 @@ Bool Generator::buildGlobalCtorOrDtor(
   TioSharedPtr tgContext;
   TioSharedPtr tgFunc;
   generation->prepareNullaryProcedure(funcName, ctorSession, tgFunc, tgContext);
-  SharedPtr<DestructionStack> destructionStack = newSrdObj<DestructionStack>();
-  SharedPtr<DependencyInfo> dependencyInfo = newSrdObj<CodeGen::DependencyInfo>();
+  SharedPtr<DestructionStack> destructionStack = newSObj<DestructionStack>();
+  SharedPtr<DependencyInfo> dependencyInfo = newSObj<CodeGen::DependencyInfo>();
   Session childSession(ctorSession, tgContext.get(), tgContext.get(), destructionStack, dependencyInfo);
 
   for (Int i = 0; i < deps->getCount(); ++i) {
@@ -1529,7 +1529,7 @@ Str Generator::getTempVarName()
 void Generator::setGlobalVarState(Session *session, Core::Ast::Node* astVar, Int state)
 {
   if (!astVar->isA<Core::Ast::Definition>()) astVar = astVar->getOwner();
-  session->getEda()->setGlobalVarState<TiInt>(astVar, newSrdObj<TiInt>(state));
+  session->getEda()->setGlobalVarState<TiInt>(astVar, newSObj<TiInt>(state));
 }
 
 

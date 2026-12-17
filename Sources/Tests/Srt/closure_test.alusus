@@ -351,7 +351,7 @@ func testCaptureAuto (n: Int) {
     c = ca.getClosure();
     ca.i = 8;
     c();
-    def i: Srl.SrdRef[Int];
+    def i: Srl.SRef[Int];
     i.{
         construct();
         this.obj = 10;

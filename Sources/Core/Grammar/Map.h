@@ -70,7 +70,7 @@ class Map : public SharedMapBase<TiObject, Node>, public Binding, public Inherit
     std::initializer_list<Argument<TiObject>> const &attrs, std::initializer_list<Argument<ContentType>> const &elements,
     Bool useIndex
   ) {
-    return newSrdObj<Map>(attrs, elements, useIndex);
+    return newSObj<Map>(attrs, elements, useIndex);
   }
 
 

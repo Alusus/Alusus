@@ -19,7 +19,7 @@ define void @__entry__2() {
 
 declare i64 @printf(ptr, ...)
 
-define void @"Main.start()=>(Void)"() {
+define void @"Main.start()=>(void)"() {
 "#block1":
   %i = alloca i32, align 4
   %j = alloca i32, align 4

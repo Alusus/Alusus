@@ -11,7 +11,7 @@ func test {
     def n3: Nullable[Int];
     var p1: Possible[Int] = Possible[Int].success(4);
     var p2: Possible[Int] = Possible[Int].failure(
-        SrdRef[GenericError].construct().{ code = "test_err1"; message = "fail!" }
+        SRef[GenericError].construct().{ code = "test_err1"; message = "fail!" }
     );
 
     Console.print("n1.isNull: %d\n", n1.isNull~cast[Int]);

@@ -1,4 +1,4 @@
-import "alusus_spp";
+import "Srl/srl";
 
 @expname[printf] func print(format: ptr[Word[8]], args: ...any): Int[32];
 

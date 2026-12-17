@@ -18,12 +18,12 @@ namespace Core::Basic
 
 // TODO: DOC
 
-template <class T> class WeakPtr : public Srl::WkRef<T>
+template <class T> class WeakPtr : public Srl::WRef<T>
 {
   //============================================================================
   // Constructors / Destructor
 
-  public: using Srl::WkRef<T>::WkRef;
+  public: using Srl::WRef<T>::WRef;
 
 
   //============================================================================
@@ -152,25 +152,25 @@ template <class T> class WeakPtr : public Srl::WkRef<T>
 //==============================================================================
 // Helper Definitions
 
-template <class T, class T2> SharedPtr<T> s_cast(Srl::WkRef<T2> const &src)
+template <class T, class T2> SharedPtr<T> s_cast(Srl::WRef<T2> const &src)
 {
   return SharedPtr<T>(src.getRefCounter(), static_cast<T*>(src.get()));
 }
 
 
-template <class T, class T2> SharedPtr<T>& r_cast(Srl::WkRef<T2> const &src)
+template <class T, class T2> SharedPtr<T>& r_cast(Srl::WRef<T2> const &src)
 {
   return SharedPtr<T>(src.getRefCounter(), reinterpret_cast<T*>(src.get()));
 }
 
 
-template <class T> SharedPtr<T>& c_cast(Srl::WkRef<T> const &src)
+template <class T> SharedPtr<T>& c_cast(Srl::WRef<T> const &src)
 {
   return SharedPtr<T>(src.getRefCounter(), const_cast<T*>(src.get()));
 }
 
 
-template <class T, class T2> SharedPtr<T>& ti_cast(Srl::WkRef<T2> const &src)
+template <class T, class T2> SharedPtr<T>& ti_cast(Srl::WRef<T2> const &src)
 {
   return SharedPtr<T>(src.getRefCounter(), ti_cast<T>(src.get()));
 }

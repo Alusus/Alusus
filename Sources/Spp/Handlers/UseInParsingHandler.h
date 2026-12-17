@@ -43,7 +43,7 @@ class UseInParsingHandler : public Core::Processing::Handlers::GenericParsingHan
     auto expr = state->getData().ti_cast_get<Core::Ast::List>();
     ASSERT(expr != 0);
 
-    auto newObj = newSrdObj<Spp::Ast::UseInOp>();
+    auto newObj = newSObj<Spp::Ast::UseInOp>();
     newObj->setSourceLocation(Core::Ast::findSourceLocation(expr));
     newObj->setProdId(expr->getProdId());
     newObj->setOperandName(S("this"));

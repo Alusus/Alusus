@@ -165,10 +165,10 @@ Create an object and return a regular reference to it after initializing it.
 #### createShared
 
 ```
-  def createShared؛: ptr[@shared @no_bind function ():SrdRef[TiObject]];
+  def createShared؛: ptr[@shared @no_bind function ():SRef[TiObject]];
 ```
 
-Create an object and return a `SrdRef` to it after initializing it.
+Create an object and return a `SRef` to it after initializing it.
 
 #### initialize
 
@@ -334,10 +334,10 @@ The variable containing the original value in its original class.
 #### create
 
 ```
-  func create (v: BasicType): SrdRef[ObjType]
+  func create (v: BasicType): SRef[ObjType]
 ```
 
-Creates an object from this class with the given value and return a `SrdRef` to that object.
+Creates an object from this class with the given value and return a `SRef` to that object.
 
 #### getTypeInfo
 
@@ -672,7 +672,7 @@ the innermost (e.g. the node's position in the macro body).
 #### getMetadata
 
 ```
-  handler this.getMetadata (name: ptr[array[Char]]): ref[SrdRef[Node]];
+  handler this.getMetadata (name: ptr[array[Char]]): ref[SRef[Node]];
 ```
 
 Returns the metadata with the given name that's attached to this node, or a null reference if no such
@@ -684,7 +684,7 @@ carrying a specific metadata name can also be found using `Spp.astMgr.findElemen
 #### setMetadata
 
 ```
-  handler this.setMetadata (name: ptr[array[Char]], value: ref[SrdRef[Node]]);
+  handler this.setMetadata (name: ptr[array[Char]], value: ref[SRef[Node]]);
 ```
 
 Sets the metadata with the given name on this node to the given value, replacing any previous metadata with
@@ -721,9 +721,9 @@ through the `Binding` interface (for members stored by value) and the `MapContai
 
 ```
 use Core.Ast;
-var link: SrdRef[LinkOperator] = newSrdObj[LinkOperator];
+var link: SRef[LinkOperator] = newSObj[LinkOperator];
 link.type = TiStr(".");
-var a: SrdRef[Identifier] = Identifier.create("a");
+var a: SRef[Identifier] = Identifier.create("a");
 link.first = castRef[a.obj, Node];
 Console.print("%s\n", castRef[link.first, Identifier].value.value.buf);
 ```
@@ -764,10 +764,10 @@ This function returns a reference to this type, which means the type of objects 
 #### create
 
 ```
-  func create (value: ptr[array[Char]]): SrdRef[TheType];
+  func create (value: ptr[array[Char]]): SRef[TheType];
 ```
 
-Creates an object from this class with the given value, and returns `SrdRef` to this object.
+Creates an object from this class with the given value, and returns `SRef` to this object.
 
 A list of text types:
 

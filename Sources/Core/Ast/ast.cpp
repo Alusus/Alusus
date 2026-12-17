@@ -70,7 +70,7 @@ void addSourceLocation(Node *node, SourceLocation *sl)
   } else if (currentSl.get() == sl) {
     return;
   } else {
-    auto newSl = newSrdObj<SourceLocationStack>();
+    auto newSl = newSObj<SourceLocationStack>();
     newSl->push(sl);
     newSl->push(currentSl.get());
     node->setSourceLocation(newSl);
@@ -94,7 +94,7 @@ Bool mergeDefinition(
         auto targetObj = ti_cast<Mergeable>(obj);
         if (targetObj == 0) {
           noticeStore->add(
-            newSrdObj<Core::Notices::IncompatibleDefMergeNotice>(findSourceLocation(def))
+            newSObj<Core::Notices::IncompatibleDefMergeNotice>(findSourceLocation(def))
           );
           result = false;
           return Seeker::Verb::STOP;
@@ -190,7 +190,7 @@ Bool addWithinElements(
     return true;
   } else {
     // We are either in the last phase, or the policy is immediate, so we'll error out.
-    noticeStore->add(newSrdObj<Notices::InvalidWithinTargetNotice>(findSourceLocation(qualifier)));
+    noticeStore->add(newSObj<Notices::InvalidWithinTargetNotice>(findSourceLocation(qualifier)));
     return false;
   }
 }
@@ -340,12 +340,12 @@ SharedPtr<SourceLocation> cloneSourceLocation(SourceLocation const *sl)
 {
   auto record = ti_cast<SourceLocationRecord const>(sl);
   if (record != 0) {
-    return newSrdObj<SourceLocationRecord>(*record);
+    return newSObj<SourceLocationRecord>(*record);
   }
   
   auto stack = ti_cast<SourceLocationStack const>(sl);
   if (stack != 0) {
-    auto newSl = newSrdObj<SourceLocationStack>();
+    auto newSl = newSObj<SourceLocationStack>();
     for (Int i = 0; i < stack->getCount(); ++i) {
       newSl->add(cloneSourceLocation(stack->get(i).get()));
     }
@@ -467,7 +467,7 @@ SharedPtr<SourceLocation> concatSourceLocation(SourceLocation *sl1, SourceLocati
   if (sl1 == 0) return getSharedPtr(sl2);
   else if (sl2 == 0 || sl2 == sl1) return getSharedPtr(sl1);
 
-  auto newSl = newSrdObj<SourceLocationStack>();
+  auto newSl = newSObj<SourceLocationStack>();
   newSl->push(sl2);
   newSl->push(sl1);
   return newSl;
@@ -479,7 +479,7 @@ SharedPtr<SourceLocation> concatFlattenedSourceLocation(SourceLocation *sl, Sour
   if (stack.getCount() == 0) return getSharedPtr(sl);
   else if (sl == 0 && stack.getCount() == 1) return stack.get(0);
 
-  auto newSl = newSrdObj<SourceLocationStack>();
+  auto newSl = newSObj<SourceLocationStack>();
   for (Int i = 0; i < stack.getCount(); ++i) newSl->push(stack.get(i).get());
   if (sl != 0) newSl->push(sl);
   return newSl;

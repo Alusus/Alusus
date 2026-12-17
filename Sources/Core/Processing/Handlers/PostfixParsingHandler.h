@@ -65,7 +65,7 @@ template <class TYPE> class PostfixParsingHandler : public GenericParsingHandler
                       currentData->getMyTypeInfo()->getUniqueName());
     }
 
-    auto obj = newSrdObj<TYPE>();
+    auto obj = newSObj<TYPE>();
     obj->setOperand(currentData);
     obj->setType(token->getText());
 

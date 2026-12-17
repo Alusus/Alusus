@@ -155,11 +155,11 @@ define void @M.__autoConstruct__(ptr %this) {
   %0 = getelementptr %M, ptr %this, i32 0, i32 1
   store ptr @"M.printItImpl(ref[M])", ptr %0, align 8
   %1 = getelementptr %M, ptr %this, i32 0, i32 2
-  store ptr @"M.printItImpl2(ref[M],Int[32])", ptr %1, align 8
+  store ptr @"M.printItImpl2(ref[M],int[32])", ptr %1, align 8
   %2 = getelementptr %M, ptr %this, i32 0, i32 3
-  store ptr @"M.printIt4Impl(Int[32])", ptr %2, align 8
+  store ptr @"M.printIt4Impl(int[32])", ptr %2, align 8
   %3 = getelementptr %M, ptr %this, i32 0, i32 4
-  store ptr @"M.printIt5Impl(ref[M],Int[32])", ptr %3, align 8
+  store ptr @"M.printIt5Impl(ref[M],int[32])", ptr %3, align 8
   ret void
 }
 
@@ -174,7 +174,7 @@ define void @"M.printItImpl(ref[M])"(ptr %this) {
   ret void
 }
 
-define void @"M.printItImpl2(ref[M],Int[32])"(ptr %this, i32 %extra) {
+define void @"M.printItImpl2(ref[M],int[32])"(ptr %this, i32 %extra) {
 "#block3":
   %this1 = alloca ptr, align 8
   store ptr %this, ptr %this1, align 8
@@ -189,7 +189,7 @@ define void @"M.printItImpl2(ref[M],Int[32])"(ptr %this, i32 %extra) {
   ret void
 }
 
-define void @"M.printIt4Impl(Int[32])"(i32 %i) {
+define void @"M.printIt4Impl(int[32])"(i32 %i) {
 "#block4":
   %i1 = alloca i32, align 4
   store i32 %i, ptr %i1, align 4
@@ -198,7 +198,7 @@ define void @"M.printIt4Impl(Int[32])"(i32 %i) {
   ret void
 }
 
-define void @"M.printIt5Impl(ref[M],Int[32])"(ptr %this, i32 %i) {
+define void @"M.printIt5Impl(ref[M],int[32])"(ptr %this, i32 %i) {
 "#block5":
   %this1 = alloca ptr, align 8
   store ptr %this, ptr %this1, align 8

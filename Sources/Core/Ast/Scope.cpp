@@ -249,7 +249,7 @@ Bool Scope::merge(Node *src, Seeker *seeker, Notices::Store *noticeStore)
   if (src->isDerivedFrom<Scope>()) {
     return addPossiblyMergeableElements(static_cast<Scope*>(src), this, seeker, noticeStore);
   }
-  noticeStore->add(newSrdObj<Notices::IncompatibleDefMergeNotice>(findSourceLocation(src)));
+  noticeStore->add(newSObj<Notices::IncompatibleDefMergeNotice>(findSourceLocation(src)));
   return false;
 }
 

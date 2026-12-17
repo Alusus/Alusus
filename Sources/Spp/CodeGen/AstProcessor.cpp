@@ -80,7 +80,7 @@ Bool AstProcessor::_process(TiObject *self, Core::Ast::Node *owner)
   if (def != 0 && def->isToMerge() && def->getSubject().ti_cast_get<Spp::Ast::Type>() != 0) {
     // Having a type definition with to-merge flag set means we eventually didn't find the merge target.
     astProcessor->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::MissingTypeMergeTargetNotice>(findSourceLocation(def))
+      newSObj<Spp::Notices::MissingTypeMergeTargetNotice>(findSourceLocation(def))
     );
     // Reset the to-merge flag to avoid duplicate error messages.
     def->setToMerge(false);
@@ -103,7 +103,7 @@ Bool AstProcessor::_process(TiObject *self, Core::Ast::Node *owner)
       auto dynContainer = ti_cast<DynamicContaining<Core::Ast::Node>>(owner);
       if (dynContainer == 0) {
         astProcessor->astHelper->getNoticeStore()->add(
-          newSrdObj<Core::Notices::InvalidWithinTargetNotice>(findSourceLocation(within))
+          newSObj<Core::Notices::InvalidWithinTargetNotice>(findSourceLocation(within))
         );
         result = false;
         continue;
@@ -139,7 +139,7 @@ Bool AstProcessor::_process(TiObject *self, Core::Ast::Node *owner)
       auto sourceLocation = findSourceLocation(childDef->getMetadata(S("injection")).get());
       if (sourceLocation == 0) sourceLocation = findSourceLocation(childDef);
       astProcessor->astHelper->getNoticeStore()->add(
-        newSrdObj<Spp::Notices::InvalidInjectionLevelLimitNotice>(sourceLocation)
+        newSObj<Spp::Notices::InvalidInjectionLevelLimitNotice>(sourceLocation)
       );
       // Reset to an unlimited injection to avoid reporting the error again.
       Spp::Ast::setInjection(childDef);
@@ -281,7 +281,7 @@ Bool AstProcessor::_processModifiers(TiObject *self, Containing<Core::Ast::Node>
       !(modifierRef->isDerivedFrom<Core::Ast::Identifier>() || modifierRef->isDerivedFrom<Core::Ast::LinkOperator>())
     ) {
       astProcessor->astHelper->getNoticeStore()->add(
-        newSrdObj<Core::Notices::UnexpectedModifierNotice>(Core::Ast::findSourceLocation(modifier))
+        newSObj<Core::Notices::UnexpectedModifierNotice>(Core::Ast::findSourceLocation(modifier))
       );
       result = false;
       continue;
@@ -297,7 +297,7 @@ Bool AstProcessor::_processModifiers(TiObject *self, Containing<Core::Ast::Node>
     auto nodeType = astProcessor->astHelper->getNodeType();
     if (nodeType == 0) {
       astProcessor->astHelper->getNoticeStore()->add(
-        newSrdObj<Spp::Notices::MissingTypeNotice>(Core::Ast::findSourceLocation(modifier))
+        newSObj<Spp::Notices::MissingTypeNotice>(Core::Ast::findSourceLocation(modifier))
       );
       result = false;
       continue;
@@ -320,7 +320,7 @@ Bool AstProcessor::_processModifiers(TiObject *self, Containing<Core::Ast::Node>
     if (!lookupResult.isSuccessful() || lookupResult.stack.getLength() != 1) {
       // No handler function was found for this modifier.
       astProcessor->astHelper->getNoticeStore()->add(
-        newSrdObj<Core::Notices::UnexpectedModifierNotice>(Core::Ast::findSourceLocation(modifier))
+        newSObj<Core::Notices::UnexpectedModifierNotice>(Core::Ast::findSourceLocation(modifier))
       );
       result = false;
       continue;
@@ -426,7 +426,7 @@ Bool AstProcessor::_processFunctionBody(TiObject *self, Spp::Ast::Function *func
   if (state == AstProcessingState::PROCESSED) return true;
   if (state == AstProcessingState::PROCESSING) {
     astProcessor->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::CircularFunctionCodeGenNotice>(Core::Ast::findSourceLocation(func))
+      newSObj<Spp::Notices::CircularFunctionCodeGenNotice>(Core::Ast::findSourceLocation(func))
     );
     return false;
   }
@@ -453,7 +453,7 @@ Bool AstProcessor::_processTypeBody(TiObject *self, Spp::Ast::UserType *type)
   if (state == AstProcessingState::PROCESSED) return true;
   if (state == AstProcessingState::PROCESSING) {
     astProcessor->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::CircularUserTypeCodeGenNotice>(Core::Ast::findSourceLocation(type))
+      newSObj<Spp::Notices::CircularUserTypeCodeGenNotice>(Core::Ast::findSourceLocation(type))
     );
     return false;
   }
@@ -501,7 +501,7 @@ Bool AstProcessor::_processMacro(
   if (!astProcessor->applyMacroArgs(macro, args, sl, macroInstance)) return false;
   if (macroInstance == 0) {
     astProcessor->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::InvalidMacroNotice>(Core::Ast::findSourceLocation(macro))
+      newSObj<Spp::Notices::InvalidMacroNotice>(Core::Ast::findSourceLocation(macro))
     );
     return false;
   }
@@ -647,7 +647,7 @@ Bool AstProcessor::_interpolateAst_identifier(
       } else {
         auto elementSl = Core::Ast::findSourceLocation(arg);
         astProcessor->astHelper->getNoticeStore()->add(
-          newSrdObj<Spp::Notices::InvalidMacroArgNotice>(elementSl == 0 ? getSharedPtr(sl) : elementSl)
+          newSObj<Spp::Notices::InvalidMacroArgNotice>(elementSl == 0 ? getSharedPtr(sl) : elementSl)
         );
         return false;
       }
@@ -695,7 +695,7 @@ Bool AstProcessor::_interpolateAst_stringLiteral(
       } else {
         auto elementSl = Core::Ast::findSourceLocation(arg);
         astProcessor->astHelper->getNoticeStore()->add(
-          newSrdObj<Spp::Notices::InvalidMacroArgNotice>(elementSl == 0 ? getSharedPtr(sl) : elementSl)
+          newSObj<Spp::Notices::InvalidMacroArgNotice>(elementSl == 0 ? getSharedPtr(sl) : elementSl)
         );
         return false;
       }
@@ -790,7 +790,7 @@ Bool AstProcessor::_interpolateAst_binding(
         } else {
           auto elementSl = Core::Ast::findSourceLocation(arg);
           astProcessor->astHelper->getNoticeStore()->add(
-            newSrdObj<Spp::Notices::InvalidMacroArgNotice>(elementSl == 0 ? getSharedPtr(sl) : elementSl)
+            newSObj<Spp::Notices::InvalidMacroArgNotice>(elementSl == 0 ? getSharedPtr(sl) : elementSl)
           );
           return false;
         }
@@ -890,7 +890,7 @@ Bool AstProcessor::_interpolateAst_dynMapContaining(
         // Make sure the new key isn't already used.
         if (obj->findElementIndex(newKey) != -1) {
           astProcessor->astHelper->getNoticeStore()->add(
-            newSrdObj<Spp::Notices::InvalidMacroArgNotice>(Core::Ast::findSourceLocation(arg))
+            newSObj<Spp::Notices::InvalidMacroArgNotice>(Core::Ast::findSourceLocation(arg))
           );
           return false;
         }
@@ -899,7 +899,7 @@ Bool AstProcessor::_interpolateAst_dynMapContaining(
         obj->removeElement(index + 1);
       } else {
         astProcessor->astHelper->getNoticeStore()->add(
-          newSrdObj<Spp::Notices::InvalidMacroArgNotice>(Core::Ast::findSourceLocation(arg))
+          newSObj<Spp::Notices::InvalidMacroArgNotice>(Core::Ast::findSourceLocation(arg))
         );
         return false;
       }

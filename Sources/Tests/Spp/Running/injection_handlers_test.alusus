@@ -19,10 +19,10 @@ class Outer {
     };
 }
 
-// A read handler returning a value that has its own injection (SrdRef).
+// A read handler returning a value that has its own injection (SRef).
 class Shared {
-    var sr: SrdRef[Inner];
-    @injection handler this.prop: SrdRef[Inner] {
+    var sr: SRef[Inner];
+    @injection handler this.prop: SRef[Inner] {
         return this.sr;
     };
 }
@@ -147,7 +147,7 @@ class App {
     };
 }
 
-// A shared injection that comes first isn't treated as an embedded first member (for example by SrdRef's casters).
+// A shared injection that comes first isn't treated as an embedded first member (for example by SRef's casters).
 class SharedFirst {
     @shared @injection var inner: Inner;
     var y: Int;
@@ -207,7 +207,7 @@ App.mode = 17;
 Console.print("App.x = %d, App.getX() = %d\n", App.x, App.getX());
 App.showMode();
 
-var sf: SrdRef[SharedFirst];
+var sf: SRef[SharedFirst];
 sf.alloc()~init();
 sf.y = 18;
 Console.print("sf.y = %d\n", sf.y);

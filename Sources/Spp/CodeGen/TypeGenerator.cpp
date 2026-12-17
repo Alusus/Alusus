@@ -164,7 +164,7 @@ Bool TypeGenerator::validateIntegerType(Spp::Ast::IntegerType *astType)
   auto bitCount = astType->getBitCount(this->astHelper);
   // TODO: Support 128 bits?
   if (bitCount != 0 && bitCount != 1 && bitCount != 8 && bitCount != 16 && bitCount != 32 && bitCount != 64) {
-    this->astHelper->getNoticeStore()->add(newSrdObj<Spp::Notices::InvalidIntegerBitCountNotice>());
+    this->astHelper->getNoticeStore()->add(newSObj<Spp::Notices::InvalidIntegerBitCountNotice>());
     return false;
   }
   return true;
@@ -176,7 +176,7 @@ Bool TypeGenerator::validateFloatType(Spp::Ast::FloatType *astType)
   auto bitCount = astType->getBitCount(this->astHelper);
   // TODO: Support 128 bits?
   if (bitCount != 32 && bitCount != 64) {
-    this->astHelper->getNoticeStore()->add(newSrdObj<Spp::Notices::InvalidFloatBitCountNotice>());
+    this->astHelper->getNoticeStore()->add(newSObj<Spp::Notices::InvalidFloatBitCountNotice>());
     return false;
   }
   return true;
@@ -244,7 +244,7 @@ Bool TypeGenerator::_generateType(TiObject *self, Spp::Ast::Type *astType, Gener
   } else if (astType->isDerivedFrom<Spp::Ast::FunctionType>()) {
     result = typeGenerator->generateFunctionType(static_cast<Spp::Ast::FunctionType*>(astType), g, session);
   } else {
-    typeGenerator->astHelper->getNoticeStore()->add(newSrdObj<Spp::Notices::InvalidTypeNotice>());
+    typeGenerator->astHelper->getNoticeStore()->add(newSObj<Spp::Notices::InvalidTypeNotice>());
     result = false;
   }
 
@@ -330,7 +330,7 @@ Bool TypeGenerator::_generateArrayType(TiObject *self, Spp::Ast::ArrayType *astT
   auto contentAstType = astType->getContentType(typeGenerator->astHelper);
   if (!typeGenerator->astHelper->isValidValueType(contentAstType)) {
     typeGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::InvalidValueTypeNotice>(Core::Ast::findSourceLocation(astType))
+      newSObj<Spp::Notices::InvalidValueTypeNotice>(Core::Ast::findSourceLocation(astType))
     );
     return false;
   }
@@ -356,7 +356,7 @@ Bool TypeGenerator::_generateUserType(TiObject *self, Spp::Ast::UserType *astTyp
   // Did this type get generated during preprocessing? If so it means we ran into circular code generation.
   if (session->getEda()->tryGetCodeGenData<TiObject>(astType) != 0) {
     typeGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::CircularUserTypeCodeGenNotice>(Core::Ast::findSourceLocation(astType))
+      newSObj<Spp::Notices::CircularUserTypeCodeGenNotice>(Core::Ast::findSourceLocation(astType))
     );
     return false;
   }
@@ -386,7 +386,7 @@ Bool TypeGenerator::_generateUserTypeMemberVars(
   if (prevInProgress != 0) {
     if (prevInProgress->get()) {
       typeGenerator->astHelper->getNoticeStore()->add(
-        newSrdObj<Spp::Notices::CircularUserTypeDefinitionsNotice>(Core::Ast::findSourceLocation(astType))
+        newSObj<Spp::Notices::CircularUserTypeDefinitionsNotice>(Core::Ast::findSourceLocation(astType))
       );
       return false;
     } else {
@@ -415,7 +415,7 @@ Bool TypeGenerator::_generateUserTypeMemberVars(
           }
           if (!typeGenerator->astHelper->isValidValueType(astMemberType)) {
             typeGenerator->astHelper->getNoticeStore()->add(
-              newSrdObj<Spp::Notices::InvalidValueTypeNotice>(Core::Ast::findSourceLocation(def))
+              newSObj<Spp::Notices::InvalidValueTypeNotice>(Core::Ast::findSourceLocation(def))
             );
             result = false;
             continue;
@@ -442,7 +442,7 @@ Bool TypeGenerator::_generateUserTypeMemberVars(
         Bool isInjectableReadProperty = Spp::Ast::isReadPropertyDef(def) && obj->isDerivedFrom<Spp::Ast::Function>();
         if (Spp::Ast::isInjection(def) && !isInjectableReadProperty) {
           typeGenerator->astHelper->getNoticeStore()->add(
-            newSrdObj<Spp::Notices::InvalidInjectionTypeNotice>(Core::Ast::findSourceLocation(def))
+            newSObj<Spp::Notices::InvalidInjectionTypeNotice>(Core::Ast::findSourceLocation(def))
           );
           result = false;
         }
@@ -484,14 +484,14 @@ Bool TypeGenerator::_generateUserTypeAutoConstructor(
   auto existingBuildId = session->getEda()->tryGetBuildId<TiInt>(body);
   if (existingBuildId != 0 && existingBuildId->get() != session->getBuildId()) {
     typeGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::CircularUserTypeCodeGenNotice>(
+      newSObj<Spp::Notices::CircularUserTypeCodeGenNotice>(
         Core::Ast::findSourceLocation(astType)
       )
     );
     return false;
   }
 
-  SharedPtr<TiInt> buildId = newSrdObj<TiInt>(session->getBuildId());
+  SharedPtr<TiInt> buildId = newSObj<TiInt>(session->getBuildId());
   session->getEda()->setBuildId(body, buildId);
 
   // Generate pointer type for the user type.
@@ -529,7 +529,7 @@ Bool TypeGenerator::_generateUserTypeAutoConstructor(
 
   // Prepare dependencies.
   Session childSession(
-    session, tgContext.get(), tgContext.get(), newSrdObj<DestructionStack>(), newSrdObj<DependencyInfo>()
+    session, tgContext.get(), tgContext.get(), newSObj<DestructionStack>(), newSObj<DependencyInfo>()
   );
   childSession.setTgSelf(args.get(0));
   childSession.setAstSelfType(astType);
@@ -603,14 +603,14 @@ Bool TypeGenerator::_generateUserTypeAutoDestructor(
   auto existingBuildId = session->getEda()->tryGetBuildId<TiInt>(body);
   if (existingBuildId != 0 && existingBuildId->get() != session->getBuildId()) {
     typeGenerator->astHelper->getNoticeStore()->add(
-      newSrdObj<Spp::Notices::CircularUserTypeCodeGenNotice>(
+      newSObj<Spp::Notices::CircularUserTypeCodeGenNotice>(
         Core::Ast::findSourceLocation(astType)
       )
     );
     return false;
   }
 
-  SharedPtr<TiInt> buildId = newSrdObj<TiInt>(session->getBuildId());
+  SharedPtr<TiInt> buildId = newSObj<TiInt>(session->getBuildId());
   session->getEda()->setBuildId(body, buildId);
 
   // Generate pointer type for the user type.
@@ -648,7 +648,7 @@ Bool TypeGenerator::_generateUserTypeAutoDestructor(
 
   // Prepare dependencies.
   Session childSession(
-    session, tgContext.get(), tgContext.get(), newSrdObj<DestructionStack>(), newSrdObj<DependencyInfo>()
+    session, tgContext.get(), tgContext.get(), newSObj<DestructionStack>(), newSObj<DependencyInfo>()
   );
   childSession.setTgSelf(args.get(0));
   childSession.setAstSelfType(astType);
@@ -711,7 +711,7 @@ Bool TypeGenerator::_generateFunctionType(
     }
     if (!typeGenerator->astHelper->isValidValueType(astType)) {
       typeGenerator->astHelper->getNoticeStore()->add(
-        newSrdObj<Spp::Notices::InvalidValueTypeNotice>(Core::Ast::findSourceLocation(argType))
+        newSObj<Spp::Notices::InvalidValueTypeNotice>(Core::Ast::findSourceLocation(argType))
       );
       return false;
     }
@@ -735,7 +735,7 @@ Bool TypeGenerator::_generateFunctionType(
     }
     if (!typeGenerator->astHelper->isValidReturnType(astRetType)) {
       typeGenerator->astHelper->getNoticeStore()->add(
-        newSrdObj<Spp::Notices::InvalidValueTypeNotice>(Core::Ast::findSourceLocation(astType->getRetType().get()))
+        newSObj<Spp::Notices::InvalidValueTypeNotice>(Core::Ast::findSourceLocation(astType->getRetType().get()))
       );
       return false;
     }

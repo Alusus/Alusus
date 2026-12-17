@@ -27,14 +27,14 @@ SharedPtr<Reference> createReference(Char const *qualifier, std::vector<SharedPt
     SharedPtr<Reference> seg;
     if (referenceCache != 0) {
       if (cacheIndex >= referenceCache->size()) {
-        referenceCache->push_back(newSrdObj<Reference>());
+        referenceCache->push_back(newSObj<Reference>());
       }
       seg = referenceCache->at(cacheIndex);
       seg->resetCachedValue();
       seg->setValueCacheEnabled(false);
       ++cacheIndex;
     } else {
-      seg = newSrdObj<Reference>(qualifier + begin, size);
+      seg = newSObj<Reference>(qualifier + begin, size);
     }
     seg->setKey(qualifier + begin, size);
     seg->setNext(SharedPtr<Reference>::null);
