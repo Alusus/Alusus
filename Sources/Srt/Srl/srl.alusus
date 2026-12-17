@@ -24,8 +24,8 @@ def ArchInt: alias int[0];
 def ArchWord: alias word[0];
 def Null: alias null_type;
 
-def true: 1i1;
-def false: 0i1;
+def true: 1ui1;
+def false: 0ui1;
 def null: 0;
 
 macro castRef [obj, T] obj~ptr~cast[ptr[T]]~cnt;

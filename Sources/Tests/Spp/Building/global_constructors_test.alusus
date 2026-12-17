@@ -35,3 +35,68 @@ func depFunc {
 }
 
 Spp.buildMgr.dumpLlvmIrForElement(testGlobalVarInitOrder~ast);
+
+// Test the order when dependent global variables are used by the same function.
+
+def global3: Int(3);
+def global4: Int(global3 + 1);
+
+func testSameFuncGlobalVarInitOrder () {
+  global4~ptr;
+  global3~ptr;
+}
+
+Spp.buildMgr.dumpLlvmIrForElement(testSameFuncGlobalVarInitOrder~ast);
+
+// Test the order of global variable destructions, which should be the reverse of the initialization order.
+
+class C {
+    def i: Int;
+    handler this~init(n: Int) { this.i = n }
+    handler this~terminate() {}
+}
+
+def global5: C(1);
+def global6: C(global5.i + 1);
+def global7: C(global6.i + 1);
+
+func testDestructionOrder () {
+  global5~ptr;
+  global7~ptr;
+}
+
+Spp.buildMgr.dumpLlvmIrForElement(testDestructionOrder~ast);
+
+// The same, but with the dependency used directly while the dependent is used from another function.
+
+def global8: C(1);
+def global9: C(global8.i + 1);
+
+func testNestedDestructionOrder () {
+  global8~ptr;
+  useGlobal9();
+}
+
+func useGlobal9 {
+  global9~ptr;
+}
+
+Spp.buildMgr.dumpLlvmIrForElement(testNestedDestructionOrder~ast);
+
+// Test a destructor that accesses a global variable of the same class, which isn't a circular dependency.
+
+class D {
+    def i: Int;
+    handler this~init(n: Int) { this.i = n }
+    handler this~terminate() { global10.i = this.i }
+}
+
+def global10: D(1);
+def global11: D(2);
+
+func testDestructorSelfAccess () {
+  global10~ptr;
+  global11~ptr;
+}
+
+Spp.buildMgr.dumpLlvmIrForElement(testDestructorSelfAccess~ast);

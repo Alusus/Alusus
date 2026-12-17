@@ -1,0 +1,89 @@
+import "Srl/Console";
+use Srl;
+
+// Dependent vars used in the same statement, in both orders.
+
+var a1: Int = 5;
+var b1: Int = a1 + 1;
+Console.print("%d %d\n", a1, b1);
+
+var a2: Int = 5;
+var b2: Int = a2 + 1;
+Console.print("%d %d\n", b2, a2);
+
+def a3: Int(5);
+def b3: Int(a3 + 1);
+Console.print("%d %d\n", b3, a3);
+
+// Dependency through a function.
+
+var a4: Int = 5;
+func getA4(): Int { return a4 + 1; }
+var b4: Int = getA4();
+Console.print("%d %d\n", a4, b4);
+
+var a5: Int = 5;
+func getA5(): Int { return a5 + 1; }
+var b5: Int = getA5();
+Console.print("%d %d\n", b5, a5);
+
+// Dependency through a var that isn't used by the statement itself.
+
+var a6: Int = 5;
+var b6: Int = a6 + 1;
+var c6: Int = b6 + 1;
+Console.print("%d %d\n", a6, c6);
+
+// Vars used from inside a function.
+
+var a7: Int = 5;
+var b7: Int = a7 + 1;
+func print7() { Console.print("%d %d\n", b7, a7); }
+print7();
+
+// Actual circular dependencies.
+
+var a8: Int = b8 + 1;
+var b8: Int = a8 + 1;
+func print8() { Console.print("%d %d\n", a8, b8); }
+print8();
+
+func getA9(): Int { return a9; }
+def a9: Int(getA9());
+func print9() { Console.print("%d\n", a9); }
+print9();
+
+// A destructor needing the var whose constructor is being built is reported as a circular dependency. Using the var with
+// that destructor first avoids the error.
+
+class A10 {
+    def i: Int;
+    handler this~init(n: Int) { this.i = n }
+    handler this~terminate() { b10.i = 0 }
+}
+class B10 {
+    def i: Int;
+    handler this~init(n: Int) { this.i = n }
+}
+def a10: A10(1);
+def b10: B10(a10.i + 1);
+func print10() { Console.print("%d\n", b10.i); }
+print10();
+
+class A11 {
+    def i: Int;
+    handler this~init(n: Int) { this.i = n }
+    handler this~terminate() { b11.i = 0 }
+}
+class B11 {
+    def i: Int;
+    handler this~init(n: Int) { this.i = n }
+}
+def a11: A11(1);
+def b11: B11(a11.i + 1);
+func print11() { Console.print("%d %d\n", a11.i, b11.i); }
+print11();
+
+// Other vars aren't affected by the failed ones.
+
+Console.print("%d %d\n", a1, b1);

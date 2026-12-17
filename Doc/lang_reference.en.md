@@ -255,6 +255,37 @@ without this modifier.
 @shared var x: Int(5);
 ```
 
+### Global Variable Destruction
+
+When a program built as an executable ends, its global variables are destructed, by default in the reverse of the
+order they were initialized in. If the destructor of a variable uses another global variable, then the used variable
+is kept alive until the variable using it is destructed, even if that deviates from the default order.
+
+If the destructor of a variable `a` uses a variable `b` whose initialization depends on `a`, the compiler can report a
+circular initialization error even though a valid order exists. This can be avoided by using `a` ahead of `b`, for
+example in a function that is called before any function using `b`:
+
+```
+def a: A(1); // A's destructor uses b.
+def b: B(a.i + 1);
+
+func main {
+  print(a.i, b.i); // Using b only, or b ahead of a, results in an error.
+}
+```
+
+In some cases the compiler can't determine the right order and doesn't report an error either, and accessing the other
+variable is then undefined behavior, as it may have already been destructed:
+
+* When the other variable is accessed only through a pointer or a reference.
+* When the destructors of two variables use each other's variable.
+* When a destructor calls a function that itself leads, directly or through other functions, to the use of the
+  variable being destructed.
+
+It's therefore recommended to avoid logic that depends on other global variables in the destructors of global variables.
+
+Global variables aren't destructed when the program is executed directly by the compiler.
+
 ## Basic Types
 
 ### Int

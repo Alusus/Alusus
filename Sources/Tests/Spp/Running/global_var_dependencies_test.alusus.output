@@ -1,0 +1,15 @@
+5 6
+6 5
+6 5
+5 6
+6 5
+5 7
+6 5
+[0;31mERROR SPPG1042: Circular global var initialization encountered.[0m
+  global_var_dependencies_test.alusus (46,1)
+[0;31mERROR SPPG1042: Circular global var initialization encountered.[0m
+  global_var_dependencies_test.alusus (52,1)
+[0;31mERROR SPPG1042: Circular global var initialization encountered.[0m
+  global_var_dependencies_test.alusus (69,1)
+1 2
+5 6

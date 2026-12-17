@@ -90,3 +90,249 @@ define void @__constructor__4() {
   ret void
 }
 ------------------------------------------------------------
+-------------------- Generated LLVM IR ---------------------
+; ModuleID = 'AlususProgram'
+source_filename = "AlususProgram"
+target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
+
+%LlvmGlobalCtorDtor = type { i32, ptr, ptr }
+
+@"!global4" = global i32 0
+@"!global3" = global i32 0
+@llvm.global_ctors = appending constant [2 x %LlvmGlobalCtorDtor] [%LlvmGlobalCtorDtor { i32 0, ptr @__constructor__7, ptr null }, %LlvmGlobalCtorDtor { i32 1, ptr @__constructor__6, ptr null }]
+@llvm.global_dtors = appending constant [0 x %LlvmGlobalCtorDtor] zeroinitializer
+
+define void @"testSameFuncGlobalVarInitOrder()"() {
+"#block0":
+  ret void
+}
+
+define void @__constructor__6() {
+"#block1":
+  %0 = load i32, ptr @"!global3", align 4
+  %1 = add nsw i32 %0, 1
+  store i32 %1, ptr @"!global4", align 4
+  ret void
+}
+
+define void @__constructor__7() {
+"#block2":
+  store i32 3, ptr @"!global3", align 4
+  ret void
+}
+------------------------------------------------------------
+-------------------- Generated LLVM IR ---------------------
+; ModuleID = 'AlususProgram'
+source_filename = "AlususProgram"
+target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
+
+%C = type { i32 }
+%LlvmGlobalCtorDtor = type { i32, ptr, ptr }
+
+@"!global5" = global %C zeroinitializer
+@"!global7" = global %C zeroinitializer
+@"!global6" = global %C zeroinitializer
+@llvm.global_ctors = appending constant [3 x %LlvmGlobalCtorDtor] [%LlvmGlobalCtorDtor { i32 0, ptr @__constructor__9, ptr null }, %LlvmGlobalCtorDtor { i32 1, ptr @__constructor__12, ptr null }, %LlvmGlobalCtorDtor { i32 2, ptr @__constructor__11, ptr null }]
+@llvm.global_dtors = appending constant [3 x %LlvmGlobalCtorDtor] [%LlvmGlobalCtorDtor { i32 0, ptr @__destructor__10, ptr null }, %LlvmGlobalCtorDtor { i32 1, ptr @__destructor__13, ptr null }, %LlvmGlobalCtorDtor { i32 2, ptr @__destructor__14, ptr null }]
+
+define void @"testDestructionOrder()"() {
+"#block0":
+  ret void
+}
+
+define void @__constructor__9() {
+"#block1":
+  call void @"C.~init(ref[C],int[32])"(ptr @"!global5", i32 1)
+  ret void
+}
+
+define void @"C.~init(ref[C],int[32])"(ptr %this, i32 %n) {
+"#block2":
+  %this1 = alloca ptr, align 8
+  store ptr %this, ptr %this1, align 8
+  %n2 = alloca i32, align 4
+  store i32 %n, ptr %n2, align 4
+  %0 = load ptr, ptr %this1, align 8
+  %1 = getelementptr %C, ptr %0, i32 0, i32 0
+  %2 = load i32, ptr %n2, align 4
+  store i32 %2, ptr %1, align 4
+  ret void
+}
+
+define void @__destructor__10() {
+"#block3":
+  call void @"C.~terminate(ref[C])"(ptr @"!global5")
+  ret void
+}
+
+define void @"C.~terminate(ref[C])"(ptr %this) {
+"#block4":
+  %this1 = alloca ptr, align 8
+  store ptr %this, ptr %this1, align 8
+  ret void
+}
+
+define void @__constructor__11() {
+"#block5":
+  %0 = load i32, ptr @"!global6", align 4
+  %1 = add nsw i32 %0, 1
+  call void @"C.~init(ref[C],int[32])"(ptr @"!global7", i32 %1)
+  ret void
+}
+
+define void @__constructor__12() {
+"#block6":
+  %0 = load i32, ptr @"!global5", align 4
+  %1 = add nsw i32 %0, 1
+  call void @"C.~init(ref[C],int[32])"(ptr @"!global6", i32 %1)
+  ret void
+}
+
+define void @__destructor__13() {
+"#block7":
+  call void @"C.~terminate(ref[C])"(ptr @"!global6")
+  ret void
+}
+
+define void @__destructor__14() {
+"#block8":
+  call void @"C.~terminate(ref[C])"(ptr @"!global7")
+  ret void
+}
+------------------------------------------------------------
+-------------------- Generated LLVM IR ---------------------
+; ModuleID = 'AlususProgram'
+source_filename = "AlususProgram"
+target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
+
+%C = type { i32 }
+%LlvmGlobalCtorDtor = type { i32, ptr, ptr }
+
+@"!global8" = global %C zeroinitializer
+@"!global9" = global %C zeroinitializer
+@llvm.global_ctors = appending constant [2 x %LlvmGlobalCtorDtor] [%LlvmGlobalCtorDtor { i32 0, ptr @__constructor__16, ptr null }, %LlvmGlobalCtorDtor { i32 1, ptr @__constructor__15, ptr null }]
+@llvm.global_dtors = appending constant [2 x %LlvmGlobalCtorDtor] [%LlvmGlobalCtorDtor { i32 0, ptr @__destructor__17, ptr null }, %LlvmGlobalCtorDtor { i32 1, ptr @__destructor__18, ptr null }]
+
+define void @"testNestedDestructionOrder()"() {
+"#block0":
+  call void @"useGlobal9()"()
+  ret void
+}
+
+define void @"useGlobal9()"() {
+"#block1":
+  ret void
+}
+
+define void @__constructor__15() {
+"#block2":
+  %0 = load i32, ptr @"!global8", align 4
+  %1 = add nsw i32 %0, 1
+  call void @"C.~init(ref[C],int[32])"(ptr @"!global9", i32 %1)
+  ret void
+}
+
+define void @"C.~init(ref[C],int[32])"(ptr %this, i32 %n) {
+"#block3":
+  %this1 = alloca ptr, align 8
+  store ptr %this, ptr %this1, align 8
+  %n2 = alloca i32, align 4
+  store i32 %n, ptr %n2, align 4
+  %0 = load ptr, ptr %this1, align 8
+  %1 = getelementptr %C, ptr %0, i32 0, i32 0
+  %2 = load i32, ptr %n2, align 4
+  store i32 %2, ptr %1, align 4
+  ret void
+}
+
+define void @__constructor__16() {
+"#block4":
+  call void @"C.~init(ref[C],int[32])"(ptr @"!global8", i32 1)
+  ret void
+}
+
+define void @__destructor__17() {
+"#block5":
+  call void @"C.~terminate(ref[C])"(ptr @"!global8")
+  ret void
+}
+
+define void @"C.~terminate(ref[C])"(ptr %this) {
+"#block6":
+  %this1 = alloca ptr, align 8
+  store ptr %this, ptr %this1, align 8
+  ret void
+}
+
+define void @__destructor__18() {
+"#block7":
+  call void @"C.~terminate(ref[C])"(ptr @"!global9")
+  ret void
+}
+------------------------------------------------------------
+-------------------- Generated LLVM IR ---------------------
+; ModuleID = 'AlususProgram'
+source_filename = "AlususProgram"
+target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
+
+%D = type { i32 }
+%LlvmGlobalCtorDtor = type { i32, ptr, ptr }
+
+@"!global10" = global %D zeroinitializer
+@"!global11" = global %D zeroinitializer
+@llvm.global_ctors = appending constant [2 x %LlvmGlobalCtorDtor] [%LlvmGlobalCtorDtor { i32 0, ptr @__constructor__21, ptr null }, %LlvmGlobalCtorDtor { i32 1, ptr @__constructor__23, ptr null }]
+@llvm.global_dtors = appending constant [2 x %LlvmGlobalCtorDtor] [%LlvmGlobalCtorDtor { i32 0, ptr @__destructor__22, ptr null }, %LlvmGlobalCtorDtor { i32 1, ptr @__destructor__24, ptr null }]
+
+define void @"testDestructorSelfAccess()"() {
+"#block0":
+  ret void
+}
+
+define void @__constructor__21() {
+"#block1":
+  call void @"D.~init(ref[D],int[32])"(ptr @"!global10", i32 1)
+  ret void
+}
+
+define void @"D.~init(ref[D],int[32])"(ptr %this, i32 %n) {
+"#block2":
+  %this1 = alloca ptr, align 8
+  store ptr %this, ptr %this1, align 8
+  %n2 = alloca i32, align 4
+  store i32 %n, ptr %n2, align 4
+  %0 = load ptr, ptr %this1, align 8
+  %1 = getelementptr %D, ptr %0, i32 0, i32 0
+  %2 = load i32, ptr %n2, align 4
+  store i32 %2, ptr %1, align 4
+  ret void
+}
+
+define void @__destructor__22() {
+"#block3":
+  call void @"D.~terminate(ref[D])"(ptr @"!global10")
+  ret void
+}
+
+define void @"D.~terminate(ref[D])"(ptr %this) {
+"#block4":
+  %this1 = alloca ptr, align 8
+  store ptr %this, ptr %this1, align 8
+  %0 = load ptr, ptr %this1, align 8
+  %1 = getelementptr %D, ptr %0, i32 0, i32 0
+  %2 = load i32, ptr %1, align 4
+  store i32 %2, ptr @"!global10", align 4
+  ret void
+}
+
+define void @__constructor__23() {
+"#block5":
+  call void @"D.~init(ref[D],int[32])"(ptr @"!global11", i32 2)
+  ret void
+}
+
+define void @__destructor__24() {
+"#block6":
+  call void @"D.~terminate(ref[D])"(ptr @"!global11")
+  ret void
+}
+------------------------------------------------------------

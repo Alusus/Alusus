@@ -600,8 +600,9 @@ Bool Generator::_generateVarDef(TiObject *self, Core::Ast::Definition *definitio
     // a global variable.
     if (generator->getAstHelper()->getVariableDomain(definition) == Ast::DefinitionDomain::GLOBAL) {
       auto state = generator->getGlobalVarState(session, definition);
-      // Are we in a circular initialization/termination?
-      if (state & (GlobalVarState::INITIALIZING | GlobalVarState::TERMINATING) != 0) {
+      // Are we in a circular initialization? Using a var while its destructor is being built is fine since the var is
+      // already initialized by then, e.g. a destructor of a class that accesses a global object of the same class.
+      if ((state & GlobalVarState::INITIALIZING) != 0) {
         generator->astHelper->getNoticeStore()->add(
           newSObj<Spp::Notices::CircularGlobalVarInitNotice>(
             Core::Ast::findSourceLocation(definition)
@@ -622,6 +623,15 @@ Bool Generator::_generateVarDef(TiObject *self, Core::Ast::Definition *definitio
           // TODO: Switch to using an integer priority value instead of the boolean priority.
           auto highPriority = definition->getMetadata(S("priority")) != 0;;
           session->getGlobalVarInitializationDeps()->add(static_cast<Core::Ast::Node*>(astVar), highPriority);
+        }
+      }
+      // Do we need to build the destructor of this variable? If so then it needs to be built before the destructor of
+      // the variable that is using it, if any, so that the used variable gets destructed after its user.
+      if ((state & (GlobalVarState::TERMINATING | GlobalVarState::TERMINATED)) == 0) {
+        auto astType = generator->astHelper->traceType(astVar);
+        if (astType->getDestructionMethod(generator->astHelper) != Ast::TypeInitMethod::NONE) {
+          auto highPriority = definition->getMetadata(S("priority")) != 0;
+          session->getGlobalVarDestructionDeps()->add(static_cast<Core::Ast::Node*>(astVar), highPriority);
         }
       }
     }
@@ -1246,132 +1256,168 @@ Bool Generator::_buildDependencies(TiObject *self, Session *session)
   }
 
   // Build global var dependencies.
-  if (session->getGlobalVarInitializationDeps()->getCount() > 0) {
-    generator->funcNameIndex++;
-
-    // Build the constructor function.
-    StrStream ctorNameStream;
-    ctorNameStream << S("__constructor__") << generator->funcNameIndex;
-    GlobalCtorDtorInfo ctorInfo;
-    ctorInfo.name = ctorNameStream.str().c_str();
-    if (generator->buildGlobalCtorOrDtor(
-      session, session->getGlobalVarInitializationDeps(), ctorInfo.name, false,
-      [=,&ctorInfo](
-        Spp::Ast::Type *varAstType, TiObject *varTgRef, Core::Ast::Node *varAstNode,
-        Core::Ast::Node *astParams, Session *childSession
-      )->Bool {
-        childSession->getDestructionStack()->pushScope();
-
-        SharedList<TiObject> initTgVals;
-        PlainList<Spp::Ast::Type> initAstTypes;
-        PlainList<Core::Ast::Node> initAstNodes;
-        if (astParams != 0) {
-          if (!generator->getExpressionGenerator()->generateParams(
-            astParams, generation, childSession, &initAstNodes, &initAstTypes, &initTgVals
-          )) {
-            childSession->getDestructionStack()->popScope();
-            return false;
-          }
-        }
-        auto initVarByCopy = generator->astHelper->isVarInitByCopy(varAstNode);
-        if (initVarByCopy && astParams != 0) {
-          SharedList<TiObject> emptyTgVals;
-          PlainList<Spp::Ast::Type> emptyAstTypes;
-          PlainList<Core::Ast::Node> emptyAstNodes;
-          if (!generation->generateVarInitialization(
-            varAstType, varTgRef, varAstNode, &emptyAstNodes, &emptyAstTypes, &emptyTgVals, childSession
-          )) {
-            childSession->getDestructionStack()->popScope();
-            return false;
-          };
-          GenResult result;
-          if (!generator->expressionGenerator->generateVarAssignment(
-            varAstNode, varAstType, varTgRef,
-            initAstNodes.get(0), initAstTypes.get(0), initTgVals.get(0).get(),
-            generation, childSession, result
-          )) {
-            childSession->getDestructionStack()->popScope();
-            return false;
-          }
-        } else {
-          if (!generation->generateVarInitialization(
-            varAstType, varTgRef, varAstNode, &initAstNodes, &initAstTypes, &initTgVals, childSession
-          )) {
-            childSession->getDestructionStack()->popScope();
-            return false;
-          };
-        }
-
-        if (!generation->generateVarGroupDestruction(
-          childSession, childSession->getDestructionStack()->getScopeStartIndex(-1)
-        )) {
-          childSession->getDestructionStack()->popScope();
-          return false;
-        }
-        childSession->getDestructionStack()->popScope();
-
-        // Add the name of this var to the ctor info.
-        Str name = S("!");
-        name += generator->getAstHelper()->resolveNodePath(varAstNode->getOwner());
-        ctorInfo.varNames.add(name);
-
-        return true;
-      }
-    )) {
-      // If no variables were initialized, we don't need to add the ctor.
-      if (ctorInfo.varNames.getLength() > 0) {
-        session->getGlobalCtors()->add(ctorInfo);
-      }
-    } else {
+  // Each global var gets its own constructor. This way only the vars that are actually being initialized are marked as
+  // such, so a var that depends on another var from the same list isn't mistaken for a circular dependency, and the
+  // constructors of a var's dependencies are always registered, and hence executed, before the var's own constructor.
+  while (session->getGlobalVarInitializationDeps()->getCount() > 0) {
+    auto astVar = session->getGlobalVarInitializationDeps()->get(0);
+    session->getGlobalVarInitializationDeps()->remove(0);
+    if (!generator->buildGlobalVarConstructor(session, astVar)) {
       result = false;
+      continue;
+    }
+
+    // Build the var's destructor now rather than leave it to the loop below. Otherwise, it can end up being built as a
+    // dependency of the next constructor, causing a false circular dependency if it needs the var being constructed.
+    // This allows the user to avoid that error by using this var ahead of the other one.
+    auto index = session->getGlobalVarDestructionDeps()->find(astVar);
+    if (index != -1) {
+      session->getGlobalVarDestructionDeps()->remove(index);
+      if (!generator->buildGlobalVarDestructor(session, astVar)) result = false;
     }
   }
 
-  if (session->getGlobalVarDestructionDeps()->getCount() > 0) {
-    generator->funcNameIndex++;
-
-    // Build the destructor function.
-    StrStream dtorNameStream;
-    dtorNameStream << S("__destructor__") << generator->funcNameIndex;
-    GlobalCtorDtorInfo dtorInfo;
-    dtorInfo.name = dtorNameStream.str().c_str();
-    if (generator->buildGlobalCtorOrDtor(
-      session, session->getGlobalVarDestructionDeps(), dtorInfo.name, true,
-      [=,&dtorInfo](
-        Spp::Ast::Type *varAstType, TiObject *varTgRef, Core::Ast::Node *varAstNode, Core::Ast::Node *astParams,
-        Session *childSession
-      )->Bool {
-        if (!generation->generateVarDestruction(varAstType, varTgRef, varAstNode, childSession)) return false;
-
-        // Add the name of this var to the dtor info.
-        Str name = S("!");
-        name += generator->getAstHelper()->resolveNodePath(varAstNode->getOwner());
-        dtorInfo.varNames.add(name);
-
-        return true;
-      }
-    )) {
-      // If no variables were destructed, we don't need to add the dtor.
-      if (dtorInfo.varNames.getLength() > 0) {
-        session->getGlobalDtors()->add(dtorInfo);
-      }
-    } else {
-      result = false;
-    }
-  }
-
-  // Assert that we don't have any remaining dependencies.
-  if (session->getFuncDeps()->getCount() > 0 ||
-    session->getGlobalVarInitializationDeps()->getCount() > 0 ||
-    session->getGlobalVarDestructionDeps()->getCount() > 0) {
-      throw EXCEPTION(GenericException, S("Unexpected remaining dependencies."));
+  // Build the destructors of the remaining vars, which are the ones that need destruction but not initialization.
+  // Global destructors are executed in the reverse of the order they are registered in. The destructors of the vars used
+  // by a var's constructor or destructor are registered before the var's own destructor, so those vars get destructed
+  // after it.
+  // This can be happening while the constructor of another var is still being built. If a destructor needs that other
+  // var, whether directly or through the constructor of a third var, it's reported as a circular dependency even though
+  // a valid order may exist. Postponing the destructors would avoid that error, but it would also let some
+  // dependencies go undetected, resulting in an incorrect order with no error.
+  while (session->getGlobalVarDestructionDeps()->getCount() > 0) {
+    auto astVar = session->getGlobalVarDestructionDeps()->get(0);
+    session->getGlobalVarDestructionDeps()->remove(0);
+    if (!generator->buildGlobalVarDestructor(session, astVar)) result = false;
   }
 
   return result;
 }
 
 
-Bool Generator::buildGlobalCtorOrDtor(
+Bool Generator::buildGlobalVarConstructor(Session *session, Core::Ast::Node *astVar)
+{
+  auto generation = ti_cast<Generation>(this);
+
+  this->funcNameIndex++;
+
+  StrStream ctorNameStream;
+  ctorNameStream << S("__constructor__") << this->funcNameIndex;
+  GlobalCtorDtorInfo ctorInfo;
+  ctorInfo.name = ctorNameStream.str().c_str();
+  DependencyList<Core::Ast::Node> varDeps;
+  varDeps.add(astVar, false);
+  if (!this->buildGlobalVarOpFunction(
+    session, &varDeps, ctorInfo.name, false,
+    [=,&ctorInfo](
+      Spp::Ast::Type *varAstType, TiObject *varTgRef, Core::Ast::Node *varAstNode, Core::Ast::Node *astParams,
+      Session *childSession
+    )->Bool {
+      childSession->getDestructionStack()->pushScope();
+
+      SharedList<TiObject> initTgVals;
+      PlainList<Spp::Ast::Type> initAstTypes;
+      PlainList<Core::Ast::Node> initAstNodes;
+      if (astParams != 0) {
+        if (!this->expressionGenerator->generateParams(
+          astParams, generation, childSession, &initAstNodes, &initAstTypes, &initTgVals
+        )) {
+          childSession->getDestructionStack()->popScope();
+          return false;
+        }
+      }
+      auto initVarByCopy = this->astHelper->isVarInitByCopy(varAstNode);
+      if (initVarByCopy && astParams != 0) {
+        SharedList<TiObject> emptyTgVals;
+        PlainList<Spp::Ast::Type> emptyAstTypes;
+        PlainList<Core::Ast::Node> emptyAstNodes;
+        if (!generation->generateVarInitialization(
+          varAstType, varTgRef, varAstNode, &emptyAstNodes, &emptyAstTypes, &emptyTgVals, childSession
+        )) {
+          childSession->getDestructionStack()->popScope();
+          return false;
+        };
+        GenResult result;
+        if (!this->expressionGenerator->generateVarAssignment(
+          varAstNode, varAstType, varTgRef,
+          initAstNodes.get(0), initAstTypes.get(0), initTgVals.get(0).get(),
+          generation, childSession, result
+        )) {
+          childSession->getDestructionStack()->popScope();
+          return false;
+        }
+      } else {
+        if (!generation->generateVarInitialization(
+          varAstType, varTgRef, varAstNode, &initAstNodes, &initAstTypes, &initTgVals, childSession
+        )) {
+          childSession->getDestructionStack()->popScope();
+          return false;
+        };
+      }
+
+      if (!generation->generateVarGroupDestruction(
+        childSession, childSession->getDestructionStack()->getScopeStartIndex(-1)
+      )) {
+        childSession->getDestructionStack()->popScope();
+        return false;
+      }
+      childSession->getDestructionStack()->popScope();
+
+      // Add the name of this var to the ctor info.
+      Str name = S("!");
+      name += this->getAstHelper()->resolveNodePath(varAstNode->getOwner());
+      ctorInfo.varNames.add(name);
+
+      return true;
+    }
+  )) return false;
+
+  // If no variables were initialized, we don't need to add the ctor.
+  if (ctorInfo.varNames.getLength() > 0) {
+    session->getGlobalCtors()->add(ctorInfo);
+  }
+  return true;
+}
+
+
+Bool Generator::buildGlobalVarDestructor(Session *session, Core::Ast::Node *astVar)
+{
+  auto generation = ti_cast<Generation>(this);
+
+  this->funcNameIndex++;
+
+  StrStream dtorNameStream;
+  dtorNameStream << S("__destructor__") << this->funcNameIndex;
+  GlobalCtorDtorInfo dtorInfo;
+  dtorInfo.name = dtorNameStream.str().c_str();
+  DependencyList<Core::Ast::Node> varDeps;
+  varDeps.add(astVar, false);
+  if (!this->buildGlobalVarOpFunction(
+    session, &varDeps, dtorInfo.name, true,
+    [=,&dtorInfo](
+      Spp::Ast::Type *varAstType, TiObject *varTgRef, Core::Ast::Node *varAstNode, Core::Ast::Node *astParams,
+      Session *childSession
+    )->Bool {
+      if (!generation->generateVarDestruction(varAstType, varTgRef, varAstNode, childSession)) return false;
+
+      // Add the name of this var to the dtor info.
+      Str name = S("!");
+      name += this->getAstHelper()->resolveNodePath(varAstNode->getOwner());
+      dtorInfo.varNames.add(name);
+
+      return true;
+    }
+  )) return false;
+
+  // If no variables were destructed, we don't need to add the dtor.
+  if (dtorInfo.varNames.getLength() > 0) {
+    session->getGlobalDtors()->add(dtorInfo);
+  }
+  return true;
+}
+
+
+Bool Generator::buildGlobalVarOpFunction(
   Session *session, DependencyList<Core::Ast::Node> *deps, Char const *funcName, Bool dtor,
   std::function<Bool(
     Spp::Ast::Type *varAstType, TiObject *tgVarRef, Core::Ast::Node *astNode,

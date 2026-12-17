@@ -1,0 +1,153 @@
+import "Srl/Console";
+import "Srl/System";
+import "Build";
+use Srl;
+
+// Global destructors aren't executed when running in JIT, so we need to build executables to test their order.
+
+macro buildAndRun [mainFunc] {
+    if !Build.genExecutable(mainFunc~ast, "/tmp/alusus_destruction_order_test") {
+        Console.print("Build failed.\n");
+    } else {
+        System.exec("/tmp/alusus_destruction_order_test");
+    }
+}
+
+// By default, destruction is in the reverse order of initialization.
+
+class Plain {
+    def i: Int;
+    handler this~init(n: Int) { this.i = n; Console.print("init %d\n", n) }
+    handler this~terminate() { Console.print("terminate %d\n", this.i) }
+}
+def plain1: Plain(1);
+def plain2: Plain(plain1.i + 1);
+def plain3: Plain(plain2.i + 1);
+
+@expname[main] func mainReverse {
+    Console.print("Reverse order\n");
+    Console.print("%d %d %d\n", plain1.i, plain3.i, plain2.i);
+}
+buildAndRun[mainReverse];
+
+// A var depending on another only during destruction.
+
+class Used {
+    def i: Int;
+    handler this~init(n: Int) { this.i = n; Console.print("init used\n") }
+    handler this~terminate() { Console.print("terminate used\n"); this.i = -1 }
+}
+class User {
+    def i: Int;
+    handler this~init(n: Int) { this.i = n; Console.print("init user\n") }
+    handler this~terminate() { Console.print("terminate user, used=%d\n", used.i) }
+}
+def used: Used(1);
+def user: User(2);
+
+@expname[main] func mainUserOnly {
+    Console.print("Destruction dependency, user only\n");
+    Console.print("%d\n", user.i);
+}
+buildAndRun[mainUserOnly];
+
+@expname[main] func mainUsedFirst {
+    Console.print("Destruction dependency, used var first\n");
+    Console.print("%d %d\n", used.i, user.i);
+}
+buildAndRun[mainUsedFirst];
+
+@expname[main] func mainUserFirst {
+    Console.print("Destruction dependency, user first\n");
+    Console.print("%d %d\n", user.i, used.i);
+}
+buildAndRun[mainUserFirst];
+
+func printUser { Console.print("%d\n", user.i) }
+@expname[main] func mainUserInFunc {
+    Console.print("Destruction dependency, user inside a function\n");
+    Console.print("%d\n", used.i);
+    printUser();
+}
+buildAndRun[mainUserInFunc];
+
+// `second` depends on `first` during initialization, while `first` depends on `second` during destruction.
+// This requires using `first` ahead of `second`, otherwise it is reported as a circular dependency.
+
+class First {
+    def i: Int;
+    handler this~init(n: Int) { this.i = n; Console.print("init first\n") }
+    handler this~terminate() { Console.print("terminate first, second=%d\n", second.i) }
+}
+class Second {
+    def i: Int;
+    handler this~init(n: Int) { this.i = n; Console.print("init second, first=%d\n", n) }
+    handler this~terminate() { Console.print("terminate second\n"); this.i = -1 }
+}
+def first: First(2);
+def second: Second(first.i);
+
+@expname[main] func mainFirstSecond {
+    Console.print("Opposite dependencies, first then second\n");
+    Console.print("%d %d\n", first.i, second.i);
+}
+buildAndRun[mainFirstSecond];
+
+// The same, but through the constructor of a third var.
+
+class Indirect {
+    def i: Int;
+    handler this~init(n: Int) { this.i = n; Console.print("init indirect\n") }
+    handler this~terminate() { Console.print("terminate indirect, third=%d\n", third.i) }
+}
+def indirect: Indirect(1);
+def middle: Plain(indirect.i + 1);
+def third: Plain(middle.i + 1);
+
+@expname[main] func mainIndirect {
+    Console.print("Opposite dependencies through a third var\n");
+    Console.print("%d %d\n", indirect.i, middle.i);
+}
+buildAndRun[mainIndirect];
+
+// A var that needs destruction but not initialization.
+
+class NoInit {
+    def i: Int;
+    handler this~terminate() { Console.print("terminate noInit\n"); this.i = -1 }
+}
+class NoInitUser {
+    def i: Int;
+    handler this~init(n: Int) { this.i = n; noInit.i = 7 }
+    handler this~terminate() { Console.print("terminate noInitUser, noInit=%d\n", noInit.i) }
+}
+def noInit: NoInit;
+def noInitUser: NoInitUser(1);
+
+@expname[main] func mainNoInitFirst {
+    Console.print("Destruction only, used var first\n");
+    Console.print("%d %d\n", noInit.i, noInitUser.i);
+}
+buildAndRun[mainNoInitFirst];
+
+@expname[main] func mainNoInitUserFirst {
+    Console.print("Destruction only, user first\n");
+    Console.print("%d %d\n", noInitUser.i, noInit.i);
+}
+buildAndRun[mainNoInitUserFirst];
+
+// A destructor using a global var of the same class.
+
+class Self {
+    def i: Int;
+    handler this~init(n: Int) { this.i = n }
+    handler this~terminate() { Console.print("terminate %d, self1=%d\n", this.i, self1.i) }
+}
+def self1: Self(1);
+def self2: Self(2);
+
+@expname[main] func mainSelf {
+    Console.print("Same class\n");
+    Console.print("%d %d\n", self1.i, self2.i);
+}
+buildAndRun[mainSelf];
