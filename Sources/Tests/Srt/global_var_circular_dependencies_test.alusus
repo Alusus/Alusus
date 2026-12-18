@@ -1,0 +1,65 @@
+import "Srl/Console";
+import "Srl/String";
+import "Srl/Array";
+import "compiler";
+use Srl;
+
+// Circular dependencies between global vars in offline builds, i.e. the builds used for generating executables.
+
+func check (title: CharsPtr, element: ref[Core.Ast.Node]) {
+    Console.print("%s:\n", title);
+    def elements: Array[ref[Core.Ast.Node]];
+    elements.add(element);
+    var result: Bool = Spp.buildMgr.checkElements(elements);
+    Console.print("  result: %d\n", result~cast[Int]);
+}
+
+class X {
+    def i: Int;
+    handler this~init(n: Int) { this.i = n }
+    handler this~terminate() { this.i = -1 }
+}
+
+// A constructor using a function that leads to the var itself.
+
+def x1: X(1);
+def y1: X(getX1());
+func getX1(): Int { return get1(true) }
+func get1(getX: Bool): Int {
+    if !getX return y1.i;
+    return x1.i;
+}
+check("Constructor using a function that is still being built", get1~ast);
+
+// A destructor using a function that leads to the var itself.
+
+class Y2 {
+    def i: Int;
+    handler this~init(n: Int) { this.i = n }
+    handler this~terminate() { print2() }
+}
+def x2: X(1);
+def y2: Y2(2);
+func print2 { Console.print("%d %d\n", y2.i, x2.i) }
+check("Destructor using a function that is still being built", print2~ast);
+
+func useY2 { y2.i = 3 }
+func useY2First { useY2(); print2() }
+check("Using the var ahead of the function", useY2First~ast);
+
+// Destructors using each other's var.
+
+class A3 {
+    def i: Int;
+    handler this~init(n: Int) { this.i = n }
+    handler this~terminate() { b3.i = 0 }
+}
+class B3 {
+    def i: Int;
+    handler this~init(n: Int) { this.i = n }
+    handler this~terminate() { a3.i = 0 }
+}
+def a3: A3(1);
+def b3: B3(2);
+func print3 { Console.print("%d %d\n", a3.i, b3.i) }
+check("Destructors using each other's var", print3~ast);

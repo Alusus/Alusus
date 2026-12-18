@@ -1,0 +1,23 @@
+init 2
+2
+init 1
+1
+init B
+init 3
+init 4
+preprocess 4
+[0;31mERROR SPPA1007: Unknown symbol.[0m
+  global_var_destruction_test.alusus (35,15)
+[0;31mERROR SPPG1046: Circular global var destruction encountered.[0m
+  global_var_destruction_test.alusus (51,1)
+[0;31mERROR SPPG1041: Circular code generation encountered while generating function.[0m
+  global_var_destruction_test.alusus (61,32)
+log 3: hi
+[0;31mERROR SPPA1007: Unknown symbol.[0m
+  global_var_destruction_test.alusus (80,43)
+log 3: closing
+terminate 4
+terminate B, a3=3
+terminate 3
+terminate 1
+terminate 2

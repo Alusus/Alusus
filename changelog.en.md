@@ -169,6 +169,16 @@
   variable, like a string literal or a function's return value. For example, with casters from `A` to `B` and from
   `B` to `C`, passing the result of a function that returns `A` to a parameter of type `C` failed with an args
   mismatch error, while passing a variable of type `A` worked.
+* Fixed a false circular initialization error, or a compiler crash, when a statement or a function uses a global
+  variable along with another global variable whose initialization depends on it.
+* Fixed the order in which global variables are destructed in executables. They are now destructed in the reverse of
+  the order they are initialized in, except that a variable used by another variable's destructor is destructed after
+  it.
+* Global variables are now also destructed at the end of programs executed directly by the compiler. Previously they
+  were only destructed in executables.
+* The compiler now reports an error, instead of silently using a wrong order, when the destructors of two global
+  variables use each other's variable, or when the constructor or destructor of a global variable calls a function that
+  leads to the use of that same variable.
 
 ### Standard Libraries Updates
 

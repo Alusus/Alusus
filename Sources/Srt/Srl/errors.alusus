@@ -35,9 +35,5 @@ import "String";
                 message = m;
             }
         }
-
-        func new(c: String, m: String): SRef[GenericError] {
-            return new(c, m);
-        }
     }
 }

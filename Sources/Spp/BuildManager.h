@@ -196,6 +196,10 @@ class BuildManager : public TiObject, public DynamicBinding, public DynamicInter
   /// different). Returns false without executing anything if previous errors were encountered.
   private: void executeGlobalConstructors(BuildSession *buildSession);
 
+  /// Executes the destructors of the global vars constructed so far by JIT and preprocess builds. This should be called
+  /// once, before the compiler starts shutting down.
+  public: void executeGlobalDestructors();
+
   private: static Array<Str> getGlobalCtorNames(BuildSession *buildSession);
 
   private: static Array<Str> getGlobalDtorNames(BuildSession *buildSession);

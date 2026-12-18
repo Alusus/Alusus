@@ -139,6 +139,10 @@ class Session : public TiObject
   //============================================================================
   // Member Functions
 
+  public: void setBuildId(Int id) {
+    this->buildId = id;
+  }
+
   public: Int getBuildId() const {
     return this->buildId;
   }

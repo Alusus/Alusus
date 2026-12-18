@@ -69,18 +69,22 @@ Bool runSourceFile(Str const &fileName)
 
   try
   {
-    // Prepare the root object;
-    RootManager root;
-    Slot<void, SharedPtr<Core::Notices::Notice> const&> noticeSlot(
-      [](SharedPtr<Core::Notices::Notice> const &notice)->void
-      {
-        Core::Notices::printNotice(notice.get());
-      }
-    );
-    root.noticeSignal.connect(noticeSlot);
+    Bool result;
+    {
+      // Prepare the root object;
+      RootManager root;
+      Slot<void, SharedPtr<Core::Notices::Notice> const&> noticeSlot(
+        [](SharedPtr<Core::Notices::Notice> const &notice)->void
+        {
+          Core::Notices::printNotice(notice.get());
+        }
+      );
+      root.noticeSignal.connect(noticeSlot);
 
-    // Parse the provided filename.
-    auto ptr = root.processFile(fileName);
+      // Parse the provided filename.
+      result = root.processFile(fileName) != 0;
+      // The root is destructed here, before restoring stdout, to capture the output of global destructors.
+    }
 
     // Restore stdout.
     fflush(stdout);
@@ -89,10 +93,7 @@ Bool runSourceFile(Str const &fileName)
     clearerr(stdout);
     fsetpos(stdout, &pos);
 
-    if (ptr == 0)
-      return false;
-
-    return true;
+    return result;
   }
   catch (Srl::Exception &e)
   {

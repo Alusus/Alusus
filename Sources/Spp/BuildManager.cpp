@@ -360,6 +360,27 @@ void BuildManager::executeGlobalConstructors(BuildSession *buildSession)
 }
 
 
+void BuildManager::executeGlobalDestructors()
+{
+  // Both JIT and preprocess builds generate their ctors and dtors in the preprocess session.
+  auto ctors = this->preprocessBuildSession->getGlobalCtors().get();
+  auto dtors = this->preprocessBuildSession->getGlobalDtors().get();
+  auto buildTarget = this->preprocessBuildSession->getBuildTarget().s_cast<LlvmCodeGen::LazyJitBuildTarget>();
+
+  for (Int i = dtors->getLength() - 1; i >= 0; --i) {
+    // If the var name is found in any constructor that's still waiting in the execution queue
+    // it means it needed construction but never got to it, so we should skip the destructor
+    // as well.
+    Bool skippedConstruction = false;
+    for (Int j = 0; j < ctors->getLength(); ++j) {
+      if (ctors->at(j).varNames.at(0) == dtors->at(i).varNames.at(0)) skippedConstruction = true;
+    }
+    if (!skippedConstruction) buildTarget->execute(dtors->at(i).name);
+  }
+  dtors->clear();
+}
+
+
 Bool BuildManager::_execute(TiObject *self, BuildSession *buildSession)
 {
   PREPARE_SELF(buildMgr, BuildManager);
@@ -537,6 +558,12 @@ void BuildManager::_resetBuild(TiObject *self, BuildSession *buildSession)
   buildSession->setExecutionEntryTgFunc(TioSharedPtr::null);
   buildSession->setExecutionEntryTgContext(TioSharedPtr::null);
   buildSession->setExecutionEntryFailed(false);
+
+  // The functions of the pending global ctors and dtors are gone if they were generated in this session.
+  if (buildSession->getGlobalCtorSession() == 0) {
+    buildSession->getGlobalCtors()->clear();
+    buildSession->getGlobalDtors()->clear();
+  }
 }
 
 

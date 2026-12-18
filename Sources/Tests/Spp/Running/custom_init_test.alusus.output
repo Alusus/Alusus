@@ -83,3 +83,4 @@ D~init()
 testBothInitMethod
 D destructed!
 A destructed!
+A destructed!
