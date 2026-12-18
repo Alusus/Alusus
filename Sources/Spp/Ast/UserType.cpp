@@ -99,8 +99,8 @@ TypeInitMethod UserType::getInitializationMethod(Helper *helper) const
             }
           }
         }
-      } else if (statement != 0) {
-        // If we have any non-definition statement then it must be initialization code.
+      } else if (statement != 0 && !statement->isDerivedFrom<Core::Ast::Localization>()) {
+        // If we have any non-definition non-localization statement then it must be initialization code.
         method |= TypeInitMethod::AUTO;
         if (method == TypeInitMethod::BOTH) break;
       }
