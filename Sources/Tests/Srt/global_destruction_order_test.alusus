@@ -3,7 +3,7 @@ import "Srl/System";
 import "Build";
 use Srl;
 
-// Global destructors aren't executed when running in JIT, so we need to build executables to test their order.
+// Tests the order in executables. The order in JIT is tested in Spp/Running/global_var_destruction_test.
 
 macro buildAndRun [mainFunc] {
     if !Build.genExecutable(mainFunc~ast, "/tmp/alusus_destruction_order_test") {

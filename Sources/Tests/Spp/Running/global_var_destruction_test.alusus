@@ -1,0 +1,81 @@
+import "Srl/Console";
+use Srl;
+
+// Global vars are destructed when the program ends, in the reverse of the order they are initialized in.
+
+class A {
+    def i: Int;
+    handler this~init(n: Int) { this.i = n; Console.print("init %d\n", n) }
+    handler this~terminate() { Console.print("terminate %d\n", this.i); this.i = -1 }
+}
+
+def a1: A(1);
+def a2: A(2);
+Console.print("%d\n", a2.i);
+Console.print("%d\n", a1.i);
+
+// A var used by a destructor is destructed after the var using it.
+
+class B {
+    handler this~init() { Console.print("init B\n") }
+    handler this~terminate() { Console.print("terminate B, a3=%d\n", a3.i) }
+}
+def a3: A(3);
+def b: B;
+func useB { b~ptr }
+useB();
+
+// Vars used in preprocess statements only.
+
+def a4: A(4);
+preprocess { Console.print("preprocess %d\n", a4.i) }
+
+// A var that failed to initialize isn't destructed.
+
+def failed: A(unknownVar);
+func useFailed { Console.print("%d\n", failed.i) }
+useFailed();
+
+// Vars whose destructors use each other.
+
+class C {
+    def i: Int;
+    handler this~init(n: Int) { this.i = n }
+    handler this~terminate() { d.i = 0 }
+}
+class D {
+    def i: Int;
+    handler this~init(n: Int) { this.i = n }
+    handler this~terminate() { c.i = 0 }
+}
+def c: C(1);
+def d: D(2);
+func useCD { Console.print("%d %d\n", c.i, d.i) }
+useCD();
+
+// A destructor calling a function that uses the var being destructed. Using the var ahead of that function is needed.
+
+class Logger {
+    def i: Int;
+    handler this~init(n: Int) { this.i = n }
+    handler this~terminate() { log1("closing") }
+}
+def logger1: Logger(1);
+func log1(s: ptr[array[Char]]) { Console.print("log %d: %s\n", logger1.i, s) }
+log1("not reached");
+
+class Logger2 {
+    def i: Int;
+    handler this~init(n: Int) { this.i = n }
+    handler this~terminate() { log2("closing") }
+}
+def logger2: Logger2(2);
+func log2(s: ptr[array[Char]]) { Console.print("log %d: %s\n", logger2.i, s) }
+logger2.i = 3;
+log2("hi");
+
+// A var used only by code that failed to build isn't constructed, so it isn't destructed either.
+
+def a5: A(5);
+func useA5 { Console.print("%d\n", a5.i); unknownFunc() }
+useA5();

@@ -342,6 +342,9 @@ DEFINE_NOTICE(NoMatchingPickTargetNotice, "Spp.Notices", "Spp", "alusus.org", "S
 DEFINE_NOTICE(InvalidValueTypeNotice, "Spp.Notices", "Spp", "alusus.org", "SPPG1045", 1,
   "Invalid type. Only data types are allowed here, and Void is only allowed as a return type."
 );
+DEFINE_NOTICE(CircularGlobalVarDestructionNotice, "Spp.Notices", "Spp", "alusus.org", "SPPG1046", 1,
+  "Circular global var destruction encountered."
+);
 
 } // namespace
 

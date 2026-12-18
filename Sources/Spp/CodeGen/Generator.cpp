@@ -610,6 +610,21 @@ Bool Generator::_generateVarDef(TiObject *self, Core::Ast::Definition *definitio
         );
         return false;
       }
+      // Is the destructor of another var, which is being built inside the destructor of this var, using this var?
+      // Destructors are built inside the destructors that need them, so this means this var's destructor and the other
+      // var's destructor need each other. This can be a false alarm if there is a constructor in between, since a var
+      // used by a constructor isn't needed during destruction, but it's not worth the extra complexity to detect that.
+      if (
+        (state & GlobalVarState::TERMINATING) != 0 &&
+        generator->innermostGlobalVarBeingDestructed != 0 && generator->innermostGlobalVarBeingDestructed != astVar
+      ) {
+        generator->astHelper->getNoticeStore()->add(
+          newSObj<Spp::Notices::CircularGlobalVarDestructionNotice>(
+            Core::Ast::findSourceLocation(definition)
+          )
+        );
+        return false;
+      }
       // Do we need to initialize this variable?
       if ((state & GlobalVarState::INITIALIZED) == 0) {
         Core::Ast::Node *astTypeRef;
@@ -1305,10 +1320,8 @@ Bool Generator::buildGlobalVarConstructor(Session *session, Core::Ast::Node *ast
   ctorNameStream << S("__constructor__") << this->funcNameIndex;
   GlobalCtorDtorInfo ctorInfo;
   ctorInfo.name = ctorNameStream.str().c_str();
-  DependencyList<Core::Ast::Node> varDeps;
-  varDeps.add(astVar, false);
   if (!this->buildGlobalVarOpFunction(
-    session, &varDeps, ctorInfo.name, false,
+    session, astVar, ctorInfo.name, false,
     [=,&ctorInfo](
       Spp::Ast::Type *varAstType, TiObject *varTgRef, Core::Ast::Node *varAstNode, Core::Ast::Node *astParams,
       Session *childSession
@@ -1372,7 +1385,7 @@ Bool Generator::buildGlobalVarConstructor(Session *session, Core::Ast::Node *ast
     }
   )) return false;
 
-  // If no variables were initialized, we don't need to add the ctor.
+  // If the var was already initialized, we don't need to add the ctor.
   if (ctorInfo.varNames.getLength() > 0) {
     session->getGlobalCtors()->add(ctorInfo);
   }
@@ -1384,16 +1397,17 @@ Bool Generator::buildGlobalVarDestructor(Session *session, Core::Ast::Node *astV
 {
   auto generation = ti_cast<Generation>(this);
 
+  // A var that failed to initialize won't be constructed, so it shouldn't be destructed either.
+  if ((this->getGlobalVarState(session, astVar) & GlobalVarState::INITIALIZATION_FAILED) != 0) return true;
+
   this->funcNameIndex++;
 
   StrStream dtorNameStream;
   dtorNameStream << S("__destructor__") << this->funcNameIndex;
   GlobalCtorDtorInfo dtorInfo;
   dtorInfo.name = dtorNameStream.str().c_str();
-  DependencyList<Core::Ast::Node> varDeps;
-  varDeps.add(astVar, false);
   if (!this->buildGlobalVarOpFunction(
-    session, &varDeps, dtorInfo.name, true,
+    session, astVar, dtorInfo.name, true,
     [=,&dtorInfo](
       Spp::Ast::Type *varAstType, TiObject *varTgRef, Core::Ast::Node *varAstNode, Core::Ast::Node *astParams,
       Session *childSession
@@ -1409,7 +1423,7 @@ Bool Generator::buildGlobalVarDestructor(Session *session, Core::Ast::Node *astV
     }
   )) return false;
 
-  // If no variables were destructed, we don't need to add the dtor.
+  // If the var was already destructed, we don't need to add the dtor.
   if (dtorInfo.varNames.getLength() > 0) {
     session->getGlobalDtors()->add(dtorInfo);
   }
@@ -1418,7 +1432,7 @@ Bool Generator::buildGlobalVarDestructor(Session *session, Core::Ast::Node *astV
 
 
 Bool Generator::buildGlobalVarOpFunction(
-  Session *session, DependencyList<Core::Ast::Node> *deps, Char const *funcName, Bool dtor,
+  Session *session, Core::Ast::Node *astVar, Char const *funcName, Bool dtor,
   std::function<Bool(
     Spp::Ast::Type *varAstType, TiObject *tgVarRef, Core::Ast::Node *astNode,
     Core::Ast::Node *astParams, Session *session
@@ -1426,53 +1440,35 @@ Bool Generator::buildGlobalVarOpFunction(
 ) {
   auto generation = ti_cast<Generation>(this);
 
-  Bool result = true;
-
-  // Mark all global vars as being initilzied/terminated.
-  for (Int i = 0; i < deps->getCount(); ++i) {
-    auto astVar = deps->get(i);
-    Int state = this->getGlobalVarState(session, astVar);
-    if (dtor) {
-      if ((state & GlobalVarState::TERMINATED) != 0) {
-        // Already destructed. This happens if a previous dependency was dependent on this global
-        // var and generated the termination code for it.
-        deps->remove(i--);
-        continue;
-      } else if ((state & GlobalVarState::TERMINATING) != 0) {
-        // Already being destructed. This happens in case of circular dependencies, which is an error.
-        this->astHelper->getNoticeStore()->add(
-          newSObj<Spp::Notices::CircularGlobalVarInitNotice>(
-            Core::Ast::findSourceLocation(astVar)
-          )
-        );
-        result = false;
-        continue;
-      }
-      // Mark as being destructed.
-      this->setGlobalVarState(session, astVar, state | GlobalVarState::TERMINATING);
-    } else {
-      if ((state & GlobalVarState::INITIALIZED) != 0) {
-        // Already initialized. This happens if a previous dependency was dependent on this global
-        // var and generated the initialization code for it.
-        deps->remove(i--);
-        continue;
-      } else if ((state & GlobalVarState::INITIALIZING) != 0) {
-        // Already being initialized. This happens in case of circular dependencies, which is an error.
-        this->astHelper->getNoticeStore()->add(
-          newSObj<Spp::Notices::CircularGlobalVarInitNotice>(
-            Core::Ast::findSourceLocation(astVar)
-          )
-        );
-        result = false;
-        continue;
-      }
-      // Mark as being destructed.
-      this->setGlobalVarState(session, astVar, state | GlobalVarState::INITIALIZING);
+  // Mark the global var as being initialized/terminated.
+  Int state = this->getGlobalVarState(session, astVar);
+  if (dtor) {
+    if ((state & GlobalVarState::TERMINATED) != 0) {
+      // Already destructed. This happens if a previous dependency was dependent on this global var and generated the
+      // termination code for it.
+      return true;
+    } else if ((state & GlobalVarState::TERMINATING) != 0) {
+      // Already being destructed. This happens in case of circular dependencies, which is an error.
+      this->astHelper->getNoticeStore()->add(
+        newSObj<Spp::Notices::CircularGlobalVarDestructionNotice>(Core::Ast::findSourceLocation(astVar))
+      );
+      return false;
     }
+    this->setGlobalVarState(session, astVar, state | GlobalVarState::TERMINATING);
+  } else {
+    if ((state & GlobalVarState::INITIALIZED) != 0) {
+      // Already initialized. This happens if a previous dependency was dependent on this global var and generated the
+      // initialization code for it.
+      return true;
+    } else if ((state & GlobalVarState::INITIALIZING) != 0) {
+      // Already being initialized. This happens in case of circular dependencies, which is an error.
+      this->astHelper->getNoticeStore()->add(
+        newSObj<Spp::Notices::CircularGlobalVarInitNotice>(Core::Ast::findSourceLocation(astVar))
+      );
+      return false;
+    }
+    this->setGlobalVarState(session, astVar, state | GlobalVarState::INITIALIZING);
   }
-
-  // If all the vars were already initialized/terminated then we don't need to create the ctor/dtor.
-  if (deps->getCount() == 0) return result;
 
   // Get the session where we want to run global constructors, if different from the given session.
   // Refer to BuildSession::globalCtorSession for more info about this.
@@ -1487,50 +1483,15 @@ Bool Generator::buildGlobalVarOpFunction(
   SharedPtr<DependencyInfo> dependencyInfo = newSObj<CodeGen::DependencyInfo>();
   Session childSession(ctorSession, tgContext.get(), tgContext.get(), destructionStack, dependencyInfo);
 
-  for (Int i = 0; i < deps->getCount(); ++i) {
-    auto astVar = deps->get(i);
-    TiObject *tgVar = childSession.getEda()->tryGetCodeGenData<TiObject>(astVar);
+  // Use a unique build ID so that using a function whose generation started before this ctor/dtor and hasn't finished
+  // yet is reported as a circular dependency. The global vars needed by such a function aren't all known yet, so we
+  // can't guarantee the right order. IDs of build sessions are positive, so negative ones won't conflict with them.
+  childSession.setBuildId(-this->funcNameIndex);
 
-    // Get initialization params, if any.
-    Core::Ast::Node *astTypeRef;
-    Core::Ast::Node *astParams = this->astHelper->getVarInitArgs(astVar, astTypeRef);
+  auto prevInnermostGlobalVarBeingDestructed = this->innermostGlobalVarBeingDestructed;
+  this->innermostGlobalVarBeingDestructed = dtor ? astVar : 0;
 
-    // Get the type of the variable.
-    TiObject *tgType;
-    Ast::Type *astType;
-    if (!generation->getGeneratedType(astTypeRef, &childSession, tgType, &astType)) {
-      result = false;
-      continue;
-    }
-
-    if (tgVar == 0) {
-      // Generate the global var if it's not generated yet. This can happen if we use a different
-      // session for the global constructors than the current session. This is needed when generating
-      // JIT code but still needing to run the constructors using the preprocess session in order to
-      // avoid cases where a global var is scheduled for initialization by the jit session but gets
-      // referenced by the preprocess session before that.
-      TioSharedPtr tgGlobalVar;
-      auto mangledName = this->getGlobalVarMangledName(astVar);
-      if (!childSession.getTg()->generateGlobalVariable(tgType, mangledName, 0, tgGlobalVar)) {
-        childSession.getEda()->setCodeGenFailed(astVar, true);
-        result = false;
-        continue;
-      }
-      childSession.getEda()->setCodeGenData(astVar, tgGlobalVar);
-      tgVar = tgGlobalVar.get();
-    }
-
-    // Init the var
-    TioSharedPtr tgVarRef;
-    if (!childSession.getTg()->generateVarReference(tgContext.get(), tgType, tgVar, tgVarRef)) {
-      result = false;
-      continue;
-    }
-    if (!varOpCallback(astType, tgVarRef.get(), astVar, astParams, &childSession)) {
-      result = false;
-      continue;
-    }
-  }
+  Bool result = this->generateGlobalVarOp(astVar, tgContext.get(), &childSession, varOpCallback);
 
   // Finalize the function, or abandon it if it failed, since a partially generated body can be invalid. Offline builds
   // keep the partial body since they are neither executed nor output when they fail.
@@ -1543,23 +1504,62 @@ Bool Generator::buildGlobalVarOpFunction(
   // Build the dependencies.
   if (!generation->buildDependencies(&childSession)) result = false;
 
-  // Mark all global vars as initilzied/terminated. A failed ctor won't be executed, so none of its vars get initialized
-  // and we'll mark them as failed to prevent code built later from using them.
-  for (Int i = 0; i < deps->getCount(); ++i) {
-    auto astVar = deps->get(i);
-    Int state = this->getGlobalVarState(session, astVar);
-    if (dtor) {
-      this->setGlobalVarState(session, astVar, (state & ~GlobalVarState::TERMINATING) | GlobalVarState::TERMINATED);
-    } else {
-      state = (state & ~GlobalVarState::INITIALIZING) | GlobalVarState::INITIALIZED;
-      if (!result && !session->isOfflineExecution()) state |= GlobalVarState::INITIALIZATION_FAILED;
-      this->setGlobalVarState(session, astVar, state);
-    }
+  this->innermostGlobalVarBeingDestructed = prevInnermostGlobalVarBeingDestructed;
+
+  // Mark the global var as initialized/terminated. A failed ctor won't be executed, so the var doesn't get initialized
+  // and we'll mark it as failed to prevent code built later from using it.
+  state = this->getGlobalVarState(session, astVar);
+  if (dtor) {
+    this->setGlobalVarState(session, astVar, (state & ~GlobalVarState::TERMINATING) | GlobalVarState::TERMINATED);
+  } else {
+    state = (state & ~GlobalVarState::INITIALIZING) | GlobalVarState::INITIALIZED;
+    if (!result && !session->isOfflineExecution()) state |= GlobalVarState::INITIALIZATION_FAILED;
+    this->setGlobalVarState(session, astVar, state);
   }
 
-  deps->clear();
-
   return result;
+}
+
+
+Bool Generator::generateGlobalVarOp(
+  Core::Ast::Node *astVar, TiObject *tgContext, Session *session,
+  std::function<Bool(
+    Spp::Ast::Type *varAstType, TiObject *tgVarRef, Core::Ast::Node *astNode,
+    Core::Ast::Node *astParams, Session *session
+  )> const &varOpCallback
+) {
+  auto generation = ti_cast<Generation>(this);
+  TiObject *tgVar = session->getEda()->tryGetCodeGenData<TiObject>(astVar);
+
+  // Get initialization params, if any.
+  Core::Ast::Node *astTypeRef;
+  Core::Ast::Node *astParams = this->astHelper->getVarInitArgs(astVar, astTypeRef);
+
+  // Get the type of the variable.
+  TiObject *tgType;
+  Ast::Type *astType;
+  if (!generation->getGeneratedType(astTypeRef, session, tgType, &astType)) return false;
+
+  if (tgVar == 0) {
+    // Generate the global var if it's not generated yet. This can happen if we use a different
+    // session for the global constructors than the current session. This is needed when generating
+    // JIT code but still needing to run the constructors using the preprocess session in order to
+    // avoid cases where a global var is scheduled for initialization by the jit session but gets
+    // referenced by the preprocess session before that.
+    TioSharedPtr tgGlobalVar;
+    auto mangledName = this->getGlobalVarMangledName(astVar);
+    if (!session->getTg()->generateGlobalVariable(tgType, mangledName, 0, tgGlobalVar)) {
+      session->getEda()->setCodeGenFailed(astVar, true);
+      return false;
+    }
+    session->getEda()->setCodeGenData(astVar, tgGlobalVar);
+    tgVar = tgGlobalVar.get();
+  }
+
+  // Init the var
+  TioSharedPtr tgVarRef;
+  if (!session->getTg()->generateVarReference(tgContext, tgType, tgVar, tgVarRef)) return false;
+  return varOpCallback(astType, tgVarRef.get(), astVar, astParams, session);
 }
 
 

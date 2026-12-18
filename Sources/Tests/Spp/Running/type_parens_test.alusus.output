@@ -21,3 +21,6 @@ C()
   type_parens_test.alusus (107,27)
 [0;31mERROR SPPA1008: Provided arguments do not match signature.[0m
   type_parens_test.alusus (108,27)
+C~terminate
+B~terminate
+A~terminate

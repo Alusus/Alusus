@@ -1,0 +1,14 @@
+Constructor using a function that is still being built:
+[0;31mERROR SPPG1041: Circular code generation encountered while generating function.[0m
+  global_var_circular_dependencies_test.alusus (27,28)
+  result: 0
+Destructor using a function that is still being built:
+[0;31mERROR SPPG1041: Circular code generation encountered while generating function.[0m
+  global_var_circular_dependencies_test.alusus (39,32)
+  result: 0
+Using the var ahead of the function:
+  result: 1
+Destructors using each other's var:
+[0;31mERROR SPPG1046: Circular global var destruction encountered.[0m
+  global_var_circular_dependencies_test.alusus (62,1)
+  result: 0

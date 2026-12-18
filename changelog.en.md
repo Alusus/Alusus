@@ -174,6 +174,11 @@
 * Fixed the order in which global variables are destructed in executables. They are now destructed in the reverse of
   the order they are initialized in, except that a variable used by another variable's destructor is destructed after
   it.
+* Global variables are now also destructed at the end of programs executed directly by the compiler. Previously they
+  were only destructed in executables.
+* The compiler now reports an error, instead of silently using a wrong order, when the destructors of two global
+  variables use each other's variable, or when the constructor or destructor of a global variable calls a function that
+  leads to the use of that same variable.
 
 ### Standard Libraries Updates
 

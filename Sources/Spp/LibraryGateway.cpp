@@ -115,6 +115,9 @@ void LibraryGateway::initialize(Main::RootManager *manager)
 
 void LibraryGateway::uninitialize(Main::RootManager *manager)
 {
+  // Destruct the program's global vars while everything they might need is still available.
+  this->buildManager->executeGlobalDestructors();
+
   // Unextend Seeker.
   SeekerExtension::unextend(manager->getSeeker());
   RootScopeHandlerExtension::unextend(manager->getRootScopeHandler());
