@@ -353,3 +353,14 @@ t.prop6 += 5;
 t.prop7 += 6;
 t.prop8 = 7;
 t.prop9 = 8;
+
+class TypeWithLocalization {
+    def a: Int;
+    localization ar ا: a;
+}
+func testTypeWithLocalization {
+    def q: TypeWithLocalization; q.a = 4;
+    def r: TypeWithLocalization; r = q;
+    Srl.Console.print("%d\n", r.a);
+}
+testTypeWithLocalization();
