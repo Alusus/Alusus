@@ -1,0 +1,9 @@
+static find
+15
+member find
+9
+6
+[0;31mERROR SPPA1008: Provided arguments do not match signature.[0m
+  this_custom_cast_test.alusus (69,10)
+[0;31mERROR SPPA1008: Provided arguments do not match signature.[0m
+  this_custom_cast_test.alusus (70,10)

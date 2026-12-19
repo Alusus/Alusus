@@ -172,7 +172,10 @@ TypeMatchStatus FunctionType::matchCall(Containing<Spp::Ast::Type> *types, Helpe
       for (Int i = 0; i < types->getElementCount(); ++i) {
         TypeMatchStatus status = this->matchNextArg(types->getElement(i), matchContext, helper);
         if (status <= TypeMatchStatus::EXPLICIT_CAST) return TypeMatchStatus::NONE;
-        else if (status < result) result = status;
+        // The `this` arg of a member function can't come from a custom caster, since the function would then bind to
+        // a temp object of a different type rather than the object that was passed.
+        if (i == 0 && this->isMember() && status == TypeMatchStatus::CUSTOM_CASTER) return TypeMatchStatus::NONE;
+        if (status < result) result = status;
       }
     }
     // Make sure there is no more needed args.
