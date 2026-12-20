@@ -36,6 +36,7 @@ void AstMgr::initBindingCaches()
     &this->buildAst_plain,
     &this->buildAst_shared,
     &this->getCurrentPreprocessOwner,
+    &this->preprocessElement,
     &this->preprocessTypeBody,
     &this->preprocessFunctionBody,
     &this->getCurrentPreprocessInsertionPosition,
@@ -71,6 +72,7 @@ void AstMgr::initBindings()
   this->buildAst_plain = &AstMgr::_buildAst_plain;
   this->buildAst_shared = &AstMgr::_buildAst_shared;
   this->getCurrentPreprocessOwner = &AstMgr::_getCurrentPreprocessOwner;
+  this->preprocessElement = &AstMgr::_preprocessElement;
   this->preprocessTypeBody = &AstMgr::_preprocessTypeBody;
   this->preprocessFunctionBody = &AstMgr::_preprocessFunctionBody;
   this->getCurrentPreprocessInsertionPosition = &AstMgr::_getCurrentPreprocessInsertionPosition;
@@ -108,6 +110,7 @@ void AstMgr::initializeRuntimePointers(CodeGen::GlobalItemRepo *globalItemRepo, 
   globalItemRepo->addItem(S("Spp_AstMgr_buildAst_plain"), (void*)&AstMgr::_buildAst_plain);
   globalItemRepo->addItem(S("Spp_AstMgr_buildAst_shared"), (void*)&AstMgr::_buildAst_shared);
   globalItemRepo->addItem(S("Spp_AstMgr_getCurrentPreprocessOwner"), (void*)&AstMgr::_getCurrentPreprocessOwner);
+  globalItemRepo->addItem(S("Spp_AstMgr_preprocessElement"), (void*)&AstMgr::_preprocessElement);
   globalItemRepo->addItem(S("Spp_AstMgr_preprocessTypeBody"), (void*)&AstMgr::_preprocessTypeBody);
   globalItemRepo->addItem(S("Spp_AstMgr_preprocessFunctionBody"), (void*)&AstMgr::_preprocessFunctionBody);
   globalItemRepo->addItem(
@@ -363,6 +366,15 @@ Core::Ast::Node* AstMgr::_getCurrentPreprocessOwner(TiObject *self)
 {
   PREPARE_SELF(astMgr, AstMgr);
   return astMgr->astProcessor->getCurrentPreprocessOwner();
+}
+
+
+Bool AstMgr::_preprocessElement(TiObject *self, Core::Ast::Node *element)
+{
+  PREPARE_SELF(astMgr, AstMgr);
+  auto result = astMgr->astProcessor->process(element);
+  astMgr->rootManager->flushNotices();
+  return result;
 }
 
 

@@ -1,0 +1,46 @@
+import "Srl/Console";
+import "Srl/String";
+import "Srl/Array";
+import "compiler";
+use Srl;
+use Core.Basic;
+use Core.Ast;
+
+// Tests checking several functions that use a failed type in one Spp.buildMgr.checkElements session. The type's
+// failure is reported once, and later functions stop at the failed type instead of using its partially generated
+// data, which used to report false circular generation errors and crash while destructing its members.
+
+class Failing {
+    preprocess { undefinedThing(); }
+    var x: Int;
+}
+
+class Container {
+    var failing: Failing;
+    var name: String;
+    var y: Int;
+}
+
+func f1 { var c: Container; c.y = 1; }
+func f2 { var c: Container; c.y = 2; }
+func f3 { var c: Container; c.y = 3; }
+
+func onNotice (notice: ref[Core.Notices.Notice]) {
+    var locations: Array[SourceLocationInfo] = notice.getSourceLocations();
+    Console.print("  listener: %s", notice.getCode().buf);
+    if locations.getLength() > 0 Console.print(" at (%i,%i)", locations(0).line, locations(0).column);
+    Console.print("\n");
+}
+
+func check {
+    var elements: Array[ref[Node]];
+    elements.add(f1~ast);
+    elements.add(f2~ast);
+    elements.add(f3~ast);
+    Core.addNoticeListener(onNotice~ptr);
+    var result: Bool = Spp.buildMgr.checkElements(elements);
+    Core.removeNoticeListener(onNotice~ptr);
+    Console.print("check result: %i\n", result~cast[Int]);
+}
+
+check();

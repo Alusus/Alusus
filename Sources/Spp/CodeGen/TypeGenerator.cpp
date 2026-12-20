@@ -566,11 +566,11 @@ Bool TypeGenerator::_generateUserTypeAutoConstructor(
     }
   }
 
-  // Finish the function. If it failed, its partial body, which can be invalid, is abandoned rather than finished, and
-  // the type is marked as failed to prevent code built later from using it, since code built after build errors still
-  // runs.
+  // Finish the function. If it failed, its partial body, which can be invalid, is abandoned rather than finished
+  // (except in offline builds, which keep it for inspection), and the type is marked as failed to prevent code built
+  // later from using it, since code built after build errors still runs.
   auto markFailures = typeGenerator->shouldMarkFailures(session);
-  if (!result && markFailures) {
+  if (!result && typeGenerator->shouldAbandonFailedBodies(session)) {
     childSession.getTg()->abandonFunctionBody(tgFunc.get());
   } else if (!childSession.getTg()->finishFunctionBody(tgFunc.get(), tgFuncType.get(), &args, tgContext.get())) {
     throw EXCEPTION(GenericException, S("Failed to finalize function body for type constructor."));
@@ -673,11 +673,11 @@ Bool TypeGenerator::_generateUserTypeAutoDestructor(
     }
   }
 
-  // Finish the function. If it failed, its partial body, which can be invalid, is abandoned rather than finished, and
-  // the type is marked as failed to prevent code built later from using it, since code built after build errors still
-  // runs.
+  // Finish the function. If it failed, its partial body, which can be invalid, is abandoned rather than finished
+  // (except in offline builds, which keep it for inspection), and the type is marked as failed to prevent code built
+  // later from using it, since code built after build errors still runs.
   auto markFailures = typeGenerator->shouldMarkFailures(session);
-  if (!result && markFailures) {
+  if (!result && typeGenerator->shouldAbandonFailedBodies(session)) {
     childSession.getTg()->abandonFunctionBody(tgFunc.get());
   } else if (!childSession.getTg()->finishFunctionBody(tgFunc.get(), tgFuncType.get(), &args, tgContext.get())) {
     throw EXCEPTION(GenericException, S("Failed to finalize function body for type destructor."));

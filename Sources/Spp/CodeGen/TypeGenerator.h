@@ -108,10 +108,16 @@ class TypeGenerator : public TiObject, public DynamicBinding, public DynamicInte
 
   private: Bool validateFloatType(Spp::Ast::FloatType *astType);
 
-  /// Whether to mark failed types as failed. Offline builds are neither executed nor output when they fail, so they
-  /// keep the partially generated data for inspecting the partial IR, and AST computation only sessions don't
-  /// generate anything.
+  /// Whether to mark failed types as failed, so that code built later stops at them instead of using their partially
+  /// generated data. AST computation only sessions don't generate anything, so they have nothing to mark.
   private: Bool shouldMarkFailures(Session *session)
+  {
+    return !session->isAstComputationOnly();
+  }
+
+  /// Whether to abandon the partial bodies of failed auto constructors and destructors. Offline builds are neither
+  /// executed nor output when they fail, so they keep the partial bodies for inspecting the partial IR.
+  private: Bool shouldAbandonFailedBodies(Session *session)
   {
     return !session->isOfflineExecution() && !session->isAstComputationOnly();
   }

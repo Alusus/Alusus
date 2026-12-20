@@ -1,0 +1,40 @@
+import "Srl/Console";
+import "Srl/String";
+import "Srl/Array";
+import "compiler";
+use Srl;
+use Core.Basic;
+use Core.Ast;
+
+// Tests Spp.astMgr.preprocessElement before Spp.buildMgr.checkElements. Root code is normally preprocessed when a root
+// statement runs, so the helper is imported and checked within a single root statement, leaving no later root
+// statement to preprocess it. Without the preprocessElement call, the check reports false errors for the helper's
+// unexpanded macro calls.
+
+func onNotice (notice: ref[Core.Notices.Notice]) {
+    var locations: Array[SourceLocationInfo] = notice.getSourceLocations();
+    Console.print("  listener: %s", notice.getCode().buf);
+    if locations.getLength() > 0 Console.print(" at (%i,%i)", locations(0).line, locations(0).column);
+    Console.print("\n");
+}
+
+func run {
+    Core.importFile("preprocess_element_helper-ignore");
+
+    var result: Bool = Spp.astMgr.preprocessElement(Root~ast);
+    Console.print("preprocess result: %i\n", result~cast[Int]);
+
+    var elements: Array[ref[Node]] = Spp.astMgr.findElements(
+        (ast PreprocessHelper),
+        Root~ast,
+        Spp.SeekerFlags.SKIP_OWNERS | Spp.SeekerFlags.SKIP_USES | Spp.SeekerFlags.SKIP_CHILDREN
+    );
+    Console.print("found %i element(s)\n", elements.getLength());
+
+    Core.addNoticeListener(onNotice~ptr);
+    result = Spp.buildMgr.checkElements(elements);
+    Core.removeNoticeListener(onNotice~ptr);
+    Console.print("check result: %i\n", result~cast[Int]);
+}
+
+run();

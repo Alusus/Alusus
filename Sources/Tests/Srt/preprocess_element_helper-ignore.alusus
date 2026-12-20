@@ -1,0 +1,14 @@
+// Imported by preprocess_element_test.alusus from inside a function. This file has only definitions, so importing it
+// doesn't preprocess it, and the macro calls below stay unexpanded until Spp.astMgr.preprocessElement is called.
+
+macro defineGetter [name, value] {
+    func name (): Int { return value; }
+}
+
+module PreprocessHelper {
+    var dir: Srl.String = getThisSourceDirectory[];
+    defineGetter[getSeven, 7];
+    func useGetter {
+        var i: Int = getSeven();
+    }
+}

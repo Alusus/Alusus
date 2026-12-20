@@ -270,6 +270,12 @@
         @expname[Spp_AstMgr_getCurrentPreprocessOwner]
         handler this.getCurrentPreprocessOwner(): ref[Node];
 
+        // Expands macros, runs preprocess statements and applies merges in the given element's tree. Root code is
+        // normally preprocessed when a root statement runs, so code loaded with no root statement after it, or under
+        // a root execution filter, may need this before it's built offline (checkElements).
+        @expname[Spp_AstMgr_preprocessElement]
+        handler this.preprocessElement(element: ref[Node]) => Word[1];
+
         // Type and function bodies are normally preprocessed only when they get built. These functions preprocess
         // them right away, which tools that inspect the AST without building it need. They do nothing for a body
         // that's already preprocessed.
