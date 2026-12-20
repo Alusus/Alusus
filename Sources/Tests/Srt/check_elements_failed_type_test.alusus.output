@@ -1,0 +1,13 @@
+[0;31mERROR SPPA1007: Unknown symbol.[0m
+  check_elements_failed_type_test.alusus (14,18)
+  listener: SPPA1007 at (14,18)
+[0;31mERROR SPPG1024: Trying to access a variable before it's initialized.[0m
+  check_elements_failed_type_test.alusus (24,29)
+  listener: SPPG1024 at (24,29)
+[0;31mERROR SPPG1024: Trying to access a variable before it's initialized.[0m
+  check_elements_failed_type_test.alusus (25,29)
+  listener: SPPG1024 at (25,29)
+[0;31mERROR SPPG1024: Trying to access a variable before it's initialized.[0m
+  check_elements_failed_type_test.alusus (26,29)
+  listener: SPPG1024 at (26,29)
+check result: 0

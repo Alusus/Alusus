@@ -987,12 +987,14 @@ Bool Generator::_generateMemberVarDestruction(
   PREPARE_SELF(generator, Generator);
   PREPARE_SELF(generation, Generation);
 
-  // Get the member generated value and type.
-  auto tgMemberVar = session->getEda()->getCodeGenData<TiObject>(astMemberNode);
+  // Get the member generated value and type. The member can be missing its generated data if its type failed to
+  // generate, in which case the error was already reported.
   auto astMemberType = Ast::getAstType(astMemberNode);
   if (astMemberType->getDestructionMethod(generator->getAstHelper()) == Ast::TypeInitMethod::NONE) {
     return true;
   }
+  auto tgMemberVar = session->getEda()->tryGetCodeGenData<TiObject>(astMemberNode);
+  if (tgMemberVar == 0) return false;
   TiObject *tgMemberType;
   if (!generation->getGeneratedType(astMemberType, session, tgMemberType, 0)) return false;
 

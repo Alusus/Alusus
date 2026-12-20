@@ -68,6 +68,7 @@
         ترجمة ar أدرج_شبم: dumpAst؛
         ترجمة ar هات_صنف_السند_ل: getReferenceTypeFor؛
         ترجمة ar حاول_جلب_صنف_المحتوى_العميق: tryGetDeepReferenceContentType؛
+        ترجمة ar مهد_عنصرا: preprocessElement؛
         ترجمة ar مهد_متن_صنف: preprocessTypeBody؛
         ترجمة ar مهد_متن_دالة: preprocessFunctionBody؛
         ترجمة ar احشر_عمليات_النسخ: insertCopyHandlers؛

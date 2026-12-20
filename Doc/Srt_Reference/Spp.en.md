@@ -86,6 +86,13 @@ gets built, which never happens if the program isn't executed.
 All the elements are built in a single session, so their shared dependencies are only built once. The build is discarded
 afterwards, so the elements can still be built and run normally later.
 
+The bodies of functions and types are preprocessed when they get built, as in a normal build, but the code outside
+those bodies isn't. That code, like module level definitions and macro calls, is normally preprocessed (macros
+expanded, `preprocess` statements run and merges applied) when a root statement after it runs. So code loaded under a
+root execution filter, or loaded with no root statement after it, should be preprocessed with
+[preprocessElement](#preprocesselement) first. Preprocessing the root once after loading is enough for any number of
+`checkElements` calls.
+
 The function returns 1 if all the elements were built successfully, 0 otherwise.
 
 ```
@@ -706,6 +713,29 @@ handler this.getCurrentPreprocessOwner(): ref[Core.Ast.Node];
 ```
 
 Returns a reference to the AST element that owns the currenly running preprocessing expression.
+
+#### preprocessElement
+
+```
+handler this.preprocessElement(element: ref[Core.Ast.Node]) => Bool;
+```
+
+Preprocesses the given element right away: expands the macros, runs the `preprocess` statements and applies the merges
+in its tree. It doesn't preprocess the bodies of the types and functions in that tree, which are preprocessed when they
+get built, or by calling `preprocessTypeBody` and `preprocessFunctionBody`. Calling it again on an element that's
+already preprocessed is harmless.
+
+Root code is normally preprocessed when a root statement runs, so tools that load code without running it, like a
+language server, may need to call this function before inspecting or checking the loaded code, for example before
+calling `checkElements`.
+
+The function returns 1 on success, or 0 if an error occurred during preprocessing.
+
+```
+  Core.setRootExecutionFilter(skipProjectElements~ptr);
+  Core.importFile("my_project/main.alusus");
+  Spp.astMgr.preprocessElement(Root~ast);
+```
 
 #### preprocessTypeBody
 
