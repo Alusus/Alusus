@@ -1,0 +1,74 @@
+import "Srl/Console.alusus";
+use Srl;
+
+// The `this` arg of a member function can't be produced by a custom caster, since the function would then bind to a
+// temp object rather than the object that was passed.
+
+class Text {
+    var v: Int;
+
+    handler this~init() {
+        this.v = 0;
+    }
+    handler this~init(ref[Text]) {
+        this.v = value.v;
+    }
+
+    handler this~cast[Int] return this.v;
+
+    // Member and static overloads with the same name.
+    handler this.find(n: Int): Int {
+        Console.print("member find\n");
+        return this.v + n;
+    }
+    func find(a: Int, b: Int): Int {
+        Console.print("static find\n");
+        return a * b;
+    }
+
+    handler this.add(n: Int) {
+        this.v += n;
+    }
+
+    @member func get(this: ref[this_type]): Int {
+        return this.v;
+    }
+}
+
+class Number {
+    var v: Int;
+    handler this~cast[Text] {
+        var t: Text;
+        t.v = this.v;
+        return t;
+    }
+}
+
+func test {
+    var n: Number;
+    n.v = 3;
+    var t: Text;
+    t.v = 5;
+
+    // Casting `n` to Text would make the member overload the better match (Number -> Text is a single caster while
+    // Number -> Text -> Int for the static overload is a chain), but `this` can't be custom casted, so the static
+    // overload is picked.
+    Console.print("%d\n", Text.find(n, t));
+
+    // A `this` of the right type still works through the scope.
+    Console.print("%d\n", Text.find(t, 4));
+    Text.add(t, 1);
+    Console.print("%d\n", Text.get(t));
+}
+
+func testNoMatch {
+    var n: Number;
+    n.v = 3;
+
+    // No match: the only candidates need `this` to be custom casted.
+    Text.add(n, 1);
+    Text.get(n);
+}
+
+test();
+testNoMatch();
