@@ -104,6 +104,16 @@ class TypeGenerator : public TiObject, public DynamicBinding, public DynamicInte
 
   private: Bool prepareType(Spp::Ast::Type *astType);
 
+  private: Bool prepareType(Spp::Ast::Type *astType, PlainList<Spp::Ast::Type> *visitedTypes, Bool &complete);
+
+  private: Bool prepareTypeOf(
+    Core::Ast::Node *ref, Spp::Ast::Type *astType, PlainList<Spp::Ast::Type> *visitedTypes, Bool &complete
+  );
+
+  private: Bool prepareInjectedTypes(
+    Spp::Ast::UserType *astType, PlainList<Spp::Ast::Type> *visitedTypes, Bool &complete
+  );
+
   private: Bool validateIntegerType(Spp::Ast::IntegerType *astType);
 
   private: Bool validateFloatType(Spp::Ast::FloatType *astType);
