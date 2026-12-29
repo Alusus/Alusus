@@ -1,0 +1,40 @@
+import "Srl/Console";
+use Srl;
+
+// Calling functions that have invalid arg types should report the errors at the definitions of these args, without
+// preventing valid code after them from running.
+
+func valid(a: Int) { Console.print("valid: %d\n", a) }
+
+func direct(a: Float[33]) {}
+func pointer(a: ptr[Float[34]]) {}
+func functionPointer(a: ptr[func (x: Float[35])]) {}
+func secondArg(a: Int, b: Float[36]) {}
+func argPack(a: ...Float[37]) {}
+func integer(a: Int[33]) {}
+
+class Obj {
+    def x: Int;
+    handler this~init() {}
+    handler this.method(a: Float[38]) {}
+}
+
+func insideFunction {
+    valid(100);
+    direct(0);
+}
+
+valid(1);
+direct(0);
+direct(0); // The error is only reported once.
+valid(2);
+pointer(0);
+functionPointer(0);
+secondArg(0, 0);
+argPack(0, 0);
+integer(0);
+valid(3);
+insideFunction();
+def obj: Obj;
+obj.method(0);
+valid(4);

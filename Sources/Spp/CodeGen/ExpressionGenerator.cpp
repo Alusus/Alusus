@@ -2915,12 +2915,19 @@ Bool ExpressionGenerator::_prepareFunctionParams(
     if (context.type != 0) {
       GenResult castedVal;
       if (!session->isAstComputationOnly()) {
+        // Generate the arg's type using its reference, rather than leaving it to the cast, so that errors in the type are
+        // reported at the arg's definition.
+        auto argTypeRef = calleeType->getArgTypes()->getElement(context.index);
+        if (argTypeRef->isDerivedFrom<Ast::ArgPack>()) {
+          argTypeRef = static_cast<Ast::ArgPack*>(argTypeRef)->getArgType().get();
+        }
+        TiObject *tgArgType;
+        if (!g->getGeneratedType(argTypeRef, session, tgArgType, 0)) return false;
+
         if (!g->generateCast(
           session, srcType, context.type, paramAstNodes->getElement(i),
           paramTgVals->getElement(i), false, castedVal
-        )) {
-          throw EXCEPTION(GenericException, S("Casting unexpectedly failed."));
-        };
+        )) return false;
       }
       paramTgVals->set(i, castedVal.targetData);
     } else {
