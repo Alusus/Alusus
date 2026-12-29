@@ -1,0 +1,19 @@
+valid: 1
+[0;31mERROR SPPG1003: Invalid float bit count. Bit count should be either 32 or 64.[0m
+  invalid_arg_types_test.alusus (9,16)
+valid: 2
+[0;31mERROR SPPG1003: Invalid float bit count. Bit count should be either 32 or 64.[0m
+  invalid_arg_types_test.alusus (10,17)
+[0;31mERROR SPPG1003: Invalid float bit count. Bit count should be either 32 or 64.[0m
+  - invalid_arg_types_test.alusus (11,38)
+    invalid_arg_types_test.alusus (11,25)
+[0;31mERROR SPPG1003: Invalid float bit count. Bit count should be either 32 or 64.[0m
+  invalid_arg_types_test.alusus (12,27)
+[0;31mERROR SPPG1003: Invalid float bit count. Bit count should be either 32 or 64.[0m
+  invalid_arg_types_test.alusus (13,20)
+[0;31mERROR SPPG1004: Invalid integer bit count.[0m
+  invalid_arg_types_test.alusus (14,17)
+valid: 3
+[0;31mERROR SPPG1003: Invalid float bit count. Bit count should be either 32 or 64.[0m
+  invalid_arg_types_test.alusus (19,28)
+valid: 4
