@@ -1,0 +1,195 @@
+import "Srl/Console";
+import "Srl/String";
+import "Srl/Map";
+import "Srl/refs";
+import "compiler";
+use Srl;
+
+// Members added by preprocess statements must be found through injections even if nothing has built the types holding
+// them yet. The `[Int]` in the calls below makes the compiler compute the type of what's before it while looking for a
+// macro, which happens while preprocessing the function's body, before anything in it is built. Each case uses its own
+// types, so that no case prepares the types for another.
+
+class Generated [name: string, id: integer] {
+    handler this~init() {}
+    preprocess {
+        Spp.astMgr.insertAst(
+            (ast def memberName: Int),
+            Map[String, ref[Core.Ast.Node]]().set(String("memberName"), Core.Ast.Identifier(name))
+        );
+    }
+}
+
+class Result {
+    def value: Int;
+    handler this~init(v: Int) { this.value = v }
+    handler this~init(r: ref[Result]) { this.value = r.value }
+    handler [T: type] this.get(): T { return this.value }
+}
+
+func wrap(v: Int): Result { return Result(v) }
+
+// Through a reference, like SRef's injection.
+class RefHolder { @injection def obj: ref[Generated["a", 1]] }
+func testRef(holder: ref[RefHolder]): Int { return wrap(holder.a).get[Int]() }
+
+// Through an SRef held in another object.
+class SRefHolder { def current: SRef[Generated["b", 2]] }
+func testSRef(holder: ref[SRefHolder]): Int { return wrap(holder.current.b).get[Int]() }
+
+// Through more than one level of injections.
+class Level2 { @injection def obj: ref[Generated["c", 3]] }
+class Level1 { @injection def level2: ref[Level2] }
+func testLevels(holder: ref[Level1]): Int { return wrap(holder.c).get[Int]() }
+
+// Through an injected read property.
+class PropertyHolder {
+    def target: ptr;
+    @injection handler this.prop: ref[Generated["d", 4]] {
+        return this.target~cast[ptr[Generated["d", 4]]]~cnt;
+    }
+}
+func testProperty(holder: ref[PropertyHolder]): Int { return wrap(holder.d).get[Int]() }
+
+// Through an injected read property of a type that was built before, in code that doesn't need its type computed early.
+class BuiltPropertyHolder {
+    def target: ptr;
+    @injection handler this.prop: ref[Generated["g", 6]] {
+        return this.target~cast[ptr[Generated["g", 6]]]~cnt;
+    }
+}
+func buildPropertyHolder { def holder: BuiltPropertyHolder; holder.target = 0; }
+func testBuiltProperty(holder: ref[BuiltPropertyHolder]): Int { return holder.g }
+
+// Circular injections.
+class Circular1 { @injection def circular2: ref[Circular2] }
+class Circular2 {
+    @injection def circular1: ref[Circular1];
+    @injection def obj: ref[Generated["e", 5]];
+}
+func testCircular(holder: ref[Circular1]): Int { return wrap(holder.e).get[Int]() }
+
+// Computing the type of an expression that reaches a type while that type is being preprocessed isn't an error, and
+// the type's members are found later.
+class Reentrant {
+    handler this~init() {}
+    def plain: Int;
+    preprocess {
+        def type: ref[Core.Ast.Node](nullRef[Core.Ast.Node]);
+        def isValue: Bool;
+        Spp.astMgr.computeResultType(
+            reentrantHolder~ast, type, isValue
+        );
+        Spp.astMgr.insertAst((ast def f: Int));
+    }
+}
+class ReentrantHolder { @injection def obj: ref[Reentrant] }
+def reentrantHolder: ReentrantHolder;
+func testReentrant(holder: ref[ReentrantHolder]): Int { return wrap(holder.f).get[Int]() }
+func prepareReentrant { def r: Reentrant; r.plain = 1; }
+
+// A preprocess statement that uses a type while that type is only partially prepared. When `PartialFirst` is
+// preprocessed as part of preparing `Partial`, the type of `second` isn't prepared yet.
+class PartialFirst {
+    handler this~init() {}
+    preprocess {
+        def probe: partialHolder.h~type;
+        Spp.astMgr.insertAst((ast def first: Int));
+    }
+}
+class Partial {
+    @injection def first: ref[PartialFirst];
+    @injection def second: ref[Generated["h", 7]];
+}
+def partialHolder: Partial;
+func testPartial(holder: ref[Partial]): Int { return wrap(holder.h).get[Int]() }
+
+func setupRef(): Int {
+    def holder: RefHolder;
+    def obj: Generated["a", 1];
+    obj.a = 1;
+    holder.obj~no_deref = obj;
+    return testRef(holder);
+}
+
+func setupSRef(): Int {
+    def holder: SRefHolder;
+    holder.current.construct();
+    holder.current.obj.b = 2;
+    return testSRef(holder);
+}
+
+func setupLevels(): Int {
+    def level1: Level1;
+    def level2: Level2;
+    def obj: Generated["c", 3];
+    obj.c = 3;
+    level2.obj~no_deref = obj;
+    level1.level2~no_deref = level2;
+    return testLevels(level1);
+}
+
+func setupProperty(): Int {
+    def holder: PropertyHolder;
+    def obj: Generated["d", 4];
+    obj.d = 4;
+    holder.target = obj~ptr;
+    return testProperty(holder);
+}
+
+func setBuiltProperty(holder: ref[BuiltPropertyHolder]) { holder.g = 7; }
+func setupBuiltProperty(): Int {
+    def holder: BuiltPropertyHolder;
+    def value: Int;
+    holder.target = value~ptr;
+    setBuiltProperty(holder);
+    return testBuiltProperty(holder);
+}
+
+func setupCircular(): Int {
+    def circular1: Circular1;
+    def circular2: Circular2;
+    def obj: Generated["e", 5];
+    obj.e = 5;
+    circular2.obj~no_deref = obj;
+    circular2.circular1~no_deref = circular1;
+    circular1.circular2~no_deref = circular2;
+    return testCircular(circular1);
+}
+
+func setupReentrant(): Int {
+    def holder: ReentrantHolder;
+    def obj: Reentrant;
+    obj.f = 6;
+    holder.obj~no_deref = obj;
+    return testReentrant(holder);
+}
+
+func setupPartial(): Int {
+    def holder: Partial;
+    def obj: Generated["h", 7];
+    obj.h = 8;
+    holder.second~no_deref = obj;
+    return testPartial(holder);
+}
+
+// Preprocess the bodies of the functions that use the injections before anything else.
+preprocess {
+    Spp.astMgr.preprocessFunctionBody(testRef~ast~cast[ref[Spp.Ast.Function]]);
+    Spp.astMgr.preprocessFunctionBody(testSRef~ast~cast[ref[Spp.Ast.Function]]);
+    Spp.astMgr.preprocessFunctionBody(testLevels~ast~cast[ref[Spp.Ast.Function]]);
+    Spp.astMgr.preprocessFunctionBody(testProperty~ast~cast[ref[Spp.Ast.Function]]);
+    Spp.astMgr.preprocessFunctionBody(testCircular~ast~cast[ref[Spp.Ast.Function]]);
+    Spp.astMgr.preprocessFunctionBody(testPartial~ast~cast[ref[Spp.Ast.Function]]);
+}
+prepareReentrant();
+buildPropertyHolder();
+
+Console.print("ref: %d\n", setupRef());
+Console.print("SRef: %d\n", setupSRef());
+Console.print("levels: %d\n", setupLevels());
+Console.print("property: %d\n", setupProperty());
+Console.print("built property: %d\n", setupBuiltProperty());
+Console.print("circular: %d\n", setupCircular());
+Console.print("reentrant: %d\n", setupReentrant());
+Console.print("partial: %d\n", setupPartial());

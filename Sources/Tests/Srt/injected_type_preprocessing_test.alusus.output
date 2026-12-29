@@ -1,0 +1,8 @@
+ref: 1
+SRef: 2
+levels: 3
+property: 4
+built property: 7
+circular: 5
+reentrant: 6
+partial: 8

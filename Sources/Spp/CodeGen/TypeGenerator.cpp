@@ -109,7 +109,18 @@ Bool TypeGenerator::_getGeneratedType(Core::Ast::Node *ref, Generation *g, Sessi
   if (sourceLocation != 0) {
     this->astHelper->getNoticeStore()->pushPrefixSourceLocation(sourceLocation);
   }
-  Bool result = session->isAstComputationOnly() ? this->prepareType(type) : this->generateType(type, g, session);
+  Bool result;
+  if (session->isAstComputationOnly()) {
+    result = this->prepareType(type);
+  } else if (session->getEda()->didCodeGenFail(type)) {
+    result = false;
+  } else {
+    // Generating a type doesn't cover the types reached through its injected read properties, since they aren't part of
+    // its structure, so we need to prepare the type first.
+    result = this->prepareType(type);
+    if (result) result = this->generateType(type, g, session);
+    else if (this->shouldMarkFailures(session)) session->getEda()->setCodeGenFailed(type, true);
+  }
   if (shouldPushSl && sourceLocation != 0) {
     this->astHelper->getNoticeStore()->popPrefixSourceLocation();
   }
@@ -118,24 +129,57 @@ Bool TypeGenerator::_getGeneratedType(Core::Ast::Node *ref, Generation *g, Sessi
 }
 
 
-/// Prepares a type for use in an AST computation only session by running the AST processing that generating the type
-/// would otherwise trigger, without generating anything in the target.
+/// Prepares a type for looking up its members, without generating anything in the target, by running the AST processing
+/// of the type and of the types that its members can be reached through. AST computation only sessions use this instead
+/// of generating the type.
+///
+/// For user types, this method prepares the type along with any other type that is injected into it, and it handles the
+/// preparation of this type along with the injected types as a cluster that is only marked as prepared once the entire
+/// cluster is prepared. It's treated as a cluster to avoid cases of circular dependencies that would otherwise result
+/// in usage of incomplete types.
 Bool TypeGenerator::prepareType(Spp::Ast::Type *astType)
 {
   if (isTypePrepared(astType)) return true;
 
+  PlainList<Spp::Ast::Type> visitedTypes;
+  Bool inProgress = false;
+  if (!this->prepareType(astType, &visitedTypes, inProgress)) return false;
+  if (!inProgress) {
+    for (Int i = 0; i < visitedTypes.getCount(); ++i) setTypePrepared(visitedTypes.getElement(i), true);
+  }
+  return true;
+}
+
+
+/// @param visitedTypes The types visited so far. Prevents infinite recursion in case of circular injections. We can't
+///                     use the TypePrepared flag for this because `preprocess` statements that run during preparation
+///                     would then skip types that are only partially prepared.
+/// @param inProgress Set to true if a type was skipped because its body is still being processed, in which case the
+///                   cluster shouldn't be marked as prepared just yet, because we don't want to mark any type within
+///                   the cluster as complete until the entire cluster is complete.
+Bool TypeGenerator::prepareType(
+  Spp::Ast::Type *astType, PlainList<Spp::Ast::Type> *visitedTypes, Bool &inProgress
+) {
+  if (isTypePrepared(astType)) return true;
+  for (Int i = 0; i < visitedTypes->getCount(); ++i) {
+    if (visitedTypes->getElement(i) == astType) return true;
+  }
+  visitedTypes->add(astType);
+
   Bool result = true;
   if (astType->isDerivedFrom<Spp::Ast::UserType>()) {
-    result = this->astProcessor->processTypeBody(static_cast<Spp::Ast::UserType*>(astType));
+    auto userType = static_cast<Spp::Ast::UserType*>(astType);
+    result = this->astProcessor->processTypeBody(userType) &&
+      this->prepareInjectedTypes(userType, visitedTypes, inProgress);
   } else if (astType->isDerivedFrom<Spp::Ast::PointerType>()) {
     auto contentType = static_cast<Spp::Ast::PointerType*>(astType)->getContentType(this->astHelper);
-    result = contentType == 0 || this->prepareType(contentType);
+    result = contentType == 0 || this->prepareType(contentType, visitedTypes, inProgress);
   } else if (astType->isDerivedFrom<Spp::Ast::ReferenceType>()) {
     auto contentType = static_cast<Spp::Ast::ReferenceType*>(astType)->getContentType(this->astHelper);
-    result = contentType == 0 || this->prepareType(contentType);
+    result = contentType == 0 || this->prepareType(contentType, visitedTypes, inProgress);
   } else if (astType->isDerivedFrom<Spp::Ast::ArrayType>()) {
     auto contentType = static_cast<Spp::Ast::ArrayType*>(astType)->getContentType(this->astHelper);
-    result = contentType == 0 || this->prepareType(contentType);
+    result = contentType == 0 || this->prepareType(contentType, visitedTypes, inProgress);
   } else if (astType->isDerivedFrom<Spp::Ast::FunctionType>()) {
     auto funcType = static_cast<Spp::Ast::FunctionType*>(astType);
     auto astArgs = funcType->getArgTypes().get();
@@ -144,17 +188,82 @@ Bool TypeGenerator::prepareType(Spp::Ast::Type *astType)
       auto argType = astArgs->getElement(i);
       if (argType->isDerivedFrom<Ast::ArgPack>()) break;
       auto argAstType = this->astHelper->traceType(argType);
-      if (argAstType == 0 || !this->prepareType(argAstType)) result = false;
+      if (argAstType == 0 || !this->prepareTypeOf(argType, argAstType, visitedTypes, inProgress)) result = false;
     }
     auto retType = funcType->traceRetType(this->astHelper);
-    if (retType == 0 || !this->prepareType(retType)) result = false;
+    if (retType == 0 || !this->prepareTypeOf(funcType->getRetType().get(), retType, visitedTypes, inProgress)) result = false;
   } else if (astType->isDerivedFrom<Spp::Ast::IntegerType>()) {
     result = this->validateIntegerType(static_cast<Spp::Ast::IntegerType*>(astType));
   } else if (astType->isDerivedFrom<Spp::Ast::FloatType>()) {
     result = this->validateFloatType(static_cast<Spp::Ast::FloatType*>(astType));
   }
 
-  if (result) setTypePrepared(astType, true);
+  return result;
+}
+
+
+/// Prepares a type that was traced from the given reference, adding the reference's location to any notices.
+/// @param ref The reference, or 0 if there isn't one, like for functions with no return type.
+Bool TypeGenerator::prepareTypeOf(
+  Core::Ast::Node *ref, Spp::Ast::Type *astType, PlainList<Spp::Ast::Type> *visitedTypes, Bool &inProgress
+) {
+  Core::Ast::SourceLocation *sourceLocation =
+    ref != 0 && !ref->isDerivedFrom<Spp::Ast::Type>() ? Core::Ast::findOwnSourceLocation(ref).get() : 0;
+  if (sourceLocation != 0) this->astHelper->getNoticeStore()->pushPrefixSourceLocation(sourceLocation);
+  Bool result = this->prepareType(astType, visitedTypes, inProgress);
+  if (sourceLocation != 0) this->astHelper->getNoticeStore()->popPrefixSourceLocation();
+  return result;
+}
+
+
+/// Prepares the types that looking up a member of the given type can reach through injections. Those lookups don't
+/// evaluate the injected definitions as expressions, so nothing else prepares their types, and members added by
+/// `preprocess` statements in these types wouldn't be found.
+Bool TypeGenerator::prepareInjectedTypes(
+  Spp::Ast::UserType *astType, PlainList<Spp::Ast::Type> *visitedTypes, Bool &inProgress
+) {
+  auto body = astType->getBody().get();
+  if (body == 0) return true;
+
+  Bool result = true;
+  for (Int i = 0; i < body->getInjectionCount(); ++i) {
+    auto def = ti_cast<Core::Ast::Definition>(body->getInjection(i));
+    if (def == 0) continue;
+    auto subject = def->getSubject().get();
+    if (subject == 0) continue;
+
+    Ast::Type *type;
+    if (subject->isDerivedFrom<Ast::Function>()) {
+      // An injected read property.
+      type = static_cast<Ast::Function*>(subject)->getType()->traceRetType(this->astHelper);
+    } else if (this->astHelper->isVariable(subject)) {
+      type = this->astHelper->traceType(subject);
+      if (type != 0 && Ast::isReadPropertyDef(def)) {
+        // An injected read property held in a function pointer.
+        auto funcType = this->astHelper->tryGetPointerContentType<Ast::FunctionType>(
+          this->astHelper->tryGetDeepReferenceContentType(type)
+        );
+        if (funcType == 0) continue;
+        type = funcType->traceRetType(this->astHelper);
+      }
+    } else {
+      continue;
+    }
+    if (type == 0) {
+      result = false;
+      continue;
+    }
+
+    auto userType = ti_cast<Ast::UserType>(this->astHelper->tryGetDeepReferenceContentType(type));
+    if (userType == 0) continue;
+    auto userTypeBody = userType->getBody().get();
+    if (userTypeBody != 0 && getAstProcessingState(userTypeBody) == AstProcessingState::PROCESSING) {
+      // We are being called while preprocessing that type. This isn't an error since the lookup may not need it.
+      inProgress = true;
+      continue;
+    }
+    if (!this->prepareTypeOf(subject, userType, visitedTypes, inProgress)) result = false;
+  }
   return result;
 }
 
@@ -248,11 +357,9 @@ Bool TypeGenerator::_generateType(TiObject *self, Spp::Ast::Type *astType, Gener
     result = false;
   }
 
-  // Generating a type covers everything preparing it does, so AST computation only sessions can skip it.
-  if (result) setTypePrepared(astType, true);
   // A failed type can still end up with generated data, like a user type with some of its members missing, so we'll
   // mark it as failed to prevent code built later from using it, since code built after build errors still runs.
-  else if (typeGenerator->shouldMarkFailures(session)) session->getEda()->setCodeGenFailed(astType, true);
+  if (!result && typeGenerator->shouldMarkFailures(session)) session->getEda()->setCodeGenFailed(astType, true);
   return result;
 }
 
