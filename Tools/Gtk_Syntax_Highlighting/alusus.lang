@@ -17,12 +17,12 @@
     <style id="escaped-character" _name="Escaped Character"         map-to="def:special-char"/>
     <style id="literal"           _name="Literal"                   map-to="def:string"/>
     <style id="keyword"           _name="Keyword"                   map-to="def:keyword"/>
-    <style id="block-keyword"     _name="Block Keyword"             map-to="alusus:block-keyword"/>
+    <style id="block-keyword"     _name="Block Keyword"/>
     <style id="type"              _name="Data Type"                 map-to="def:type"/>
-    <style id="modifier"          _name="Modifier"                  map-to="alusus:modifier"/>
+    <style id="modifier"          _name="Modifier"/>
     <style id="constant"          _name="Constant"                  map-to="def:constant"/>
-    <style id="punctuation"       _name="Punctuation"               map-to="alusus:punctuation"/>
-    <style id="boldpunctuation"   _name="Bold Punctuation"          map-to="alusus:boldpunctuation"/>
+    <style id="punctuation"       _name="Punctuation"/>
+    <style id="boldpunctuation"   _name="Bold Punctuation"/>
     <style id="comment"           _name="Comment"                   map-to="def:comment"/>
   </styles>
 
@@ -89,6 +89,9 @@
     <context id="keyword" style-ref="keyword">
       <keyword>import</keyword>
       <keyword>def</keyword>
+      <keyword>var</keyword>
+      <keyword>within</keyword>
+      <keyword>localization</keyword>
       <keyword>if</keyword>
       <keyword>else</keyword>
       <keyword>do</keyword>
@@ -135,6 +138,9 @@
       <keyword>اشمل</keyword>
       <keyword>عرّف</keyword>
       <keyword>عرف</keyword>
+      <keyword>متغير</keyword>
+      <keyword>ضمن</keyword>
+      <keyword>ترجمة</keyword>
       <keyword>إذا</keyword>
       <keyword>وإلا</keyword>
       <keyword>بينما</keyword>
@@ -174,7 +180,7 @@
 
     <context id="ar_constant" style-ref="constant">
       <match extended="true">
-        (\b_[\x{0620}-\x{065F}0-9_]+_\b)
+        (\b_[&#x0620;-&#x065F;0-9_]+_\b)
       </match>
     </context>
 
@@ -194,7 +200,7 @@
 
     <context id="ar_type" style-ref="type">
       <match extended="true">
-        (\b[اأإورزدذ]*[\x{0620}-\x{065F}]ـ[\x{0620}-\x{065F}0-9_]*\b)
+        (\b[اأإورزدذ]*[&#x0620;-&#x065F;]ـ[&#x0620;-&#x065F;0-9_]*\b)
       </match>
     </context>
     <context id="predef_ar_type" style-ref="type">
@@ -208,13 +214,13 @@
 
     <context id="tilde" style-ref="keyword">
       <match extended="true">
-        (~[a-zA-Z_\x{0620}-\x{065F}][a-zA-Z0-9_\x{0620}-\x{065F}]*\b)
+        (~[a-zA-Z_&#x0620;-&#x065F;][a-zA-Z0-9_&#x0620;-&#x065F;]*\b)
       </match>
     </context>
 
     <context id="modifier" style-ref="modifier">
       <match extended="true">
-        (@&lt;?[a-zA-Z_\x{0620}-\x{065F}][a-zA-Z0-9_\x{0620}-\x{065F}]*\b)
+        (@&lt;?[a-zA-Z_&#x0620;-&#x065F;][a-zA-Z0-9_&#x0620;-&#x065F;]*\b)
       </match>
     </context>
 
