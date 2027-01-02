@@ -123,6 +123,8 @@ module Closures {
         var assignContainer := DynContainerOf[payloadAssignmentsList.obj, AstNode];
         var i: Int;
         for i = 0, i < varDefs.getLength(), ++i {
+            // Skip variables whose types are invalid. The error is already reported for the variable itself.
+            if Spp.astMgr.traceType(varDefs.values(i))~ptr == 0 continue;
             var useNoDeref: Bool;
             var payloadDef: AstNodeSRef = Spp.astMgr.buildAst(
                 (ast var varName: varType),

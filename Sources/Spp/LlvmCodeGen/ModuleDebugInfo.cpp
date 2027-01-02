@@ -178,7 +178,10 @@ llvm::DIType* ModuleDebugInfo::getType(Type const *type)
     else if (intType->getSize() == 8) encoding = llvm::dwarf::DW_ATE_unsigned_char;
     else encoding = llvm::dwarf::DW_ATE_unsigned;
     std::string name = (intType->isSigned() ? "Int[" : "Word[") + std::to_string(intType->getSize()) + "]";
-    result = this->diBuilder->createBasicType(name, intType->getSize(), encoding);
+    // Debug info sizes are in whole bytes, so types like Word[1] need the size they take in memory.
+    result = this->diBuilder->createBasicType(
+      name, dl.getTypeStoreSizeInBits(intType->getLlvmType()), encoding
+    );
 
   } else if (auto floatType = ti_cast<FloatType const>(type)) {
     result = this->diBuilder->createBasicType(

@@ -1,0 +1,55 @@
+import "Srl/Console";
+import "compiler";
+use Srl;
+
+// Calling a function that has no body, which makes it a function type, is an error.
+func missingBody (): Int;
+missingBody();
+Console.print("%d\n", missingBody());
+
+// The same applies to functions that are missing the braces of their body, in which case the body becomes a statement
+// outside of the function.
+class Foo {
+    func missingBraces (): Int return 5;
+}
+Console.print("%d\n", Foo.missingBraces());
+
+// The error is also reported when only the type of the call is needed.
+func typeOfCall { var x: missingBody()~type; }
+typeOfCall();
+
+// Types that can't have values can't be called either.
+Void();
+
+// Functions that are defined elsewhere have no body, but can still be called.
+@expname[abs] func externalAbs (x: Int): Int;
+Console.print("%d\n", externalAbs(-3));
+
+// Loops outside of functions can use break and continue.
+var i: Int = 0;
+while i < 5 { ++i; if i == 2 { continue } if i == 4 { break } Console.print("i = %d\n", i); }
+
+// Return, break, and continue statements can't be used outside of functions and loops.
+return 5;
+return;
+if 1 { return }
+func missingBracesAtRoot (): Int return 5;
+break;
+continue;
+if 1 { break }
+while 1 { break 2 }
+while 1 { continue 2 }
+module Mod { return 5; }
+
+// Preprocess blocks are executed on their own, so they can't return from the function containing them, nor control its
+// loops.
+func returnInPreprocess { preprocess { return; } }
+returnInPreprocess();
+func breakInPreprocess { while 1 { preprocess { break; } break } }
+breakInPreprocess();
+func continueInPreprocess { while 1 { preprocess { continue; } break } }
+continueInPreprocess();
+func loopInPreprocess { preprocess { while 1 { Console.print("loop in preprocess\n"); break } } }
+loopInPreprocess();
+
+Console.print("done\n");

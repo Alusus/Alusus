@@ -179,6 +179,11 @@
 * The compiler now reports an error, instead of silently using a wrong order, when the destructors of two global
   variables use each other's variable, or when the constructor or destructor of a global variable calls a function that
   leads to the use of that same variable.
+* Fixed the compiler hanging when calling a function that has neither a body nor an `@expname` modifier. It now reports
+  an error.
+* Fixed `return`, `break`, and `continue` statements outside of functions crashing the compiler or stopping it with an
+  internal exception. They are now reported as errors at their location in the source code.
+* Fixed debuggers showing all `Bool` values as false.
 
 ### Standard Libraries Updates
 
@@ -258,6 +263,8 @@
   `use Srl`, since they referred to definitions of `Srl` without qualifying them.
 * Fixed a crash in `Spp.astMgr.getSourceFullPathForElement` and `getSourceDirectoryForElement` when the given element
   has no source location, like elements created during preprocessing. They now return an empty string.
+* Fixed a crash when a closure captures a variable whose type is
+  invalid. It now reports errors instead.
 
 
 ## Version 0.16.0 (2026-10-09)

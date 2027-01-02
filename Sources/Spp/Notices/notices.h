@@ -345,6 +345,12 @@ DEFINE_NOTICE(InvalidValueTypeNotice, "Spp.Notices", "Spp", "alusus.org", "SPPG1
 DEFINE_NOTICE(CircularGlobalVarDestructionNotice, "Spp.Notices", "Spp", "alusus.org", "SPPG1046", 1,
   "Circular global var destruction encountered."
 );
+DEFINE_NOTICE(CallingFunctionTypeNotice, "Spp.Notices", "Spp", "alusus.org", "SPPG1047", 1,
+  "Cannot call a function type. If this is meant to be a function then it's missing its body or its @expname modifier."
+);
+DEFINE_NOTICE(ReturnOutsideFunctionNotice, "Spp.Notices", "Spp", "alusus.org", "SPPG1048", 1,
+  "Return statement does not belong to a function."
+);
 
 } // namespace
 

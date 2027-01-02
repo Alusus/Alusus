@@ -66,6 +66,8 @@ def Main: module
     var box: Box[Int[32]];
     box.v = 4;
     print("%d %d\n", scopes(5, pt), box.twice());
+    // The size in the debug info should be a whole byte.
+    var flag: Word[1] = 1;
   };
 };
 
