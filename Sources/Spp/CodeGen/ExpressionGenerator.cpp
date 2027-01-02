@@ -427,10 +427,24 @@ Bool ExpressionGenerator::_generateRoundParamPassOnCallee(
     );
   } else if (callee.astNode != 0 && callee.astNode->isDerivedFrom<Ast::Type>()) {
     // Generate temp variable.
-    Ast::Type *astType;
+    auto astType = expGenerator->astHelper->traceType(callee.astNode);
+    if (astType == 0) return false;
+    if (astType->isDerivedFrom<Ast::FunctionType>()) {
+      // This is usually a function that is missing its body, which makes it a function type rather than a function.
+      expGenerator->astHelper->getNoticeStore()->add(
+        newSObj<Spp::Notices::CallingFunctionTypeNotice>(Core::Ast::findSourceLocation(astNode))
+      );
+      return false;
+    }
+    if (!expGenerator->astHelper->isValidValueType(astType)) {
+      expGenerator->astHelper->getNoticeStore()->add(
+        newSObj<Spp::Notices::InvalidValueTypeNotice>(Core::Ast::findSourceLocation(astNode))
+      );
+      return false;
+    }
     if (!session->isAstComputationOnly()) {
       TiObject *tgType;
-      if (!g->getGeneratedType(callee.astNode, session, tgType, &astType)) return false;
+      if (!g->getGeneratedType(astType, session, tgType, 0)) return false;
       TioSharedPtr tgTempVar;
       if (!g->generateTempVar(astNode, astType, session, false, tgTempVar)) return false;
       TioSharedPtr tgTempVarRef;
@@ -443,8 +457,6 @@ Bool ExpressionGenerator::_generateRoundParamPassOnCallee(
       // Register temp var for destruction.
       g->registerDestructor(astNode, astType, tgTempVar, session->getDestructionStack().get());
       result.targetData = tgTempVarRef;
-    } else {
-      astType = expGenerator->astHelper->traceType(callee.astNode);
     }
     result.astNode = 0;
     result.astType = expGenerator->astHelper->getReferenceTypeFor(astType, Ast::ReferenceMode::IMPLICIT);

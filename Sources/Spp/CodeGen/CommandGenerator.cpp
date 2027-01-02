@@ -50,11 +50,21 @@ Bool CommandGenerator::_generateReturnStatement(
 ) {
   PREPARE_SELF(cmdGenerator, CommandGenerator);
 
-  // Get this function's return type.
-  Ast::Function *function = Core::Ast::findOwner<Ast::Function>(astNode);
-  if (function == 0) {
-    throw EXCEPTION(GenericException, S("Return statement does not belong to a function."));
+  // Find this statement's function. Preprocess blocks are executed on their own rather than as part of the function
+  // containing them, so they can't return from it.
+  Core::Ast::Node *owner = astNode;
+  while (owner != 0 && !owner->isDerivedFrom<Ast::Function>() && !owner->isDerivedFrom<Ast::PreprocessStatement>()) {
+    owner = owner->getOwner();
   }
+  auto function = ti_cast<Ast::Function>(owner);
+  if (function == 0) {
+    cmdGenerator->astHelper->getNoticeStore()->add(
+      newSObj<Spp::Notices::ReturnOutsideFunctionNotice>(Core::Ast::findSourceLocation(astNode))
+    );
+    return false;
+  }
+
+  // Get this function's return type.
   auto retTypeRef = function->getType()->getRetType().ti_cast_get<Core::Ast::Node>();
   Ast::Type *retType = function->getType()->traceRetType(cmdGenerator->astHelper);
 
@@ -293,13 +303,20 @@ Bool CommandGenerator::_generateContinueStatement(
   Int scopeCount = 0;
   Core::Ast::Node *loopNode = astNode;
   while (steps > 0) {
-    if (loopNode->isDerivedFrom<Spp::Ast::WhileStatement>() || loopNode->isDerivedFrom<Spp::Ast::ForStatement>()) {
-      if (--steps == 0) break;
-    } else if (loopNode->isDerivedFrom<Spp::Ast::Function>()) {
+    // Statements outside of any function have no function to stop the search at, so we can run out of owners. Preprocess
+    // blocks are executed on their own, so they can't affect the loops containing them.
+    if (
+      loopNode == 0 || loopNode->isDerivedFrom<Spp::Ast::Function>() ||
+      loopNode->isDerivedFrom<Spp::Ast::PreprocessStatement>()
+    ) {
       cmdGenerator->astHelper->getNoticeStore()->add(
         newSObj<Spp::Notices::InvalidContinueStepsNotice>(Core::Ast::findSourceLocation(astNode))
       );
       return false;
+    } else if (
+      loopNode->isDerivedFrom<Spp::Ast::WhileStatement>() || loopNode->isDerivedFrom<Spp::Ast::ForStatement>()
+    ) {
+      if (--steps == 0) break;
     } else if (loopNode->isDerivedFrom<Core::Ast::Scope>()) {
       ++scopeCount;
     } else {
@@ -341,13 +358,20 @@ Bool CommandGenerator::_generateBreakStatement(
   Int scopeCount = 0;
   Core::Ast::Node *loopNode = astNode;
   while (steps > 0) {
-    if (loopNode->isDerivedFrom<Spp::Ast::WhileStatement>() || loopNode->isDerivedFrom<Spp::Ast::ForStatement>()) {
-      if (--steps == 0) break;
-    } else if (loopNode->isDerivedFrom<Spp::Ast::Function>()) {
+    // Statements outside of any function have no function to stop the search at, so we can run out of owners. Preprocess
+    // blocks are executed on their own, so they can't affect the loops containing them.
+    if (
+      loopNode == 0 || loopNode->isDerivedFrom<Spp::Ast::Function>() ||
+      loopNode->isDerivedFrom<Spp::Ast::PreprocessStatement>()
+    ) {
       cmdGenerator->astHelper->getNoticeStore()->add(
         newSObj<Spp::Notices::InvalidBreakStepsNotice>(Core::Ast::findSourceLocation(astNode))
       );
       return false;
+    } else if (
+      loopNode->isDerivedFrom<Spp::Ast::WhileStatement>() || loopNode->isDerivedFrom<Spp::Ast::ForStatement>()
+    ) {
+      if (--steps == 0) break;
     } else if (loopNode->isDerivedFrom<Core::Ast::Scope>()) {
       ++scopeCount;
     } else {

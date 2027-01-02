@@ -127,33 +127,36 @@ define void @__constructor__2() !dbg !80 {
 
 define void @"Main.start()=>(void)"() !dbg !82 {
 "#block10":
-  %pt = alloca %Main_Point, align 8, !dbg !90
-  call void @llvm.dbg.declare(metadata ptr %pt, metadata !84, metadata !DIExpression()), !dbg !90
-  %box = alloca %Main_Box_int_32__, align 4, !dbg !91
-  call void @llvm.dbg.declare(metadata ptr %box, metadata !86, metadata !DIExpression()), !dbg !91
-  %0 = getelementptr %Main_Box_int_32__, ptr %box, i32 0, i32 0, !dbg !92
-  store i32 4, ptr %0, align 4, !dbg !92
-  %1 = call i32 @"Main.scopes(int[32],ref[Main.Point])=>(int[32])"(i32 5, ptr %pt), !dbg !93
-  %2 = call i32 @"Main.Box[int[32]].twice(ref[Main.Box[int[32]]])=>(int[32])"(ptr %box), !dbg !94
-  %3 = call i64 (ptr, ...) @printf(ptr @"#anonymous0", i32 %1, i32 %2), !dbg !95
-  ret void, !dbg !95
+  %pt = alloca %Main_Point, align 8, !dbg !92
+  call void @llvm.dbg.declare(metadata ptr %pt, metadata !84, metadata !DIExpression()), !dbg !92
+  %box = alloca %Main_Box_int_32__, align 4, !dbg !93
+  call void @llvm.dbg.declare(metadata ptr %box, metadata !86, metadata !DIExpression()), !dbg !93
+  %0 = getelementptr %Main_Box_int_32__, ptr %box, i32 0, i32 0, !dbg !94
+  store i32 4, ptr %0, align 4, !dbg !94
+  %1 = call i32 @"Main.scopes(int[32],ref[Main.Point])=>(int[32])"(i32 5, ptr %pt), !dbg !95
+  %2 = call i32 @"Main.Box[int[32]].twice(ref[Main.Box[int[32]]])=>(int[32])"(ptr %box), !dbg !96
+  %3 = call i64 (ptr, ...) @printf(ptr @"#anonymous0", i32 %1, i32 %2), !dbg !97
+  %flag = alloca i1, align 1, !dbg !98
+  call void @llvm.dbg.declare(metadata ptr %flag, metadata !90, metadata !DIExpression()), !dbg !98
+  store i1 true, ptr %flag, align 1, !dbg !98
+  ret void, !dbg !98
 }
 
-define i32 @"Main.Box[int[32]].twice(ref[Main.Box[int[32]]])=>(int[32])"(ptr %this) !dbg !96 {
+define i32 @"Main.Box[int[32]].twice(ref[Main.Box[int[32]]])=>(int[32])"(ptr %this) !dbg !99 {
 "#block11":
-  %this1 = alloca ptr, align 8, !dbg !104
-  call void @llvm.dbg.declare(metadata ptr %this1, metadata !101, metadata !DIExpression()), !dbg !105
-  store ptr %this, ptr %this1, align 8, !dbg !104
-  %x = alloca i32, align 4, !dbg !106
-  call void @llvm.dbg.declare(metadata ptr %x, metadata !102, metadata !DIExpression()), !dbg !106
-  %0 = load ptr, ptr %this1, align 8, !dbg !106
-  %1 = getelementptr %Main_Box_int_32__, ptr %0, i32 0, i32 0, !dbg !106
-  %2 = load i32, ptr %1, align 4, !dbg !106
-  store i32 %2, ptr %x, align 4, !dbg !106
-  %3 = load i32, ptr %x, align 4, !dbg !107
-  %4 = load i32, ptr %x, align 4, !dbg !107
-  %5 = add nsw i32 %3, %4, !dbg !107
-  ret i32 %5, !dbg !107
+  %this1 = alloca ptr, align 8, !dbg !107
+  call void @llvm.dbg.declare(metadata ptr %this1, metadata !104, metadata !DIExpression()), !dbg !108
+  store ptr %this, ptr %this1, align 8, !dbg !107
+  %x = alloca i32, align 4, !dbg !109
+  call void @llvm.dbg.declare(metadata ptr %x, metadata !105, metadata !DIExpression()), !dbg !109
+  %0 = load ptr, ptr %this1, align 8, !dbg !109
+  %1 = getelementptr %Main_Box_int_32__, ptr %0, i32 0, i32 0, !dbg !109
+  %2 = load i32, ptr %1, align 4, !dbg !109
+  store i32 %2, ptr %x, align 4, !dbg !109
+  %3 = load i32, ptr %x, align 4, !dbg !110
+  %4 = load i32, ptr %x, align 4, !dbg !110
+  %5 = add nsw i32 %3, %4, !dbg !110
+  ret i32 %5, !dbg !110
 }
 
 attributes #0 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
@@ -244,29 +247,32 @@ attributes #0 = { nocallback nofree nosync nounwind speculatable willreturn memo
 !80 = distinct !DISubprogram(name: "__constructor__2", scope: !9, file: !9, line: 37, type: !74, scopeLine: 37, spFlags: DISPFlagDefinition, unit: !2)
 !81 = !DILocation(line: 37, column: 27, scope: !80)
 !82 = distinct !DISubprogram(name: "Main.start", scope: !9, file: !9, line: 63, type: !74, scopeLine: 63, spFlags: DISPFlagDefinition, unit: !2, retainedNodes: !83)
-!83 = !{!84, !86}
+!83 = !{!84, !86, !90}
 !84 = !DILocalVariable(name: "pt", scope: !85, file: !9, line: 65, type: !32)
 !85 = distinct !DILexicalBlock(scope: !82, file: !9, line: 65, column: 5)
 !86 = !DILocalVariable(name: "box", scope: !85, file: !9, line: 66, type: !87)
 !87 = !DICompositeType(tag: DW_TAG_structure_type, name: "Main_Box_int_32__", size: 32, align: 32, elements: !88)
 !88 = !{!89}
 !89 = !DIDerivedType(tag: DW_TAG_member, name: "v", scope: !87, baseType: !8, size: 32, align: 32)
-!90 = !DILocation(line: 65, column: 5, scope: !85)
-!91 = !DILocation(line: 66, column: 5, scope: !85)
-!92 = !DILocation(line: 67, column: 5, scope: !85)
-!93 = !DILocation(line: 68, column: 22, scope: !85)
-!94 = !DILocation(line: 68, column: 37, scope: !85)
-!95 = !DILocation(line: 68, column: 5, scope: !85)
-!96 = distinct !DISubprogram(name: "Main.Box[int[32]].twice", scope: !9, file: !9, line: 25, type: !97, scopeLine: 25, spFlags: DISPFlagDefinition, unit: !2, retainedNodes: !100)
-!97 = !DISubroutineType(types: !98)
-!98 = !{!8, !99}
-!99 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !87, size: 64)
-!100 = !{!101, !102}
-!101 = !DILocalVariable(name: "this", arg: 1, scope: !96, file: !9, line: 25, type: !99)
-!102 = !DILocalVariable(name: "x", scope: !103, file: !9, line: 27, type: !8)
-!103 = distinct !DILexicalBlock(scope: !96, file: !9, line: 27, column: 7)
-!104 = !DILocation(line: 0, scope: !96)
-!105 = !DILocation(line: 25, column: 34, scope: !96)
-!106 = !DILocation(line: 27, column: 7, scope: !103)
-!107 = !DILocation(line: 28, column: 7, scope: !103)
+!90 = !DILocalVariable(name: "flag", scope: !85, file: !9, line: 70, type: !91)
+!91 = !DIBasicType(name: "Word[1]", size: 8, encoding: DW_ATE_boolean)
+!92 = !DILocation(line: 65, column: 5, scope: !85)
+!93 = !DILocation(line: 66, column: 5, scope: !85)
+!94 = !DILocation(line: 67, column: 5, scope: !85)
+!95 = !DILocation(line: 68, column: 22, scope: !85)
+!96 = !DILocation(line: 68, column: 37, scope: !85)
+!97 = !DILocation(line: 68, column: 5, scope: !85)
+!98 = !DILocation(line: 70, column: 5, scope: !85)
+!99 = distinct !DISubprogram(name: "Main.Box[int[32]].twice", scope: !9, file: !9, line: 25, type: !100, scopeLine: 25, spFlags: DISPFlagDefinition, unit: !2, retainedNodes: !103)
+!100 = !DISubroutineType(types: !101)
+!101 = !{!8, !102}
+!102 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !87, size: 64)
+!103 = !{!104, !105}
+!104 = !DILocalVariable(name: "this", arg: 1, scope: !99, file: !9, line: 25, type: !102)
+!105 = !DILocalVariable(name: "x", scope: !106, file: !9, line: 27, type: !8)
+!106 = distinct !DILexicalBlock(scope: !99, file: !9, line: 27, column: 7)
+!107 = !DILocation(line: 0, scope: !99)
+!108 = !DILocation(line: 25, column: 34, scope: !99)
+!109 = !DILocation(line: 27, column: 7, scope: !106)
+!110 = !DILocation(line: 28, column: 7, scope: !106)
 ------------------------------------------------------------

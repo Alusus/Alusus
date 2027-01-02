@@ -127,6 +127,8 @@ SPPG1043:Unexpected terminal statement encountered.
 SPPG1044:Element doesn't match the type given to ~pick operation.
 SPPG1045:Invalid type. Only data types are allowed here, and Void is only allowed as a return type.
 SPPG1046:Circular global var destruction encountered.
+SPPG1047:Cannot call a function type. If this is meant to be a function then it's missing its body or its @expname modifier.
+SPPG1048:Return statement does not belong to a function.
 
 SRT1001:Closure payload capture mode is invalid.
 SRT1002:Invalid @format modifier within StringBuilder class.

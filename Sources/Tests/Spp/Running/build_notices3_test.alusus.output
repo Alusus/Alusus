@@ -1,0 +1,45 @@
+[0;31mERROR SPPG1047: Cannot call a function type. If this is meant to be a function then it's missing its body or its @expname modifier.[0m
+  build_notices3_test.alusus (7,1)
+[0;31mERROR SPPG1047: Cannot call a function type. If this is meant to be a function then it's missing its body or its @expname modifier.[0m
+  build_notices3_test.alusus (8,23)
+[0;31mERROR SPPG1047: Cannot call a function type. If this is meant to be a function then it's missing its body or its @expname modifier.[0m
+  build_notices3_test.alusus (15,23)
+[0;31mERROR SPPG1047: Cannot call a function type. If this is meant to be a function then it's missing its body or its @expname modifier.[0m
+  build_notices3_test.alusus (18,26)
+[0;31mERROR SPPG1047: Cannot call a function type. If this is meant to be a function then it's missing its body or its @expname modifier.[0m
+  build_notices3_test.alusus (18,26)
+[0;31mERROR SPPG1047: Cannot call a function type. If this is meant to be a function then it's missing its body or its @expname modifier.[0m
+  build_notices3_test.alusus (18,26)
+[0;31mERROR SPPG1045: Invalid type. Only data types are allowed here, and Void is only allowed as a return type.[0m
+  build_notices3_test.alusus (22,1)
+3
+i = 1
+i = 3
+[0;31mERROR SPPG1048: Return statement does not belong to a function.[0m
+  build_notices3_test.alusus (33,1)
+[0;31mERROR SPPG1048: Return statement does not belong to a function.[0m
+  build_notices3_test.alusus (34,1)
+[0;31mERROR SPPG1048: Return statement does not belong to a function.[0m
+  build_notices3_test.alusus (35,8)
+[0;31mERROR SPPG1048: Return statement does not belong to a function.[0m
+  build_notices3_test.alusus (36,34)
+[0;31mERROR SPPG1012: Invalid break steps.[0m
+  build_notices3_test.alusus (37,1)
+[0;31mERROR SPPG1011: Invalid continue steps.[0m
+  build_notices3_test.alusus (38,1)
+[0;31mERROR SPPG1012: Invalid break steps.[0m
+  build_notices3_test.alusus (39,8)
+[0;31mERROR SPPG1012: Invalid break steps.[0m
+  build_notices3_test.alusus (40,11)
+[0;31mERROR SPPG1011: Invalid continue steps.[0m
+  build_notices3_test.alusus (41,11)
+[0;31mERROR SPPG1048: Return statement does not belong to a function.[0m
+  build_notices3_test.alusus (42,14)
+[0;31mERROR SPPG1048: Return statement does not belong to a function.[0m
+  build_notices3_test.alusus (46,40)
+[0;31mERROR SPPG1012: Invalid break steps.[0m
+  build_notices3_test.alusus (48,49)
+[0;31mERROR SPPG1011: Invalid continue steps.[0m
+  build_notices3_test.alusus (50,52)
+loop in preprocess
+done

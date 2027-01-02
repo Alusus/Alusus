@@ -100,6 +100,11 @@ gdb --args alusus --opt debug=1 my_file.alusus
 (gdb) run
 ```
 
+Alusus compiles each function when it's first needed, so until then gdb knows of no code for the function's lines. If
+code for a later line of the same file is compiled first, like the statements that follow the function, gdb places the
+breakpoint at that line temporarily, and may stop there. Use `continue` to go on; gdb moves the breakpoint to the
+requested line once the function is compiled.
+
 Unless `optimize=1` is also given, debug builds are compiled without any optimization so that every statement and
 variable can be inspected. Code produced by a macro is shown as a call to a function named `<macro>` made from the line
 where the macro was used. Function names include their path, such as `MyModule.myFunc`.
