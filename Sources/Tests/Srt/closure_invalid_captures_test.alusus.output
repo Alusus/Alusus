@@ -1,0 +1,46 @@
+[0;31mERROR SPPA1003: No valid match was found for the given type.[0m
+  closure_invalid_captures_test.alusus (9,12)
+[0;31mERROR SPPA1003: No valid match was found for the given type.[0m
+  closure_invalid_captures_test.alusus (9,12)
+[0;31mERROR SPPA1015: Trying to access a local variable from a different function.[0m
+  - - - closure_invalid_captures_test.alusus (10,50)
+        closure.alusus (484,26)
+      - closure.alusus (99,17)
+        closure.alusus (95,18)
+    - closure.alusus (171,33)
+      closure.alusus (161,17)
+[0;31mERROR SPPA1003: No valid match was found for the given type.[0m
+  closure_invalid_captures_test.alusus (15,12)
+[0;31mERROR SPPA1003: No valid match was found for the given type.[0m
+  closure_invalid_captures_test.alusus (15,12)
+[0;31mERROR SPPA1015: Trying to access a local variable from a different function.[0m
+  - - - closure_invalid_captures_test.alusus (16,50)
+        closure.alusus (484,26)
+      - closure.alusus (99,17)
+        closure.alusus (95,18)
+    - closure.alusus (171,33)
+      closure.alusus (161,17)
+[0;31mERROR SPPA1003: No valid match was found for the given type.[0m
+  closure_invalid_captures_test.alusus (21,12)
+[0;31mERROR SPPA1003: No valid match was found for the given type.[0m
+  closure_invalid_captures_test.alusus (21,12)
+[0;31mERROR SPPA1015: Trying to access a local variable from a different function.[0m
+  - - - closure_invalid_captures_test.alusus (22,53)
+        closure.alusus (484,26)
+      - closure.alusus (99,17)
+        closure.alusus (95,18)
+    - closure.alusus (171,33)
+      closure.alusus (161,17)
+[0;31mERROR SPPA1003: No valid match was found for the given type.[0m
+  closure_invalid_captures_test.alusus (27,12)
+[0;31mERROR SPPA1003: No valid match was found for the given type.[0m
+  closure_invalid_captures_test.alusus (27,12)
+[0;31mERROR SPPA1015: Trying to access a local variable from a different function.[0m
+  - - - closure_invalid_captures_test.alusus (28,38)
+        closure.alusus (484,26)
+      - closure.alusus (99,17)
+        closure.alusus (95,18)
+    - closure.alusus (171,33)
+      closure.alusus (161,17)
+x = 6
+done

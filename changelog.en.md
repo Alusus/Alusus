@@ -263,6 +263,8 @@
   `use Srl`, since they referred to definitions of `Srl` without qualifying them.
 * Fixed a crash in `Spp.astMgr.getSourceFullPathForElement` and `getSourceDirectoryForElement` when the given element
   has no source location, like elements created during preprocessing. They now return an empty string.
+* Fixed a crash when a closure captures a variable whose type is
+  invalid. It now reports errors instead.
 
 
 ## Version 0.16.0 (2026-10-09)

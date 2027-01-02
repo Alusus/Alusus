@@ -1,0 +1,41 @@
+import "Srl/Console";
+import "closure";
+
+use Srl.Console;
+
+// Capturing a variable whose type is invalid should report errors, in all capture modes, without stopping the compiler.
+
+func captureByRef {
+    var x: MissingType;
+    var c: closure () = closure (x: by_ref)&() { x };
+}
+captureByRef();
+
+func captureByVal {
+    var x: MissingType;
+    var c: closure () = closure (x: by_val)&() { x };
+}
+captureByVal();
+
+func captureIdentical {
+    var x: MissingType;
+    var c: closure () = closure (x: identical)&() { x };
+}
+captureIdentical();
+
+func captureAuto {
+    var x: MissingType;
+    var c: closure () = closure () { x };
+}
+captureAuto();
+
+// Valid variables are still captured after that.
+func captureValid {
+    var x: Int = 5;
+    var c: closure () = closure (x: by_ref)&() { ++x };
+    c();
+    print("x = %d\n", x);
+}
+captureValid();
+
+print("done\n");
